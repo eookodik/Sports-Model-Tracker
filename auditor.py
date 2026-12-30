@@ -1,0 +1,454 @@
+"""Ingest published picks, audit final scores, and render calibration reports."""
+
+import csv
+import io
+import json
+import math
+import re
+import sys
+import unicodedata
+from collections import defaultdict
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+
+
+ROOT = Path(__file__).resolve().parent
+RESULTS = ROOT / "results"
+REPOS = {
+    "NBA-Scoring-Model": ("NBA", "basketball/nba"),
+    "NBA-Player-Props": ("NBA", "basketball/nba"),
+    "NHL-Scoring-Model": ("NHL", "hockey/nhl"),
+    "NHL-Player-Props": ("NHL", "hockey/nhl"),
+    "CBB-Scoring-Model": ("CBB", "basketball/mens-college-basketball"),
+    "CFB-Scoring-Model": ("CFB", "football/college-football"),
+    "NFL-Scoring-Model": ("NFL", "football/nfl"),
+    "NFL-Player-Props": ("NFL", "football/nfl"),
+    "Soccer-Scoring-Model": ("Soccer", None),
+}
+RAW = "https://raw.githubusercontent.com/eookodik/{}/main/results/{}"
+ESPN = "https://site.api.espn.com/apis/site/v2/sports/{}/{}"
+SOCCER_LEAGUES = {
+    "soccer_epl": "eng.1", "epl": "eng.1", "premier league": "eng.1",
+    "soccer_spain_la_liga": "esp.1", "la liga": "esp.1",
+    "soccer_germany_bundesliga": "ger.1", "bundesliga": "ger.1",
+    "soccer_italy_serie_a": "ita.1", "serie a": "ita.1",
+    "soccer_france_ligue_one": "fra.1", "ligue 1": "fra.1",
+    "soccer_uefa_champs_league": "uefa.champions", "champions league": "uefa.champions",
+    "soccer_usa_mls": "usa.1", "mls": "usa.1",
+    "soccer_portugal_primeira_liga": "por.1", "primeira liga": "por.1",
+}
+
+
+def fetch(url):
+    request = Request(url, headers={"User-Agent": "Sports-Model-Tracker/1.0"})
+    with urlopen(request, timeout=45) as response:
+        return response.read().decode("utf-8-sig")
+
+
+def number(value):
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        result = float(str(value).strip().rstrip("%"))
+        return result if math.isfinite(result) else None
+    except (TypeError, ValueError):
+        return None
+
+
+def first(row, *keys):
+    return next((row[k] for k in keys if k in row and row[k] not in ("", None)), None)
+
+
+def text(value):
+    value = unicodedata.normalize("NFKD", str(value or ""))
+    return re.sub(r"[^a-z0-9]+", "", value.lower())
+
+
+def day_of(row):
+    value = str(first(row, "date", "game_date", "start_et", "start_time", "commence_time", "start", "kickoff") or "")
+    match = re.search(r"\d{4}-\d{2}-\d{2}", value)
+    if match:
+        try:
+            return date.fromisoformat(match.group())
+        except ValueError:
+            pass
+    return None
+
+
+def decision(row):
+    value = str(first(row, "decision", "recommendation", "tier", "rating") or "").upper().replace("_", " ")
+    if value in ("PLAY", "TOP PRIORITY", "STRONG LEAN"):
+        return "PLAY"
+    if value in ("PASS", "LEAN", "NO PLAY"):
+        return "PASS"
+    return None
+
+
+def category(row):
+    market = str(first(row, "stat", "stat_category", "market", "prop_type") or "").lower()
+    compact = text(market)
+    if any(s in compact for s in ("pointsreboundsassists", "ptsrebast", "pra")):
+        return "PRA"
+    if any(s in compact for s in ("3pm", "threes", "threepoint", "3point")):
+        return "3PM"
+    if "rebound" in compact:
+        return "Rebounds"
+    if "assist" in compact:
+        return "Assists"
+    if "shot" in compact or "sog" in compact:
+        return "SOG"
+    if "goal" in compact:
+        return "Goals"
+    if "point" in compact or compact in ("pts",):
+        return "Points"
+    return None
+
+
+def pick_line(row):
+    value = first(row, "line", "bet_line", "buy_down_line", "buydown_total", "buy_down_over", "main_line", "fd_main", "total_line", "target_line", "current_total", "closing_line")
+    parsed = number(value)
+    if parsed is None and value is not None:
+        match = re.fullmatch(r"\s*(?:over|under)\s+([0-9]+(?:\.[0-9]+)?)\s*", str(value), re.I)
+        parsed = number(match.group(1)) if match else None
+    return parsed
+
+
+def identity(row):
+    return tuple(str(row.get(k, "")).lower().strip() for k in (
+        "repo", "date", "game_id", "matchup", "player", "market", "line", "side", "book"
+    ))
+
+
+def normalize(row, repo):
+    if not isinstance(row, dict) or not decision(row):
+        return None
+    d = day_of(row)
+    sport, _ = REPOS[repo]
+    player = first(row, "player", "player_name", "athlete")
+    market = str(first(row, "market", "prop_type", "stat_category", "stat") or "")
+    side = str(first(row, "side", "selection", "pick", "bet", "target_line") or "").lower()
+    if not side and market.lower() in ("over", "under"):
+        side = market.lower()
+    if not side and repo == "NFL-Scoring-Model" and row.get("buy_down_over") not in (None, ""):
+        side = "over"
+    if not side and player and category(row):
+        side = "over"
+    if side.startswith("over"):
+        side = "over"
+    elif side.startswith("under"):
+        side = "under"
+    else:
+        side = ""
+    probability = number(first(row, "win_probability", "model_probability", "model_prob", "probability",
+                               "probability_under" if side == "under" else "probability_over",
+                               "win_pct", "prob", "hit_probability"))
+    if probability is not None:
+        if probability > 1:
+            probability /= 100
+        if not 0 <= probability <= 1:
+            probability = None
+    result = str(first(row, "buydown_result", "result", "outcome", "grade") or "").upper()
+    result = {"W": "WIN", "L": "LOSS", "P": "PUSH"}.get(result, result)
+    if result not in ("WIN", "LOSS", "PUSH"):
+        result = ""
+    actual = number(first(row, "actual", "actual_value", "actual_stat", "actual_total", "final_total"))
+    away, home = number(row.get("away_score")), number(row.get("home_score"))
+    if actual is None and not player and away is not None and home is not None:
+        actual = away + home
+    projection = number(first(row, "projection", "projected", "projected_value", "total_proj", "projected_total", "adjusted_projection", "ensemble_projection", "total", "proj_xg"))
+    game_id = str(first(row, "game_id", "event_id", "game") or "")
+    if not game_id.isdigit():
+        game_id = ""
+    matchup = str(first(row, "matchup") or "")
+    if not matchup:
+        away = first(row, "away_team", "team_a")
+        home = first(row, "home_team", "team_b")
+        if away and home:
+            matchup = f"{away} @ {home}"
+    if not player and not market:
+        market = side.capitalize()
+    league = str(first(row, "league", "sport") or "").lower()
+    source_sport = str(row.get("sport") or "").lower()
+    return {
+        "repo": repo, "sport": sport, "date": d.isoformat() if d else "",
+        "game_id": game_id, "league": SOCCER_LEAGUES.get(source_sport) or SOCCER_LEAGUES.get(league, ""),
+        "matchup": matchup,
+        "player": str(player or ""), "team": str(first(row, "team", "team_abbr") or ""),
+        "market": market, "category": (category(row) or "Unknown") if player else "Total",
+        "market_type": "Alt" if (str(row.get("is_alternate", "")).lower() in ("true", "1", "yes") or
+                                 any(x in market.lower() for x in ("alt", "alternate"))) else "Main",
+        "line": pick_line(row), "side": side, "book": str(first(row, "book", "sportsbook", "bookmaker", "retail_book", "market_provider") or ""),
+        "decision": decision(row), "probability": probability,
+        "projection": projection, "odds": number(first(row, "odds", "american_odds", "price", "selected_odds")),
+        "result": result, "actual": actual,
+        "reason": str(first(row, "reason", "block_code", "veto") or ""),
+    }
+
+
+def rows_from_json(data):
+    if isinstance(data, list):
+        return data
+    if isinstance(data, dict):
+        rows = []
+        for key in ("picks", "plays", "records", "slate", "games", "results", "props", "watchlist"):
+            if isinstance(data.get(key), list):
+                rows.extend(data[key])
+        return rows
+    return []
+
+
+def ingest(fetcher=fetch):
+    picks = {}
+    for repo in REPOS:
+        filenames = ["daily_slate.json", "history_log.csv"]
+        for filename in filenames:
+            try:
+                body = fetcher(RAW.format(repo, filename))
+                rows = rows_from_json(json.loads(body)) if filename.endswith(".json") else csv.DictReader(io.StringIO(body))
+                for raw in rows:
+                    row = normalize(raw, repo)
+                    if row:
+                        key = identity(row)
+                        old = picks.get(key)
+                        if old:
+                            for field in ("result", "actual", "projection", "odds", "probability", "reason"):
+                                if row[field] in ("", None):
+                                    row[field] = old[field]
+                        picks[key] = row
+            except (HTTPError, URLError, TimeoutError, OSError, ValueError, csv.Error) as exc:
+                print(f"Skipping {repo}/{filename}: {exc}", file=sys.stderr)
+                if repo == "NFL-Scoring-Model" and filename == "daily_slate.json" and isinstance(exc, HTTPError) and exc.code == 404:
+                    filenames.append("nfl_slate.json")
+    return picks
+
+
+def teams(event):
+    competitions = event.get("competitions") or []
+    return competitions[0].get("competitors", []) if competitions else []
+
+
+def team_names(competitor):
+    team = competitor.get("team") or {}
+    return {text(team.get(k)) for k in ("abbreviation", "displayName", "shortDisplayName", "name", "location")} - {""}
+
+
+def match_event(row, events):
+    if row["game_id"]:
+        matches = [e for e in events if str(e.get("id")) == row["game_id"]]
+        if len(matches) == 1:
+            return matches[0]
+        return None
+    parts = re.split(r"\s+(?:@|vs?\.?)\s+", row["matchup"], flags=re.I)
+    if len(parts) != 2:
+        return None
+    matches = []
+    for event in events:
+        competitors = teams(event)
+        if len(competitors) != 2:
+            continue
+        names = [team_names(c) for c in competitors]
+        if any(text(parts[0]) in names[i] and text(parts[1]) in names[1-i] for i in (0, 1)):
+            matches.append(event)
+    return matches[0] if len(matches) == 1 else None
+
+
+def final(event):
+    competitions = event.get("competitions") or []
+    status = (competitions[0].get("status") if competitions else None) or event.get("status") or {}
+    return bool((status.get("type") or {}).get("completed"))
+
+
+def player_stat(summary, row):
+    matches = []
+    for team in summary.get("boxscore", {}).get("players", []):
+        team_info = team.get("team") or {}
+        if row["team"] and text(row["team"]) not in team_names({"team": team_info}):
+            continue
+        for group in team.get("statistics", []):
+            labels = group.get("labels") or group.get("names") or []
+            for athlete in group.get("athletes", []):
+                person = athlete.get("athlete") or {}
+                if text(person.get("displayName")) != text(row["player"]):
+                    continue
+                stats = dict(zip((str(x).upper() for x in labels), athlete.get("stats") or []))
+                matches.append(stats)
+    if len(matches) != 1:
+        return None
+    stats = matches[0]
+    aliases = {
+        "Points": ("PTS", "POINTS"), "Rebounds": ("REB", "REBOUNDS", "TOT"),
+        "Assists": ("AST", "ASSISTS"), "3PM": ("3PT", "3PM", "3PTM"),
+        "Goals": ("G", "GOALS"), "SOG": ("SOG", "SHOTS"),
+    }
+    def get(cat):
+        for label in aliases[cat]:
+            if label in stats:
+                return number(str(stats[label]).split("-")[0])
+        return None
+    if row["category"] == "PRA":
+        values = [get(cat) for cat in ("Points", "Rebounds", "Assists")]
+        return sum(values) if all(v is not None for v in values) else None
+    if row["category"] == "Points" and row["sport"] == "NHL":
+        goals, assists = get("Goals"), get("Assists")
+        return goals + assists if goals is not None and assists is not None else get("Points")
+    return get(row["category"]) if row["category"] in aliases else None
+
+
+def grade(picks, fetcher=fetch):
+    scoreboards, summaries = {}, {}
+    for row in picks.values():
+        if row["result"] and row["actual"] is not None:
+            continue
+        path = REPOS[row["repo"]][1] or ("soccer/" + row.get("league", "") if row.get("league") else None)
+        d = day_of(row)
+        if not path or not d:
+            continue
+        # Eastern evening games can be listed under the next UTC date.
+        events = []
+        for day in (d - timedelta(days=1), d, d + timedelta(days=1)):
+            key = path, day
+            if key not in scoreboards:
+                try:
+                    scoreboards[key] = json.loads(fetcher(ESPN.format(path, f"scoreboard?dates={day:%Y%m%d}&limit=1000"))).get("events", [])
+                except (HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
+                    print(f"Scoreboard unavailable {path} {day}: {exc}", file=sys.stderr)
+                    scoreboards[key] = []
+            events.extend(scoreboards[key])
+        events = list({str(event.get("id")): event for event in events}.values())
+        event = match_event(row, events)
+        if not event or not final(event):
+            continue
+        if row["player"]:
+            key = path, str(event["id"])
+            if key not in summaries:
+                try:
+                    summaries[key] = json.loads(fetcher(ESPN.format(path, f"summary?event={event['id']}")))
+                except (HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
+                    print(f"Boxscore unavailable {key}: {exc}", file=sys.stderr)
+                    summaries[key] = {}
+            actual = player_stat(summaries[key], row)
+        else:
+            scores = [number(c.get("score")) for c in teams(event)]
+            actual = sum(scores) if len(scores) == 2 and all(s is not None for s in scores) else None
+        if actual is None:
+            continue
+        row["actual"] = actual
+        if not row["result"] and row["line"] is not None and row["side"]:
+            diff = actual - row["line"]
+            row["result"] = "PUSH" if diff == 0 else ("WIN" if (diff > 0) == (row["side"] == "over") else "LOSS")
+
+
+def metrics(rows):
+    wins = sum(r["result"] == "WIN" for r in rows)
+    losses = sum(r["result"] == "LOSS" for r in rows)
+    pushes = sum(r["result"] == "PUSH" for r in rows)
+    priced = [r for r in rows if r["result"] in ("WIN", "LOSS") and r["odds"] is not None and abs(r["odds"]) >= 100]
+    profit = sum((-1 if r["result"] == "LOSS" else (r["odds"] / 100 if r["odds"] > 0 else 100 / -r["odds"])) for r in priced)
+    errors = [r["actual"] - r["projection"] for r in rows if r["actual"] is not None and r["projection"] is not None]
+    return {"wins": wins, "losses": losses, "pushes": pushes,
+            "win_pct": round(100 * wins / (wins + losses), 2) if wins + losses else None,
+            "roi_pct": round(100 * profit / len(priced), 2) if priced else None,
+            "priced_bets": len(priced), "projection_error": round(sum(errors) / len(errors), 2) if errors else None}
+
+
+def bucket(p):
+    if p is None:
+        return "Unknown"
+    return "<65%" if p < .65 else "65.0%-69.9%" if p < .70 else "70.0%-74.9%" if p < .75 else "75.0%+"
+
+
+def grouped(rows, fields):
+    groups = defaultdict(list)
+    for row in rows:
+        groups[tuple(row[field] for field in fields)].append(row)
+    return [{**dict(zip(fields, key)), **metrics(group)} for key, group in sorted(groups.items())]
+
+
+def analytics(picks, today=None):
+    today = today or date.today()
+    rows = list(picks.values())
+    graded = [r for r in rows if r["result"]]
+    props = [{**r, "bucket": bucket(r["probability"])} for r in graded if r["repo"] in ("NBA-Player-Props", "NHL-Player-Props")]
+    alerts = []
+    for sport in REPOS.values():
+        name = sport[0]
+        if any(a.get("sport") == name and a["type"] == "projection_drift" for a in alerts):
+            continue
+        recent = [r for r in rows if r["sport"] == name and r["category"] == "Total" and r["date"] and
+                  (today - timedelta(days=6)).isoformat() <= r["date"] <= today.isoformat()]
+        errors = [r["actual"] - r["projection"] for r in recent if r["actual"] is not None and r["projection"] is not None]
+        if errors and sum(errors) / len(errors) < -4:
+            alerts.append({"type": "projection_drift", "sport": name, "sample": len(errors),
+                           "message": f"{name} totals over-projected by {-sum(errors)/len(errors):.2f} points over 7 days."})
+    vetoes = defaultdict(list)
+    for row in graded:
+        reason = row["reason"].strip()
+        if row["decision"] == "PASS" and reason and not re.search(r";|\band\b", reason, re.I):
+            vetoes[(row["sport"], reason)].append(row)
+    for (sport, reason), group in sorted(vetoes.items()):
+        m = metrics(group)
+        if m["win_pct"] is not None and m["win_pct"] > 57:
+            alerts.append({"type": "missed_gem", "sport": sport, "sample": m["wins"] + m["losses"],
+                           "message": f"{sport} PASS segment '{reason}' won {m['win_pct']:.2f}% (single stated reason; consensus not verified)."})
+    return {"overall": grouped(graded, ("sport", "decision")), "prop_tiers": grouped(props, ("sport", "bucket", "market_type", "category")),
+            "prop_buckets": grouped(props, ("sport", "bucket")), "alerts": alerts,
+            "recent_audit": sorted(graded, key=lambda r: r["date"], reverse=True)[:10],
+            "pending": sum(not r["result"] for r in rows), "total_picks": len(rows)}
+
+
+def pct(value):
+    return "—" if value is None else f"{value:.2f}%"
+
+
+def safe(value):
+    return str("—" if value is None or value == "" else value).replace("|", "\\|").replace("\n", " ").replace("\r", " ")
+
+
+def render(data):
+    lines = ["# Sports Model Tracker", "", "## Overall PLAY vs. PASS by Sport", "",
+             "| Sport | Decision | W-L-P | Win % | ROI % |", "|---|---|---:|---:|---:|"]
+    for r in data["overall"]:
+        lines.append(f"| {safe(r['sport'])} | {r['decision']} | {r['wins']}-{r['losses']}-{r['pushes']} | {pct(r['win_pct'])} | {pct(r['roi_pct'])} |")
+    lines += ["", "## NBA & NHL Prop Win % by Probability Bucket", "",
+              "| Sport | Bucket | W-L-P | Win % | ROI % |", "|---|---|---:|---:|---:|"]
+    for r in data["prop_buckets"]:
+        lines.append(f"| {safe(r['sport'])} | {safe(r['bucket'])} | {r['wins']}-{r['losses']}-{r['pushes']} | {pct(r['win_pct'])} | {pct(r['roi_pct'])} |")
+    lines += ["", "## Top Automated Calibration Insights", ""]
+    lines += [f"- {safe(a['message'])} (n={a['sample']})" for a in data["alerts"][:5]] or ["- No alerts yet."]
+    lines += ["", "## Recent Box-Score Audit", "", "| Date | Sport | Pick | Decision | Result | Actual | Error |",
+              "|---|---|---|---|---|---:|---:|"]
+    for r in data["recent_audit"]:
+        error = r["actual"] - r["projection"] if r["actual"] is not None and r["projection"] is not None else None
+        lines.append(f"| {safe(r['date'])} | {safe(r['sport'])} | {safe(r['player'] or r['matchup'])} {safe(r['market'])} {safe(r['line'])} | {r['decision']} | {r['result']} | {safe(r['actual'])} | {f'{error:+.2f}' if error is not None else '—'} |")
+    lines += ["", f"Pending: {data['pending']} of {data['total_picks']} picks.",
+              "Win % excludes pushes. ROI uses one-unit stakes on graded picks with valid American odds; missing odds are excluded. PASS returns are hypothetical.",
+              "Probability tiers use published model probabilities only; unknown values are not inferred. Full market/category breakdown and sample sizes are in `analytics_insights.json`.", ""]
+    return "\n".join(lines)
+
+
+def main():
+    RESULTS.mkdir(exist_ok=True)
+    cache_path = RESULTS / "audit_log.json"
+    try:
+        saved = json.loads(cache_path.read_text())
+    except FileNotFoundError:
+        saved = []
+    picks = {identity(row): row for row in saved}
+    for key, row in ingest().items():
+        old = picks.get(key)
+        if old:
+            for field in ("result", "actual"):
+                if row[field] in ("", None):
+                    row[field] = old[field]
+        picks[key] = row
+    grade(picks)
+    insights = analytics(picks)
+    cache_path.write_text(json.dumps(list(picks.values()), indent=2, allow_nan=False) + "\n")
+    (RESULTS / "analytics_insights.json").write_text(json.dumps(insights, indent=2, allow_nan=False) + "\n")
+    (RESULTS / "README.md").write_text(render(insights))
+
+
+if __name__ == "__main__":
+    main()
