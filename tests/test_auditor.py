@@ -122,6 +122,36 @@ class AuditorTests(unittest.TestCase):
         self.assertIsNone(auditor.metrics([row])["roi_pct"])
         self.assertEqual(auditor.safe(0), "0")
 
+    def test_prop_logs_are_ingested_and_tables_split_in_bucket_order(self):
+        nhl = ("date,player,market,point,side,american_odds,model_probability,recommendation,grade\n"
+               "2026-12-29,Jane,player_points,0.5,Over,+150,0.80,gated,win\n"
+               "2026-12-29,June,player_points,0.5,Over,-120,0.60,TOP PRIORITY,loss\n")
+
+        def fake(url):
+            if url.endswith("/NHL-Player-Props/main/data/daily_props_log.csv"):
+                return nhl
+            raise HTTPError(url, 404, "missing", {}, None)
+
+        data = auditor.analytics(auditor.ingest(fake))
+        self.assertEqual(data["game_totals"], [])
+        self.assertEqual([(r["decision"], r["roi_pct"]) for r in data["player_props"]],
+                         [("PASS", 150.0), ("PLAY", -100.0)])
+        report = auditor.render(data)
+        self.assertIn("| CFB | PLAY | 0-0-0 |", report)
+        positions = [report.index(f"| NHL | {bucket} |") for bucket in auditor.BUCKETS]
+        self.assertEqual(positions, sorted(positions))
+
+    def test_driver_note_uses_box_score_then_pregame_reason(self):
+        def team(made):
+            return {"statistics": [{"name": "fieldGoalsMade-fieldGoalsAttempted", "displayValue": made},
+                                   {"name": "turnovers", "displayValue": "10"}]}
+        row = auditor.normalize({"game_id": "1", "date": "2026-12-30", "market": "Over", "line": 200,
+                                 "decision": "PLAY", "reason": "OUT: Jane Doe; +2 pp edge"}, "NBA-Scoring-Model")
+        self.assertEqual(auditor.driver_note(row), "Pregame: OUT: Jane Doe")
+        summary = {"boxscore": {"teams": [team("30-60"), team("20-60")]}}
+        auditor.add_drivers([row], lambda _: json.dumps(summary))
+        self.assertEqual(auditor.driver_note(row), "FG 42% (50-120), 20 turnovers")
+
     def test_unknown_prop_category_does_not_break_grouping(self):
         rows = [auditor.normalize({"date": "2026-12-30", "player": "Jane", "market": market,
                                    "line": 1.5, "decision": "PLAY", "result": "WIN"}, "NBA-Player-Props")

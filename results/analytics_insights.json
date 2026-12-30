@@ -67,6 +67,50 @@
       "projection_error": -2.24
     },
     {
+      "sport": "NFL",
+      "decision": "PASS",
+      "wins": 452,
+      "losses": 482,
+      "pushes": 0,
+      "win_pct": 48.39,
+      "roi_pct": -7.61,
+      "priced_bets": 934,
+      "projection_error": 0.26
+    },
+    {
+      "sport": "NFL",
+      "decision": "PLAY",
+      "wins": 69,
+      "losses": 57,
+      "pushes": 0,
+      "win_pct": 54.76,
+      "roi_pct": -2.13,
+      "priced_bets": 126,
+      "projection_error": -9.15
+    },
+    {
+      "sport": "NHL",
+      "decision": "PASS",
+      "wins": 1489,
+      "losses": 2702,
+      "pushes": 0,
+      "win_pct": 35.53,
+      "roi_pct": -14.91,
+      "priced_bets": 4191,
+      "projection_error": 0.02
+    },
+    {
+      "sport": "NHL",
+      "decision": "PLAY",
+      "wins": 47,
+      "losses": 25,
+      "pushes": 0,
+      "win_pct": 65.28,
+      "roi_pct": 11.31,
+      "priced_bets": 72,
+      "projection_error": -0.09
+    },
+    {
       "sport": "Soccer",
       "decision": "PASS",
       "wins": 10,
@@ -87,6 +131,164 @@
       "roi_pct": -26.49,
       "priced_bets": 6,
       "projection_error": 0.81
+    }
+  ],
+  "game_totals": [
+    {
+      "sport": "CBB",
+      "decision": "PASS",
+      "wins": 22,
+      "losses": 5,
+      "pushes": 0,
+      "win_pct": 81.48,
+      "roi_pct": 26.12,
+      "priced_bets": 22,
+      "projection_error": 8.46
+    },
+    {
+      "sport": "CBB",
+      "decision": "PLAY",
+      "wins": 26,
+      "losses": 17,
+      "pushes": 0,
+      "win_pct": 60.47,
+      "roi_pct": -0.31,
+      "priced_bets": 43,
+      "projection_error": -8.98
+    },
+    {
+      "sport": "CFB",
+      "decision": "PASS",
+      "wins": 11,
+      "losses": 6,
+      "pushes": 0,
+      "win_pct": 64.71,
+      "roi_pct": 27.79,
+      "priced_bets": 4,
+      "projection_error": 5.63
+    },
+    {
+      "sport": "CFB",
+      "decision": "PLAY",
+      "wins": 10,
+      "losses": 6,
+      "pushes": 0,
+      "win_pct": 62.5,
+      "roi_pct": -100.0,
+      "priced_bets": 5,
+      "projection_error": 5.78
+    },
+    {
+      "sport": "NBA",
+      "decision": "PASS",
+      "wins": 20,
+      "losses": 13,
+      "pushes": 0,
+      "win_pct": 60.61,
+      "roi_pct": 1.8,
+      "priced_bets": 10,
+      "projection_error": -4.0
+    },
+    {
+      "sport": "NBA",
+      "decision": "PLAY",
+      "wins": 29,
+      "losses": 19,
+      "pushes": 0,
+      "win_pct": 60.42,
+      "roi_pct": -37.04,
+      "priced_bets": 8,
+      "projection_error": -9.44
+    },
+    {
+      "sport": "Soccer",
+      "decision": "PASS",
+      "wins": 10,
+      "losses": 12,
+      "pushes": 0,
+      "win_pct": 45.45,
+      "roi_pct": -15.12,
+      "priced_bets": 20,
+      "projection_error": -0.43
+    },
+    {
+      "sport": "Soccer",
+      "decision": "PLAY",
+      "wins": 3,
+      "losses": 3,
+      "pushes": 0,
+      "win_pct": 50.0,
+      "roi_pct": -26.49,
+      "priced_bets": 6,
+      "projection_error": 0.81
+    }
+  ],
+  "player_props": [
+    {
+      "sport": "NBA",
+      "decision": "PASS",
+      "wins": 3896,
+      "losses": 7149,
+      "pushes": 0,
+      "win_pct": 35.27,
+      "roi_pct": -28.71,
+      "priced_bets": 8690,
+      "projection_error": -0.09
+    },
+    {
+      "sport": "NBA",
+      "decision": "PLAY",
+      "wins": 514,
+      "losses": 456,
+      "pushes": 0,
+      "win_pct": 52.99,
+      "roi_pct": -9.94,
+      "priced_bets": 970,
+      "projection_error": -2.18
+    },
+    {
+      "sport": "NFL",
+      "decision": "PASS",
+      "wins": 452,
+      "losses": 482,
+      "pushes": 0,
+      "win_pct": 48.39,
+      "roi_pct": -7.61,
+      "priced_bets": 934,
+      "projection_error": 0.26
+    },
+    {
+      "sport": "NFL",
+      "decision": "PLAY",
+      "wins": 69,
+      "losses": 57,
+      "pushes": 0,
+      "win_pct": 54.76,
+      "roi_pct": -2.13,
+      "priced_bets": 126,
+      "projection_error": -9.15
+    },
+    {
+      "sport": "NHL",
+      "decision": "PASS",
+      "wins": 1489,
+      "losses": 2702,
+      "pushes": 0,
+      "win_pct": 35.53,
+      "roi_pct": -14.91,
+      "priced_bets": 4191,
+      "projection_error": 0.02
+    },
+    {
+      "sport": "NHL",
+      "decision": "PLAY",
+      "wins": 47,
+      "losses": 25,
+      "pushes": 0,
+      "win_pct": 65.28,
+      "roi_pct": 11.31,
+      "priced_bets": 72,
+      "projection_error": -0.09
     }
   ],
   "prop_tiers": [
@@ -609,6 +811,162 @@
       "roi_pct": -44.17,
       "priced_bets": 893,
       "projection_error": -0.09
+    },
+    {
+      "sport": "NHL",
+      "bucket": "65.0%-69.9%",
+      "market_type": "Alt",
+      "category": "Points",
+      "wins": 33,
+      "losses": 18,
+      "pushes": 0,
+      "win_pct": 64.71,
+      "roi_pct": 1.57,
+      "priced_bets": 51,
+      "projection_error": -0.14
+    },
+    {
+      "sport": "NHL",
+      "bucket": "65.0%-69.9%",
+      "market_type": "Alt",
+      "category": "SOG",
+      "wins": 46,
+      "losses": 26,
+      "pushes": 0,
+      "win_pct": 63.89,
+      "roi_pct": -5.84,
+      "priced_bets": 72,
+      "projection_error": -0.14
+    },
+    {
+      "sport": "NHL",
+      "bucket": "65.0%-69.9%",
+      "market_type": "Main",
+      "category": "SOG",
+      "wins": 5,
+      "losses": 2,
+      "pushes": 0,
+      "win_pct": 71.43,
+      "roi_pct": 18.55,
+      "priced_bets": 7,
+      "projection_error": 0.31
+    },
+    {
+      "sport": "NHL",
+      "bucket": "70.0%-74.9%",
+      "market_type": "Alt",
+      "category": "Points",
+      "wins": 14,
+      "losses": 5,
+      "pushes": 0,
+      "win_pct": 73.68,
+      "roi_pct": 8.65,
+      "priced_bets": 19,
+      "projection_error": -0.13
+    },
+    {
+      "sport": "NHL",
+      "bucket": "70.0%-74.9%",
+      "market_type": "Alt",
+      "category": "SOG",
+      "wins": 45,
+      "losses": 19,
+      "pushes": 0,
+      "win_pct": 70.31,
+      "roi_pct": -3.84,
+      "priced_bets": 64,
+      "projection_error": -0.05
+    },
+    {
+      "sport": "NHL",
+      "bucket": "70.0%-74.9%",
+      "market_type": "Main",
+      "category": "SOG",
+      "wins": 1,
+      "losses": 0,
+      "pushes": 0,
+      "win_pct": 100.0,
+      "roi_pct": 56.18,
+      "priced_bets": 1,
+      "projection_error": 0.52
+    },
+    {
+      "sport": "NHL",
+      "bucket": "75.0%+",
+      "market_type": "Alt",
+      "category": "Points",
+      "wins": 18,
+      "losses": 1,
+      "pushes": 0,
+      "win_pct": 94.74,
+      "roi_pct": 34.22,
+      "priced_bets": 19,
+      "projection_error": 0.05
+    },
+    {
+      "sport": "NHL",
+      "bucket": "75.0%+",
+      "market_type": "Alt",
+      "category": "SOG",
+      "wins": 166,
+      "losses": 31,
+      "pushes": 0,
+      "win_pct": 84.26,
+      "roi_pct": -4.33,
+      "priced_bets": 197,
+      "projection_error": -0.05
+    },
+    {
+      "sport": "NHL",
+      "bucket": "75.0%+",
+      "market_type": "Main",
+      "category": "SOG",
+      "wins": 1,
+      "losses": 1,
+      "pushes": 0,
+      "win_pct": 50.0,
+      "roi_pct": -23.96,
+      "priced_bets": 2,
+      "projection_error": -0.96
+    },
+    {
+      "sport": "NHL",
+      "bucket": "<65%",
+      "market_type": "Alt",
+      "category": "Points",
+      "wins": 383,
+      "losses": 1189,
+      "pushes": 0,
+      "win_pct": 24.36,
+      "roi_pct": -30.9,
+      "priced_bets": 1572,
+      "projection_error": -0.02
+    },
+    {
+      "sport": "NHL",
+      "bucket": "<65%",
+      "market_type": "Alt",
+      "category": "SOG",
+      "wins": 647,
+      "losses": 1264,
+      "pushes": 0,
+      "win_pct": 33.86,
+      "roi_pct": -7.32,
+      "priced_bets": 1911,
+      "projection_error": 0.04
+    },
+    {
+      "sport": "NHL",
+      "bucket": "<65%",
+      "market_type": "Main",
+      "category": "SOG",
+      "wins": 177,
+      "losses": 171,
+      "pushes": 0,
+      "win_pct": 50.86,
+      "roi_pct": 3.99,
+      "priced_bets": 348,
+      "projection_error": 0.14
     }
   ],
   "prop_buckets": [
@@ -655,6 +1013,50 @@
       "roi_pct": -33.56,
       "priced_bets": 7243,
       "projection_error": -0.07
+    },
+    {
+      "sport": "NHL",
+      "bucket": "65.0%-69.9%",
+      "wins": 84,
+      "losses": 46,
+      "pushes": 0,
+      "win_pct": 64.62,
+      "roi_pct": -1.62,
+      "priced_bets": 130,
+      "projection_error": -0.12
+    },
+    {
+      "sport": "NHL",
+      "bucket": "70.0%-74.9%",
+      "wins": 60,
+      "losses": 24,
+      "pushes": 0,
+      "win_pct": 71.43,
+      "roi_pct": -0.3,
+      "priced_bets": 84,
+      "projection_error": -0.06
+    },
+    {
+      "sport": "NHL",
+      "bucket": "75.0%+",
+      "wins": 185,
+      "losses": 33,
+      "pushes": 0,
+      "win_pct": 84.86,
+      "roi_pct": -1.15,
+      "priced_bets": 218,
+      "projection_error": -0.05
+    },
+    {
+      "sport": "NHL",
+      "bucket": "<65%",
+      "wins": 1207,
+      "losses": 2624,
+      "pushes": 0,
+      "win_pct": 31.51,
+      "roi_pct": -15.97,
+      "priced_bets": 3831,
+      "projection_error": 0.03
     }
   ],
   "alerts": [
@@ -687,6 +1089,84 @@
       "sport": "NBA",
       "sample": 23,
       "message": "NBA PASS segment 'Variance unavailable' won 73.91% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 19,
+      "message": "NHL PASS segment '3+ SOG requires season average >= 4.10 SOG/game' won 68.42% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 1,
+      "message": "NHL PASS segment 'B2B requires season TOI >= 19.00 min/game' won 100.00% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 1,
+      "message": "NHL PASS segment 'SOG L10 1/10 below 6/10 or incomplete' won 100.00% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 8,
+      "message": "NHL PASS segment 'odds worse than -275' won 87.50% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 5,
+      "message": "NHL PASS segment 'offered SOG line below 2.5' won 60.00% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 2,
+      "message": "NHL PASS segment 'points L10 5/10 below 7/10 or incomplete' won 100.00% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 5,
+      "message": "NHL PASS segment 'points props require season TOI >= 18.50 min/game' won 60.00% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 17,
+      "message": "NHL PASS segment 'price below individual-bet floor' won 64.71% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 2,
+      "message": "NHL PASS segment 'season TOI unavailable or below 15.5 min/game' won 100.00% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 14,
+      "message": "NHL PASS segment 'season average below 0.85' won 57.14% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 10,
+      "message": "NHL PASS segment 'season points hit rate below 65% or unverified' won 90.00% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 1,
+      "message": "NHL PASS segment 'team B2B status unavailable' won 100.00% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 8,
+      "message": "NHL PASS segment 'team projected goals unavailable or below 3.15' won 87.50% (single stated reason; consensus not verified)."
     }
   ],
   "recent_audit": [
@@ -921,6 +1401,6 @@
       "reason": ""
     }
   ],
-  "pending": 1109,
-  "total_picks": 13336
+  "pending": 1234,
+  "total_picks": 18784
 }
