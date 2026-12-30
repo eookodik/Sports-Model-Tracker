@@ -45,6 +45,6 @@
 | 2026-12-30 | CBB | Marist Red Foxes @ Mount St. Mary's Mountaineers Over 123.5 | PASS | WIN | 137.0 | +12.58 |
 | 2026-12-30 | CBB | North Florida Ospreys @ Georgia Bulldogs Over 165.5 | PASS | WIN | 167.0 | +2.69 |
 
-Pending: 1093 of 13320 picks.
+Pending: 1109 of 13336 picks.
 Win % excludes pushes. ROI uses one-unit stakes on graded picks with valid American odds; missing odds are excluded. PASS returns are hypothetical.
 Probability tiers use published model probabilities only; unknown values are not inferred. Full market/category breakdown and sample sizes are in `analytics_insights.json`.
