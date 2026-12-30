@@ -13,7 +13,7 @@
 | NFL | PLAY | 15-7-0 | 68.18% | — | 0 |
 | NFL | PASS | 3-2-0 | 60.00% | — | 0 |
 | NHL | PLAY | 18-12-0 | 60.00% | 5.87% | 30 |
-| NHL | PASS | 109-115-0 | 48.66% | -7.60% | 224 |
+| NHL | PASS | 112-118-0 | 48.70% | -7.57% | 230 |
 | Soccer | PLAY | 3-3-0 | 50.00% | -26.49% | 6 |
 | Soccer | PASS | 10-12-0 | 45.45% | -15.12% | 20 |
 
@@ -64,6 +64,6 @@
 | 2026-12-30 | CBB | Marist Red Foxes @ Mount St. Mary's Mountaineers Over 123.5 | PASS | WIN | 137.0 | +12.58 | FG 48% (50-105), 3PT 38% (12-32), 24 turnovers |
 | 2026-12-30 | CBB | North Florida Ospreys @ Georgia Bulldogs Over 165.5 | PASS | WIN | 167.0 | +2.69 | FG 44% (58-133), 3PT 37% (26-70), 31 turnovers |
 
-Pending: 1226 of 19057 picks.
+Pending: 1221 of 19058 picks.
 Win % excludes pushes. ROI uses one-unit stakes on graded picks with valid American odds; missing odds are excluded. PASS returns are hypothetical.
 Probability tiers use published model probabilities only; unknown values are not inferred. Full market/category breakdown and sample sizes are in `analytics_insights.json`.

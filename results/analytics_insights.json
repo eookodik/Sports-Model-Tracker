@@ -91,12 +91,12 @@
     {
       "sport": "NHL",
       "decision": "PASS",
-      "wins": 1598,
-      "losses": 2817,
+      "wins": 1601,
+      "losses": 2820,
       "pushes": 0,
-      "win_pct": 36.19,
-      "roi_pct": -14.54,
-      "priced_bets": 4415,
+      "win_pct": 36.21,
+      "roi_pct": -14.53,
+      "priced_bets": 4421,
       "projection_error": 0.02
     },
     {
@@ -225,13 +225,13 @@
     {
       "sport": "NHL",
       "decision": "PASS",
-      "wins": 109,
-      "losses": 115,
+      "wins": 112,
+      "losses": 118,
       "pushes": 0,
-      "win_pct": 48.66,
-      "roi_pct": -7.6,
-      "priced_bets": 224,
-      "projection_error": 2.15
+      "win_pct": 48.7,
+      "roi_pct": -7.57,
+      "priced_bets": 230,
+      "projection_error": 1.21
     },
     {
       "sport": "NHL",
@@ -1156,6 +1156,12 @@
       "type": "missed_gem",
       "sport": "NHL",
       "sample": 1,
+      "message": "NHL PASS segment 'Goalies: Anthony Stolarz 0.906 Projected vs Lukas Dostal 0.850 Projected | Rest: 1d+ | PASS: 6.96 proj (-2.4% edge).' won 100.00% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 1,
       "message": "NHL PASS segment 'Goalies: Brandon Bussi 0.907 Confirmed vs Sergei Murashov 0.893 Confirmed | Rest: CAR: Road B2B | PASS: 7.34 proj (+0.2% edge).' won 100.00% (single stated reason; consensus not verified)."
     },
     {
@@ -1169,6 +1175,18 @@
       "sport": "NHL",
       "sample": 1,
       "message": "NHL PASS segment 'Goalies: Jake Oettinger 0.908 Confirmed vs Linus Ullmark 0.928 Confirmed | Rest: 1d+ | PASS: 4.86 proj (-1.6% edge).' won 100.00% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 1,
+      "message": "NHL PASS segment 'Goalies: Joel Hofer 0.918 Projected vs Scott Wedgewood 0.887 Confirmed | Rest: 1d+ | PASS: 7.10 proj (-1.7% edge).' won 100.00% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 1,
+      "message": "NHL PASS segment 'Goalies: Joseph Woll 0.896 Projected vs Philipp Grubauer 0.891 Projected | Rest: 1d+ | PASS: 6.47 proj (-1.1% edge).' won 100.00% (single stated reason; consensus not verified)."
     },
     {
       "type": "missed_gem",
@@ -1485,6 +1503,6 @@
       "driver": "FG 44% (58-133), 3PT 37% (26-70), 31 turnovers"
     }
   ],
-  "pending": 1226,
-  "total_picks": 19057
+  "pending": 1221,
+  "total_picks": 19058
 }
