@@ -106,6 +106,14 @@ class AuditorTests(unittest.TestCase):
                                  "line": 200, "decision": "PASS", "result": "WIN"}, "NBA-Scoring-Model")
         self.assertIsNone(auditor.match_event(row, [event("1"), event("2")]))
         self.assertIsNone(auditor.metrics([row])["roi_pct"])
+        self.assertEqual(auditor.safe(0), "0")
+
+    def test_unknown_prop_category_does_not_break_grouping(self):
+        rows = [auditor.normalize({"date": "2026-12-30", "player": "Jane", "market": market,
+                                   "line": 1.5, "decision": "PLAY", "result": "WIN"}, "NBA-Player-Props")
+                for market in ("player_points", "player_steals")]
+        data = auditor.analytics(dict(enumerate(rows)))
+        self.assertEqual({row["category"] for row in data["prop_tiers"]}, {"Points", "Unknown"})
 
 
 if __name__ == "__main__":

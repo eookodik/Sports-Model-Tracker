@@ -174,7 +174,7 @@ def normalize(row, repo):
         "game_id": game_id, "league": SOCCER_LEAGUES.get(source_sport) or SOCCER_LEAGUES.get(league, ""),
         "matchup": matchup,
         "player": str(player or ""), "team": str(first(row, "team", "team_abbr") or ""),
-        "market": market, "category": category(row) if player else "Total",
+        "market": market, "category": (category(row) or "Unknown") if player else "Total",
         "market_type": "Alt" if any(x in market.lower() for x in ("alt", "alternate")) else "Main",
         "line": pick_line(row), "side": side, "book": str(first(row, "book", "sportsbook", "bookmaker", "retail_book", "market_provider") or ""),
         "decision": decision(row), "probability": probability,
@@ -397,7 +397,7 @@ def pct(value):
 
 
 def safe(value):
-    return str(value or "—").replace("|", "\\|").replace("\n", " ").replace("\r", " ")
+    return str("—" if value is None or value == "" else value).replace("|", "\\|").replace("\n", " ").replace("\r", " ")
 
 
 def render(data):
