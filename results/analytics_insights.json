@@ -3,46 +3,46 @@
     {
       "sport": "CBB",
       "decision": "PASS",
-      "wins": 22,
-      "losses": 5,
+      "wins": 27,
+      "losses": 8,
       "pushes": 0,
-      "win_pct": 81.48,
-      "roi_pct": 26.12,
-      "priced_bets": 22,
-      "projection_error": 8.46
+      "win_pct": 77.14,
+      "roi_pct": 18.27,
+      "priced_bets": 29,
+      "projection_error": 4.28
     },
     {
       "sport": "CBB",
       "decision": "PLAY",
       "wins": 26,
-      "losses": 17,
+      "losses": 20,
       "pushes": 0,
-      "win_pct": 60.47,
-      "roi_pct": -0.31,
-      "priced_bets": 43,
-      "projection_error": -8.98
+      "win_pct": 56.52,
+      "roi_pct": -6.81,
+      "priced_bets": 46,
+      "projection_error": -10.23
     },
     {
       "sport": "CFB",
       "decision": "PASS",
-      "wins": 11,
+      "wins": 19,
       "losses": 6,
       "pushes": 0,
-      "win_pct": 64.71,
-      "roi_pct": 27.79,
-      "priced_bets": 4,
-      "projection_error": 5.63
+      "win_pct": 76.0,
+      "roi_pct": 47.13,
+      "priced_bets": 9,
+      "projection_error": 15.54
     },
     {
       "sport": "CFB",
       "decision": "PLAY",
       "wins": 10,
-      "losses": 6,
+      "losses": 7,
       "pushes": 0,
-      "win_pct": 62.5,
+      "win_pct": 58.82,
       "roi_pct": -100.0,
-      "priced_bets": 5,
-      "projection_error": 5.78
+      "priced_bets": 6,
+      "projection_error": 7.69
     },
     {
       "sport": "NBA",
@@ -91,12 +91,12 @@
     {
       "sport": "NHL",
       "decision": "PASS",
-      "wins": 1601,
-      "losses": 2820,
+      "wins": 1603,
+      "losses": 2822,
       "pushes": 0,
-      "win_pct": 36.21,
-      "roi_pct": -14.53,
-      "priced_bets": 4421,
+      "win_pct": 36.23,
+      "roi_pct": -14.51,
+      "priced_bets": 4425,
       "projection_error": 0.02
     },
     {
@@ -113,70 +113,70 @@
     {
       "sport": "Soccer",
       "decision": "PASS",
-      "wins": 10,
-      "losses": 12,
+      "wins": 25,
+      "losses": 24,
       "pushes": 0,
-      "win_pct": 45.45,
-      "roi_pct": -15.12,
-      "priced_bets": 20,
-      "projection_error": -0.43
+      "win_pct": 51.02,
+      "roi_pct": -4.19,
+      "priced_bets": 42,
+      "projection_error": -0.06
     },
     {
       "sport": "Soccer",
       "decision": "PLAY",
       "wins": 3,
-      "losses": 3,
+      "losses": 5,
       "pushes": 0,
-      "win_pct": 50.0,
-      "roi_pct": -26.49,
-      "priced_bets": 6,
-      "projection_error": 0.81
+      "win_pct": 37.5,
+      "roi_pct": -44.87,
+      "priced_bets": 8,
+      "projection_error": 0.29
     }
   ],
   "game_totals": [
     {
       "sport": "CBB",
       "decision": "PASS",
-      "wins": 22,
-      "losses": 5,
+      "wins": 27,
+      "losses": 8,
       "pushes": 0,
-      "win_pct": 81.48,
-      "roi_pct": 26.12,
-      "priced_bets": 22,
-      "projection_error": 8.46
+      "win_pct": 77.14,
+      "roi_pct": 18.27,
+      "priced_bets": 29,
+      "projection_error": 4.28
     },
     {
       "sport": "CBB",
       "decision": "PLAY",
       "wins": 26,
-      "losses": 17,
+      "losses": 20,
       "pushes": 0,
-      "win_pct": 60.47,
-      "roi_pct": -0.31,
-      "priced_bets": 43,
-      "projection_error": -8.98
+      "win_pct": 56.52,
+      "roi_pct": -6.81,
+      "priced_bets": 46,
+      "projection_error": -10.23
     },
     {
       "sport": "CFB",
       "decision": "PASS",
-      "wins": 11,
+      "wins": 19,
       "losses": 6,
       "pushes": 0,
-      "win_pct": 64.71,
-      "roi_pct": 27.79,
-      "priced_bets": 4,
-      "projection_error": 5.63
+      "win_pct": 76.0,
+      "roi_pct": 47.13,
+      "priced_bets": 9,
+      "projection_error": 15.54
     },
     {
       "sport": "CFB",
       "decision": "PLAY",
       "wins": 10,
-      "losses": 6,
+      "losses": 7,
       "pushes": 0,
-      "win_pct": 62.5,
+      "win_pct": 58.82,
       "roi_pct": -100.0,
-      "priced_bets": 5,
-      "projection_error": 5.78
+      "priced_bets": 6,
+      "projection_error": 7.69
     },
     {
       "sport": "NBA",
@@ -225,13 +225,13 @@
     {
       "sport": "NHL",
       "decision": "PASS",
-      "wins": 112,
-      "losses": 118,
+      "wins": 114,
+      "losses": 120,
       "pushes": 0,
-      "win_pct": 48.7,
-      "roi_pct": -7.57,
-      "priced_bets": 230,
-      "projection_error": 1.21
+      "win_pct": 48.72,
+      "roi_pct": -7.45,
+      "priced_bets": 234,
+      "projection_error": 0.99
     },
     {
       "sport": "NHL",
@@ -247,24 +247,24 @@
     {
       "sport": "Soccer",
       "decision": "PASS",
-      "wins": 10,
-      "losses": 12,
+      "wins": 25,
+      "losses": 24,
       "pushes": 0,
-      "win_pct": 45.45,
-      "roi_pct": -15.12,
-      "priced_bets": 20,
-      "projection_error": -0.43
+      "win_pct": 51.02,
+      "roi_pct": -4.19,
+      "priced_bets": 42,
+      "projection_error": -0.06
     },
     {
       "sport": "Soccer",
       "decision": "PLAY",
       "wins": 3,
-      "losses": 3,
+      "losses": 5,
       "pushes": 0,
-      "win_pct": 50.0,
-      "roi_pct": -26.49,
-      "priced_bets": 6,
-      "projection_error": 0.81
+      "win_pct": 37.5,
+      "roi_pct": -44.87,
+      "priced_bets": 8,
+      "projection_error": 0.29
     }
   ],
   "player_props": [
@@ -1595,6 +1595,18 @@
       "message": "NBA totals over-projected by 6.18 points over 7 days."
     },
     {
+      "type": "projection_drift",
+      "sport": "CBB",
+      "sample": 85,
+      "message": "CBB totals over-projected by 4.42 points over 7 days."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "CFB",
+      "sample": 2,
+      "message": "CFB PASS segment '48F, 6 mph | OUT: Louisville QB1' won 100.00% (single stated reason; consensus not verified)."
+    },
+    {
       "type": "missed_gem",
       "sport": "CFB",
       "sample": 1,
@@ -1652,7 +1664,19 @@
       "type": "missed_gem",
       "sport": "NHL",
       "sample": 1,
+      "message": "NHL PASS segment 'Goalies: Connor Hellebuyck 0.905 Expected vs Karel Vejmelka 0.884 Confirmed | Rest: 1d+ | PASS: 6.24 proj (-2.2% edge).' won 100.00% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 1,
       "message": "NHL PASS segment 'Goalies: Daniil Tarasov 0.894 Confirmed vs Dylan Garand 0.899 Confirmed | Rest: DET: Road B2B | PASS: 6.26 proj (-2.2% edge).' won 100.00% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 1,
+      "message": "NHL PASS segment 'Goalies: Eric Comrie Confirmed vs Dustin Wolf 0.883 Confirmed | Rest: SJS: Road B2B | PASS: 6.60 proj (-2.0% edge).' won 100.00% (single stated reason; consensus not verified)."
     },
     {
       "type": "missed_gem",
@@ -1882,7 +1906,10 @@
       "reason": "",
       "source_event_id": "ca92c191ebf7361ea56f9bbc09a5f51b",
       "source_result": "WIN",
-      "source_actual": 1.0
+      "source_actual": 1.0,
+      "espn_verified": true,
+      "espn_event_id": "401873155",
+      "driver": "DET 17, NYG 10; 7 receptions, 11 targets, 1 receiving TD"
     },
     {
       "repo": "NFL-Player-Props",
@@ -1908,7 +1935,10 @@
       "reason": "",
       "source_event_id": "ca92c191ebf7361ea56f9bbc09a5f51b",
       "source_result": "WIN",
-      "source_actual": 275.0
+      "source_actual": 275.0,
+      "espn_verified": true,
+      "espn_event_id": "401873155",
+      "driver": "DET 17, NYG 10; 24/32 passing C/ATT, 0 receptions"
     },
     {
       "repo": "NFL-Player-Props",
@@ -1934,7 +1964,10 @@
       "reason": "",
       "source_event_id": "ca92c191ebf7361ea56f9bbc09a5f51b",
       "source_result": "LOSS",
-      "source_actual": 94.0
+      "source_actual": 94.0,
+      "espn_verified": true,
+      "espn_event_id": "401873155",
+      "driver": "DET 17, NYG 10; 25 carries, 1 rushing TD, 4 receptions, 6 targets, 1 receiving TD, 0 receptions"
     },
     {
       "repo": "NFL-Player-Props",
@@ -1960,7 +1993,10 @@
       "reason": "",
       "source_event_id": "ca92c191ebf7361ea56f9bbc09a5f51b",
       "source_result": "WIN",
-      "source_actual": 104.0
+      "source_actual": 104.0,
+      "espn_verified": true,
+      "espn_event_id": "401873155",
+      "driver": "DET 17, NYG 10; 5 receptions, 9 targets, 0 receiving TD"
     },
     {
       "repo": "NFL-Player-Props",
@@ -1986,7 +2022,10 @@
       "reason": "",
       "source_event_id": "ca92c191ebf7361ea56f9bbc09a5f51b",
       "source_result": "LOSS",
-      "source_actual": 3.0
+      "source_actual": 3.0,
+      "espn_verified": true,
+      "espn_event_id": "401873155",
+      "driver": "DET 17, NYG 10; 1 carries, 0 rushing TD, 3 receptions, 8 targets, 0 receiving TD"
     },
     {
       "repo": "NFL-Player-Props",
@@ -2012,7 +2051,10 @@
       "reason": "",
       "source_event_id": "b1c4ec04c3398a9efa25492000858384",
       "source_result": "WIN",
-      "source_actual": 1.0
+      "source_actual": 1.0,
+      "espn_verified": true,
+      "espn_event_id": "401873154",
+      "driver": "DAL 24, JAX 30; 15 carries, 1 rushing TD"
     },
     {
       "repo": "NFL-Player-Props",
@@ -2038,7 +2080,10 @@
       "reason": "",
       "source_event_id": "b1c4ec04c3398a9efa25492000858384",
       "source_result": "LOSS",
-      "source_actual": 141.0
+      "source_actual": 141.0,
+      "espn_verified": true,
+      "espn_event_id": "401873154",
+      "driver": "DAL 24, JAX 30; 12/24 passing C/ATT, 4 carries, 0 rushing TD"
     },
     {
       "repo": "NFL-Player-Props",
@@ -2064,7 +2109,10 @@
       "reason": "",
       "source_event_id": "b1c4ec04c3398a9efa25492000858384",
       "source_result": "WIN",
-      "source_actual": 79.0
+      "source_actual": 79.0,
+      "espn_verified": true,
+      "espn_event_id": "401873154",
+      "driver": "DAL 24, JAX 30; 13 carries, 0 rushing TD, 1 receptions, 1 targets, 0 receiving TD"
     },
     {
       "repo": "NFL-Player-Props",
@@ -2090,7 +2138,10 @@
       "reason": "",
       "source_event_id": "b1c4ec04c3398a9efa25492000858384",
       "source_result": "WIN",
-      "source_actual": 93.0
+      "source_actual": 93.0,
+      "espn_verified": true,
+      "espn_event_id": "401873154",
+      "driver": "DAL 24, JAX 30; 6 receptions, 6 targets, 1 receiving TD"
     },
     {
       "repo": "NFL-Player-Props",
@@ -2116,7 +2167,10 @@
       "reason": "",
       "source_event_id": "b1c4ec04c3398a9efa25492000858384",
       "source_result": "LOSS",
-      "source_actual": 1.0
+      "source_actual": 1.0,
+      "espn_verified": true,
+      "espn_event_id": "401873154",
+      "driver": "DAL 24, JAX 30; 1 receptions, 7 targets, 0 receiving TD"
     },
     {
       "repo": "NFL-Player-Props",
@@ -2124,9 +2178,9 @@
       "date": "2026-12-27",
       "game_id": "",
       "league": "",
-      "matchup": "MIN vs WAS",
-      "player": "Aaron Jones",
-      "team": "MIN",
+      "matchup": "CAR vs PIT",
+      "player": "Tetairoa McMillan",
+      "team": "CAR",
       "market": "player_anytime_td",
       "category": "Anytime TD",
       "market_type": "Main",
@@ -2134,15 +2188,18 @@
       "side": "over",
       "book": "",
       "decision": "PLAY",
-      "probability": 0.5108,
-      "projection": 0.715,
-      "odds": 160.0,
+      "probability": 0.5189,
+      "projection": 0.732,
+      "odds": 155.0,
       "result": "LOSS",
       "actual": 0.0,
       "reason": "",
-      "source_event_id": "cf5cefa5556bcd0156bd394171ef6c8e",
+      "source_event_id": "74cb0e112d069cdbda1671ae85531f43",
       "source_result": "LOSS",
-      "source_actual": 0.0
+      "source_actual": 0.0,
+      "espn_verified": true,
+      "espn_event_id": "401873144",
+      "driver": "PIT 6, CAR 16; 10 receptions, 15 targets, 0 receiving TD"
     },
     {
       "repo": "NFL-Player-Props",
@@ -2168,7 +2225,10 @@
       "reason": "",
       "source_event_id": "cf5cefa5556bcd0156bd394171ef6c8e",
       "source_result": "LOSS",
-      "source_actual": 231.0
+      "source_actual": 231.0,
+      "espn_verified": true,
+      "espn_event_id": "401873147",
+      "driver": "MIN 10, WSH 17; 27/36 passing C/ATT, 1 carries, 1 rushing TD"
     },
     {
       "repo": "NFL-Player-Props",
@@ -2194,7 +2254,10 @@
       "reason": "",
       "source_event_id": "29425f5c68826d615277cf9be2b82e00",
       "source_result": "LOSS",
-      "source_actual": 51.0
+      "source_actual": 51.0,
+      "espn_verified": true,
+      "espn_event_id": "401873152",
+      "driver": "LV 16, TEN 10; 19 carries, 1 rushing TD, 5 receptions, 5 targets, 0 receiving TD"
     },
     {
       "repo": "NFL-Player-Props",
@@ -2220,7 +2283,10 @@
       "reason": "",
       "source_event_id": "8fd00347b6d77ce384d83cba814430d7",
       "source_result": "LOSS",
-      "source_actual": 22.0
+      "source_actual": 22.0,
+      "espn_verified": true,
+      "espn_event_id": "401873148",
+      "driver": "NO 41, ARI 16; 2 receptions, 9 targets, 0 receiving TD"
     },
     {
       "repo": "NFL-Player-Props",
@@ -2246,7 +2312,10 @@
       "reason": "",
       "source_event_id": "cf5cefa5556bcd0156bd394171ef6c8e",
       "source_result": "WIN",
-      "source_actual": 6.0
+      "source_actual": 6.0,
+      "espn_verified": true,
+      "espn_event_id": "401873147",
+      "driver": "MIN 10, WSH 17; 6 receptions, 9 targets, 0 receiving TD, 0 receptions"
     },
     {
       "repo": "NFL-Player-Props",
@@ -2272,7 +2341,10 @@
       "reason": "",
       "source_event_id": "f1af9705dbd2bbe4f1555f080ad06ba2",
       "source_result": "WIN",
-      "source_actual": 1.0
+      "source_actual": 1.0,
+      "espn_verified": true,
+      "espn_event_id": "401873143",
+      "driver": "SEA 20, LAR 13; 1 carries, 0 rushing TD, 9 receptions, 11 targets, 1 receiving TD"
     },
     {
       "repo": "NFL-Player-Props",
@@ -2298,7 +2370,10 @@
       "reason": "",
       "source_event_id": "f1af9705dbd2bbe4f1555f080ad06ba2",
       "source_result": "LOSS",
-      "source_actual": 173.0
+      "source_actual": 173.0,
+      "espn_verified": true,
+      "espn_event_id": "401873143",
+      "driver": "SEA 20, LAR 13; 19/23 passing C/ATT, 2 carries, 0 rushing TD"
     },
     {
       "repo": "NFL-Player-Props",
@@ -2324,7 +2399,10 @@
       "reason": "",
       "source_event_id": "f1af9705dbd2bbe4f1555f080ad06ba2",
       "source_result": "LOSS",
-      "source_actual": 14.0
+      "source_actual": 14.0,
+      "espn_verified": true,
+      "espn_event_id": "401873143",
+      "driver": "SEA 20, LAR 13; 4 carries, 0 rushing TD, 6 receptions, 9 targets, 0 receiving TD"
     },
     {
       "repo": "NFL-Player-Props",
@@ -2350,7 +2428,10 @@
       "reason": "",
       "source_event_id": "f1af9705dbd2bbe4f1555f080ad06ba2",
       "source_result": "LOSS",
-      "source_actual": 24.0
+      "source_actual": 24.0,
+      "espn_verified": true,
+      "espn_event_id": "401873143",
+      "driver": "SEA 20, LAR 13; 2 receptions, 4 targets, 0 receiving TD"
     },
     {
       "repo": "NFL-Player-Props",
@@ -2376,7 +2457,10 @@
       "reason": "",
       "source_event_id": "f1af9705dbd2bbe4f1555f080ad06ba2",
       "source_result": "LOSS",
-      "source_actual": 2.0
+      "source_actual": 2.0,
+      "espn_verified": true,
+      "espn_event_id": "401873143",
+      "driver": "SEA 20, LAR 13; 24 carries, 0 rushing TD, 2 receptions, 2 targets, 0 receiving TD"
     },
     {
       "repo": "NFL-Player-Props",
@@ -2402,7 +2486,10 @@
       "reason": "",
       "source_event_id": "2828c07018dfafbe96aba205809cc7ac",
       "source_result": "WIN",
-      "source_actual": 2.0
+      "source_actual": 2.0,
+      "espn_verified": true,
+      "espn_event_id": "401873141",
+      "driver": "CHI 21, GB 19; 19 carries, 2 rushing TD, 2 receptions, 2 targets, 0 receiving TD"
     },
     {
       "repo": "NFL-Player-Props",
@@ -2428,7 +2515,10 @@
       "reason": "",
       "source_event_id": "3f226ec5402c6ec4d84a59be80c2fa67",
       "source_result": "LOSS",
-      "source_actual": 114.0
+      "source_actual": 114.0,
+      "espn_verified": true,
+      "espn_event_id": "401873140",
+      "driver": "PHI 13, HOU 17; 16/28 passing C/ATT, 5 carries, 0 rushing TD"
     },
     {
       "repo": "NFL-Player-Props",
@@ -2436,25 +2526,28 @@
       "date": "2026-12-25",
       "game_id": "",
       "league": "",
-      "matchup": "BUF vs DEN",
-      "player": "James Cook",
-      "team": "BUF",
-      "market": "player_rush_yds_alternate",
+      "matchup": "HOU vs PHI",
+      "player": "Woody Marks",
+      "team": "HOU",
+      "market": "player_rush_yds",
       "category": "Rushing Yards",
-      "market_type": "Alt",
-      "line": 89.5,
+      "market_type": "Main",
+      "line": 35.5,
       "side": "over",
       "book": "",
-      "decision": "PLAY",
-      "probability": 0.7222,
-      "projection": 116.06,
-      "odds": -130.0,
-      "result": "LOSS",
-      "actual": 56.0,
+      "decision": "PASS",
+      "probability": 0.5882,
+      "projection": 35.71,
+      "odds": -114.0,
+      "result": "WIN",
+      "actual": 68.0,
       "reason": "",
-      "source_event_id": "126f27c71e8130ef87de0d137e833d9b",
-      "source_result": "LOSS",
-      "source_actual": 56.0
+      "source_event_id": "3f226ec5402c6ec4d84a59be80c2fa67",
+      "source_result": "WIN",
+      "source_actual": 68.0,
+      "espn_verified": true,
+      "espn_event_id": "401873140",
+      "driver": "PHI 13, HOU 17; 17 carries, 0 rushing TD, 2 receptions, 2 targets, 0 receiving TD"
     },
     {
       "repo": "NFL-Player-Props",
@@ -2480,7 +2573,10 @@
       "reason": "",
       "source_event_id": "3f226ec5402c6ec4d84a59be80c2fa67",
       "source_result": "LOSS",
-      "source_actual": 8.0
+      "source_actual": 8.0,
+      "espn_verified": true,
+      "espn_event_id": "401873140",
+      "driver": "PHI 13, HOU 17; 1 carries, 0 rushing TD, 3 receptions, 5 targets, 0 receiving TD"
     },
     {
       "repo": "NFL-Player-Props",
@@ -2506,15 +2602,42 @@
       "reason": "",
       "source_event_id": "126f27c71e8130ef87de0d137e833d9b",
       "source_result": "WIN",
-      "source_actual": 3.0
+      "source_actual": 3.0,
+      "espn_verified": true,
+      "espn_event_id": "401873142",
+      "driver": "DEN 20, BUF 24; 10 carries, 0 rushing TD, 3 receptions, 3 targets, 0 receiving TD"
     }
   ],
   "nfl_prop_verification": {
     "total": 1326,
-    "espn_verified": 0,
+    "espn_verified": 1160,
     "pending_through_today": 28
   },
   "recent_audit": [
+    {
+      "repo": "CBB-Scoring-Model",
+      "sport": "CBB",
+      "date": "2026-12-30",
+      "game_id": "401926066",
+      "league": "",
+      "matchup": "New Haven Chargers @ Nebraska Cornhuskers",
+      "player": "",
+      "team": "",
+      "market": "Over",
+      "category": "Total",
+      "market_type": "Main",
+      "line": 137.5,
+      "side": "over",
+      "book": "fanduel",
+      "decision": "PASS",
+      "probability": 0.510885868920993,
+      "projection": 137.81383745958502,
+      "odds": -154.0,
+      "result": "WIN",
+      "actual": 146.0,
+      "reason": "No reported starter impacts; 66.9 tempo; 137.8 projection",
+      "driver": "FG 44% (54-122), 3PT 35% (26-75), 20 turnovers"
+    },
     {
       "repo": "CBB-Scoring-Model",
       "sport": "CBB",
@@ -2730,32 +2853,8 @@
       "actual": 137.0,
       "reason": "",
       "driver": "FG 48% (50-105), 3PT 38% (12-32), 24 turnovers"
-    },
-    {
-      "repo": "CBB-Scoring-Model",
-      "sport": "CBB",
-      "date": "2026-12-30",
-      "game_id": "401906790",
-      "league": "",
-      "matchup": "North Florida Ospreys @ Georgia Bulldogs",
-      "player": "",
-      "team": "",
-      "market": "Over",
-      "category": "Total",
-      "market_type": "Main",
-      "line": 165.5,
-      "side": "over",
-      "book": "",
-      "decision": "PASS",
-      "probability": 0.4587736916288938,
-      "projection": 164.30947806716154,
-      "odds": -160.0,
-      "result": "WIN",
-      "actual": 167.0,
-      "reason": "",
-      "driver": "FG 44% (58-133), 3PT 37% (26-70), 31 turnovers"
     }
   ],
-  "pending": 1247,
-  "total_picks": 19268
+  "pending": 7548,
+  "total_picks": 25622
 }
