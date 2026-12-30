@@ -1191,7 +1191,8 @@
       "odds": -160.0,
       "result": "WIN",
       "actual": 175.0,
-      "reason": ""
+      "reason": "",
+      "driver": "FG 43% (62-145), 3PT 31% (20-65), 24 turnovers"
     },
     {
       "repo": "CBB-Scoring-Model",
@@ -1214,7 +1215,8 @@
       "odds": -152.0,
       "result": "WIN",
       "actual": 142.0,
-      "reason": ""
+      "reason": "",
+      "driver": "FG 46% (51-111), 3PT 38% (16-42), 23 turnovers"
     },
     {
       "repo": "CBB-Scoring-Model",
@@ -1237,7 +1239,8 @@
       "odds": -158.0,
       "result": "LOSS",
       "actual": 137.0,
-      "reason": ""
+      "reason": "",
+      "driver": "FG 41% (50-121), 3PT 29% (18-63), 29 turnovers"
     },
     {
       "repo": "CBB-Scoring-Model",
@@ -1260,7 +1263,8 @@
       "odds": -160.0,
       "result": "LOSS",
       "actual": 131.0,
-      "reason": ""
+      "reason": "",
+      "driver": "FG 39% (47-121), 3PT 23% (9-39), 14 turnovers"
     },
     {
       "repo": "CBB-Scoring-Model",
@@ -1283,7 +1287,8 @@
       "odds": -145.0,
       "result": "LOSS",
       "actual": 151.0,
-      "reason": ""
+      "reason": "",
+      "driver": "FG 38% (50-131), 3PT 21% (10-48), 25 turnovers"
     },
     {
       "repo": "CBB-Scoring-Model",
@@ -1306,7 +1311,8 @@
       "odds": -160.0,
       "result": "LOSS",
       "actual": 127.0,
-      "reason": ""
+      "reason": "",
+      "driver": "FG 44% (43-98), 3PT 39% (19-49), 35 turnovers"
     },
     {
       "repo": "CBB-Scoring-Model",
@@ -1329,7 +1335,8 @@
       "odds": -154.0,
       "result": "WIN",
       "actual": 140.0,
-      "reason": ""
+      "reason": "",
+      "driver": "FG 42% (47-112), 3PT 33% (15-45), 19 turnovers"
     },
     {
       "repo": "CBB-Scoring-Model",
@@ -1352,7 +1359,8 @@
       "odds": -160.0,
       "result": "WIN",
       "actual": 125.0,
-      "reason": ""
+      "reason": "",
+      "driver": "FG 39% (40-103), 3PT 33% (16-49), 26 turnovers"
     },
     {
       "repo": "CBB-Scoring-Model",
@@ -1375,7 +1383,8 @@
       "odds": -160.0,
       "result": "WIN",
       "actual": 137.0,
-      "reason": ""
+      "reason": "",
+      "driver": "FG 48% (50-105), 3PT 38% (12-32), 24 turnovers"
     },
     {
       "repo": "CBB-Scoring-Model",
@@ -1398,7 +1407,8 @@
       "odds": -160.0,
       "result": "WIN",
       "actual": 167.0,
-      "reason": ""
+      "reason": "",
+      "driver": "FG 44% (58-133), 3PT 37% (26-70), 31 turnovers"
     }
   ],
   "pending": 1234,
