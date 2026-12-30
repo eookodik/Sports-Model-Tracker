@@ -235,6 +235,60 @@ class AuditorTests(unittest.TestCase):
         data = auditor.analytics(dict(enumerate(rows)))
         self.assertEqual({row["category"] for row in data["prop_tiers"]}, {"Points", "Unknown"})
 
+    def test_nfl_prices_markets_and_buckets(self):
+        source = {"event_id": "abc", "kickoff": "2026-12-28T01:00Z", "player": "Jane Doe",
+                  "team": "AAA", "opponent": "BBB", "stat": "receiving_yards",
+                  "market": "player_reception_yds", "line": "49.5", "odds": "-110",
+                  "tier": "TOP PRIORITY", "hit_probability": ".70", "result": "WIN", "actual": "50"}
+        first = auditor.normalize(source, "NFL-Player-Props")
+        second = auditor.normalize({**source, "odds": "+100"}, "NFL-Player-Props")
+        self.assertNotEqual(auditor.identity(first), auditor.identity(second))
+        self.assertEqual((first["matchup"], first["category"]), ("AAA vs BBB", "Receiving Yards"))
+        data = auditor.analytics({auditor.identity(r): r for r in (first, second)}, date(2026, 12, 30))
+        self.assertEqual(data["nfl_prop_markets"][0]["wins"], 2)
+        self.assertEqual(data["prop_buckets"][0]["bucket"], "70.0%-74.9%")
+        self.assertIn("| NFL | 70.0%-74.9% | 2-0-0 |", auditor.render(data))
+        self.assertIn("Source ledger; ESPN not verified", auditor.render(data))
+
+    def test_nfl_boxscore_groups_and_conservative_grading(self):
+        def group(name, labels, values):
+            return {"name": name, "labels": labels, "athletes": [
+                {"athlete": {"displayName": "Jane Doe"}, "stats": values}]}
+        summary = {"boxscore": {"players": [{"team": {"abbreviation": "AAA"}, "statistics": [
+            group("passing", ["C/ATT", "YDS", "TD"], ["20/32", "245", "3"]),
+            group("rushing", ["CAR", "YDS", "TD"], ["5", "25", "1"]),
+            group("receiving", ["REC", "YDS", "TD", "TGTS"], ["4", "54", "0", "7"])]}]}}
+        source = {"event_id": "opaque", "kickoff": "2026-12-28T01:00Z", "player": "Jane Doe",
+                  "team": "AAA", "opponent": "BBB", "tier": "PLAY", "odds": "-110", "line": "0.5"}
+        expected = {"passing_yards": 245, "passing_attempts": 32, "rushing_yards": 25,
+                    "receiving_yards": 54, "receptions": 4, "anytime_td": 1}
+        for market, actual in expected.items():
+            row = auditor.normalize({**source, "stat": market, "market": market}, "NFL-Player-Props")
+            self.assertEqual(auditor.player_stat(summary, row), actual)
+        row = auditor.normalize({**source, "stat": "anytime_td", "market": "player_anytime_td",
+                                 "result": "LOSS", "actual": "0"}, "NFL-Player-Props")
+        def fake(url):
+            return json.dumps(summary if "summary?" in url else {"events": [event()]})
+        auditor.grade({1: row}, fake)
+        self.assertEqual((row["actual"], row["result"], row["source_result"], row["espn_verified"]),
+                         (1, "WIN", "LOSS", True))
+        self.assertIn("7 targets", row["driver"])
+        self.assertIn("source result LOSS", auditor.render(auditor.analytics({1: row}, date(2026, 12, 30))))
+        row["player"] = "Missing"
+        self.assertIsNone(auditor.player_stat(summary, row))
+        summary["boxscore"]["players"][0]["statistics"][0]["athletes"][0]["didNotPlay"] = True
+        row["player"] = "Jane Doe"
+        self.assertIsNone(auditor.player_stat(summary, row))
+
+    def test_nfl_espn_team_aliases(self):
+        game = event()
+        game["competitions"][0]["competitors"][0]["team"]["abbreviation"] = "LAR"
+        game["competitions"][0]["competitors"][1]["team"]["abbreviation"] = "WSH"
+        row = auditor.normalize({"kickoff": "2026-12-28T01:00Z", "player": "Jane",
+                                 "team": "LA", "opponent": "WAS", "stat": "rushing_yards",
+                                 "tier": "PLAY"}, "NFL-Player-Props")
+        self.assertEqual(auditor.match_event(row, [game]), game)
+
 
 if __name__ == "__main__":
     unittest.main()

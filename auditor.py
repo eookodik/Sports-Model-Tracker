@@ -8,7 +8,7 @@ import re
 import sys
 import unicodedata
 from collections import defaultdict
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -112,6 +112,18 @@ def decision(row):
 def category(row):
     market = str(first(row, "stat", "stat_category", "market", "prop_type") or "").lower()
     compact = text(market)
+    if "anytimetd" in compact or "touchdown" in compact:
+        return "Anytime TD"
+    if "pass" in compact and ("attempt" in compact or "att" in compact):
+        return "Passing Attempts"
+    if "pass" in compact and ("yard" in compact or "yds" in compact):
+        return "Passing Yards"
+    if "rush" in compact and ("yard" in compact or "yds" in compact):
+        return "Rushing Yards"
+    if ("receiv" in compact or "reception" in compact) and ("yard" in compact or "yds" in compact):
+        return "Receiving Yards"
+    if "reception" in compact:
+        return "Receptions"
     if any(s in compact for s in ("pointsreboundsassists", "ptsrebast", "pra")):
         return "PRA"
     if any(s in compact for s in ("3pm", "threes", "threepoint", "3point")):
@@ -144,6 +156,10 @@ def pick_line(row):
 
 
 def identity(row):
+    if row.get("repo") == "NFL-Player-Props" and row.get("source_event_id"):
+        return tuple(str(row.get(k, "")).lower().strip() for k in (
+            "repo", "source_event_id", "player", "team", "market", "line", "side", "odds"
+        ))
     # NFL's settled ledger identifies games by date and matchup, without event IDs.
     if row.get("repo") == "NFL-Scoring-Model" and row.get("date") and row.get("matchup"):
         row = {**row, "game_id": ""}
@@ -209,6 +225,8 @@ def normalize(row, repo):
         home = first(row, "home_team", "team_b", "home")
         if away and home:
             matchup = f"{away} @ {home}"
+        elif repo == "NFL-Player-Props" and row.get("team") and row.get("opponent"):
+            matchup = f"{row['team']} vs {row['opponent']}"
     if not player and (not market or TOTAL_PICK.fullmatch(market)):
         market = side.capitalize()
     book = str(first(row, "book", "sportsbook", "bookmaker", "retail_book", "market_provider") or "")
@@ -236,6 +254,8 @@ def normalize(row, repo):
         "projection": projection, "odds": odds,
         "result": result, "actual": actual,
         "reason": str(first(row, "reason", "gate_reason", "block_code", "veto") or ""),
+        **({"source_event_id": str(row.get("event_id") or ""),
+            "source_result": result, "source_actual": actual} if repo == "NFL-Player-Props" else {}),
     }
 
 
@@ -287,7 +307,11 @@ def teams(event):
 
 def team_names(competitor):
     team = competitor.get("team") or {}
-    return {text(team.get(k)) for k in ("abbreviation", "displayName", "shortDisplayName", "name", "location")} - {""}
+    names = {text(team.get(k)) for k in ("abbreviation", "displayName", "shortDisplayName", "name", "location")} - {""}
+    aliases = {"LAR": "la", "WSH": "was"}
+    if team.get("abbreviation") in aliases:
+        names.add(aliases[team["abbreviation"]])
+    return names
 
 
 def match_event(row, events):
@@ -317,6 +341,8 @@ def final(event):
 
 
 def player_stat(summary, row):
+    if row["sport"] == "NFL":
+        return nfl_player_stat(summary, row)
     matches = []
     for team in summary.get("boxscore", {}).get("players", []):
         team_info = team.get("team") or {}
@@ -352,6 +378,44 @@ def player_stat(summary, row):
     return get(row["category"]) if row["category"] in aliases else None
 
 
+def nfl_player_stat(summary, row):
+    matches = []
+    for team in summary.get("boxscore", {}).get("players", []):
+        if row["team"] and text(row["team"]) not in team_names({"team": team.get("team") or {}}):
+            continue
+        for group in team.get("statistics", []):
+            labels = group.get("labels") or group.get("names") or []
+            for athlete in group.get("athletes", []):
+                if text((athlete.get("athlete") or {}).get("displayName")) == text(row["player"]):
+                    if athlete.get("didNotPlay"):
+                        return None
+                    matches.append((text(group.get("name")), dict(zip(
+                        (str(label).upper() for label in labels), athlete.get("stats") or []))))
+    if not matches:
+        return None
+    category_name = row["category"]
+    groups = {"Passing Yards": "passing", "Passing Attempts": "passing",
+              "Rushing Yards": "rushing", "Receiving Yards": "receiving", "Receptions": "receiving"}
+    if category_name == "Anytime TD":
+        # Passing touchdowns belong to the receiver, not the passer.
+        eligible = [stats for name, stats in matches if name in
+                    ("rushing", "receiving", "kickreturns", "puntreturns", "fumbles", "defensive", "interceptions")]
+        if not eligible or any("TD" not in stats or number(stats["TD"]) is None for stats in eligible):
+            return None
+        return sum(number(stats["TD"]) for stats in eligible)
+    name = groups.get(category_name)
+    selected = [stats for group, stats in matches if group == name]
+    if len(selected) != 1:
+        return None
+    stats = selected[0]
+    if category_name == "Passing Attempts":
+        if "C/ATT" in stats:
+            parts = str(stats["C/ATT"]).split("/")
+            return number(parts[1]) if len(parts) == 2 else None
+        return number(stats.get("ATT"))
+    return number(stats.get("REC" if category_name == "Receptions" else "YDS"))
+
+
 def sport_path(row):
     return REPOS[row["repo"]][1] or ("soccer/" + row["league"] if row.get("league") else None)
 
@@ -378,6 +442,23 @@ def find_event(row, fetcher, scoreboards):
 
 def box_note(summary, row):
     box = summary.get("boxscore") or {}
+    if row["sport"] == "NFL" and row["player"]:
+        parts = []
+        for team in box.get("players", []):
+            if row["team"] and text(row["team"]) not in team_names({"team": team.get("team") or {}}):
+                continue
+            for group in team.get("statistics", []):
+                for athlete in group.get("athletes", []):
+                    if text((athlete.get("athlete") or {}).get("displayName")) != text(row["player"]):
+                        continue
+                    stats = dict(zip((str(x).upper() for x in group.get("labels") or group.get("names") or []),
+                                     athlete.get("stats") or []))
+                    name = text(group.get("name"))
+                    for label, description in (("C/ATT", "passing C/ATT"), ("CAR", "carries"),
+                                               ("REC", "receptions"), ("TGTS", "targets"), ("TD", "TD")):
+                        if stats.get(label) not in (None, "") and (label != "TD" or name in ("rushing", "receiving")):
+                            parts.append(f"{stats[label]} {name + ' ' if label == 'TD' else ''}{description}")
+        return ", ".join(parts)
     if row["player"]:
         for team in box.get("players", []):
             for group in team.get("statistics", []):
@@ -455,7 +536,7 @@ def driver_note(row):
 def grade(picks, fetcher=fetch):
     scoreboards, summaries = {}, {}
     for row in picks.values():
-        if row["result"] and row["actual"] is not None:
+        if row["result"] and row["actual"] is not None and (row["repo"] != "NFL-Player-Props" or row.get("espn_verified")):
             continue
         path = sport_path(row)
         event = find_event(row, fetcher, scoreboards)
@@ -476,7 +557,14 @@ def grade(picks, fetcher=fetch):
         if actual is None:
             continue
         row["actual"] = actual
-        if not row["result"] and row["line"] is not None and row["side"]:
+        if row["repo"] == "NFL-Player-Props":
+            row["espn_verified"] = True
+            row["espn_event_id"] = str(event["id"])
+            row["driver"] = box_note(summaries[key], row)
+            scores = [f"{(c.get('team') or {}).get('abbreviation', '')} {c.get('score', '')}" for c in teams(event)]
+            if len(scores) == 2:
+                row["driver"] = "; ".join(filter(None, (", ".join(scores), row["driver"])))
+        if (not row["result"] or row["repo"] == "NFL-Player-Props") and row["line"] is not None and row["side"]:
             diff = actual - row["line"]
             row["result"] = "PUSH" if diff == 0 else ("WIN" if (diff > 0) == (row["side"] == "over") else "LOSS")
 
@@ -508,10 +596,10 @@ def grouped(rows, fields):
 
 
 def analytics(picks, today=None):
-    today = today or date.today()
+    today = today or datetime.now(timezone.utc).date()
     rows = list(picks.values())
     graded = [r for r in rows if r["result"]]
-    props = [{**r, "bucket": bucket(r["probability"])} for r in graded if r["repo"] in ("NBA-Player-Props", "NHL-Player-Props")]
+    props = [{**r, "bucket": bucket(r["probability"])} for r in graded if r["repo"] in ("NBA-Player-Props", "NHL-Player-Props", "NFL-Player-Props")]
     alerts = []
     for sport in REPOS.values():
         name = sport[0]
@@ -535,10 +623,26 @@ def analytics(picks, today=None):
                            "message": f"{sport} PASS segment '{reason}' won {m['win_pct']:.2f}% (single stated reason; consensus not verified)."})
     totals = [r for r in graded if not r["player"] and r["category"] == "Total"]
     player_props = [r for r in graded if r["repo"].endswith("Player-Props")]
+    nfl_props = [r for r in rows if r["repo"] == "NFL-Player-Props"]
+    recent_nfl = []
+    dates = sorted({r["date"] for r in nfl_props if r["date"] and r["date"] <= today.isoformat()}, reverse=True)[:5]
+    for day in dates:
+        day_rows = [r for r in nfl_props if r["date"] == day]
+        for market in ("Anytime TD", "Passing Yards", "Rushing Yards", "Receiving Yards", "Receptions", "Passing Attempts"):
+            candidates = [r for r in day_rows if r["category"] == market]
+            if candidates:
+                recent_nfl.append(max(candidates, key=lambda r: (bool(r.get("espn_verified")), bool(r["result"]),
+                                                                 r["decision"] == "PLAY")))
     return {"overall": grouped(graded, ("sport", "decision")),
             "game_totals": grouped(totals, ("sport", "decision")),
             "player_props": grouped(player_props, ("sport", "decision")), "prop_tiers": grouped(props, ("sport", "bucket", "market_type", "category")),
             "prop_buckets": grouped(props, ("sport", "bucket")), "alerts": alerts,
+            "nfl_prop_markets": grouped([r for r in player_props if r["repo"] == "NFL-Player-Props"], ("category", "decision")),
+            "recent_nfl_audit": recent_nfl,
+            "nfl_prop_verification": {"total": len(nfl_props),
+                                      "espn_verified": sum(bool(r.get("espn_verified")) for r in nfl_props),
+                                      "pending_through_today": sum(not r["result"] and bool(r["date"]) and
+                                                                   r["date"] <= today.isoformat() for r in nfl_props)},
             "recent_audit": sorted(graded, key=lambda r: r["date"], reverse=True)[:10],
             "pending": sum(not r["result"] for r in rows), "total_picks": len(rows)}
 
@@ -565,11 +669,31 @@ def render(data):
                   "| Sport | Decision | W-L-P | Win % | ROI % | Priced Bets |", "|---|---|---:|---:|---:|---:|"]
         lines += [table_row((s, d), found.get((s, d))) for s in sports for d in ("PLAY", "PASS")]
     found = {(r["sport"], r["bucket"]): r for r in data["prop_buckets"]}
-    lines += ["", "## NBA & NHL Prop Win % by Probability Bucket", "",
+    lines += ["", "## Prop Win % by Probability Bucket", "",
+              "Buckets combine PLAY and hypothetical PASS picks; they do not establish an exact optimal cutoff.",
+              "",
               "| Sport | Bucket | W-L-P | Win % | ROI % | Priced Bets |", "|---|---|---:|---:|---:|---:|"]
-    for sport in ("NBA", "NHL"):
+    for sport in PROP_SPORTS:
         buckets = BUCKETS + (("Unknown",) if (sport, "Unknown") in found else ())
         lines += [table_row((sport, b), found.get((sport, b))) for b in buckets]
+    markets = {(r["category"], r["decision"]): r for r in data["nfl_prop_markets"]}
+    lines += ["", "## NFL Props — Hit Rate & ROI by Market", "",
+              "Each distinct published price is a snapshot, not a confirmed wager. Unverified results use source-ledger grades.",
+              "",
+              "| Market | Decision | W-L-P | Hit % | ROI % | Priced Bets |", "|---|---|---:|---:|---:|---:|"]
+    for market in ("Anytime TD", "Passing Yards", "Rushing Yards", "Receiving Yards", "Receptions", "Passing Attempts"):
+        lines += [table_row((market, decision), markets.get((market, decision))) for decision in ("PLAY", "PASS")]
+    lines += ["", "## Recent NFL Prop Box-Score Audit", "",
+              "Dates are source kickoff dates in UTC. ESPN-verified rows include the final score and available player usage; other actuals and results are upstream and have not been independently verified.",
+              f"ESPN-verified: {data['nfl_prop_verification']['espn_verified']} of {data['nfl_prop_verification']['total']} NFL picks. "
+              f"Pending through the current UTC date: {data['nfl_prop_verification']['pending_through_today']}.",
+              "", "| Date (UTC) | Player | Market | Side / line | Projection | Actual | Result | Evidence / box-score context |",
+              "|---|---|---|---|---:|---:|---|---|"]
+    for r in data["recent_nfl_audit"]:
+        note = ("ESPN: " + r.get("driver", "box score")) if r.get("espn_verified") else "Source ledger; ESPN not verified"
+        if r.get("espn_verified") and r.get("source_result") and r["source_result"] != r["result"]:
+            note += f"; source result {r['source_result']}, actual {r.get('source_actual')}"
+        lines.append(f"| {safe(r['date'])} | {safe(r['player'])} ({safe(r['team'])}) | {safe(r['category'])} | {safe(r['side'])} {safe(r['line'])} | {safe(r['projection'])} | {safe(r['actual'])} | {safe(r['result'] or 'PENDING')} | {safe(note)} |")
     lines += ["", "## Top Automated Calibration Insights", ""]
     lines += [f"- {safe(a['message'])} (n={a['sample']})" for a in data["alerts"][:5]] or ["- No alerts yet."]
     lines += ["", "## Recent Box-Score Audit", "", "| Date | Sport | Pick | Decision | Result | Actual | Error | Driver / Box-Score Note |",
@@ -594,13 +718,19 @@ def main():
     fresh = ingest()
     # Drop cached pending slate rows that the prop logs now supersede.
     logged = {row["repo"] for row in fresh.values() if row["repo"] in PROP_LOGS}
+    # Replace pre-migration NFL cache entries with all source price snapshots.
+    nfl_legacy = {identity({**row, "source_event_id": "", "matchup": ""})
+                  for row in fresh.values() if row["repo"] == "NFL-Player-Props"}
+    picks = {key: row for key, row in picks.items()
+             if not (row["repo"] == "NFL-Player-Props" and not row.get("source_event_id")
+                     and identity(row) in nfl_legacy)}
     picks = {key: row for key, row in picks.items()
              if row["repo"] not in logged or row["result"] or key in fresh}
     for key, row in fresh.items():
         old = picks.get(key)
         if old:
-            for field in ("result", "actual"):
-                if row[field] in ("", None):
+            for field in ("result", "actual", "espn_verified", "espn_event_id"):
+                if field in old and (row.get(field) in ("", None) or (field in ("result", "actual") and old.get("espn_verified"))):
                     row[field] = old[field]
             if old.get("driver"):
                 row["driver"] = old["driver"]
