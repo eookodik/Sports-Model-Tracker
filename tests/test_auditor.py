@@ -71,6 +71,82 @@ class AuditorTests(unittest.TestCase):
         self.assertEqual((row["decision"], row["side"], row["line"], row["projection"]),
                          ("PLAY", "over", 42.5, 46))
 
+    def test_historical_totals_ledgers_populate_play_and_pass(self):
+        nfl = ("date,matchup,tier,side,line,score,total,result\n"
+               "2026-12-06,CIN @ CLE,STRONG LEAN,OVER,36.5,10-27,37,WIN\n"
+               "2026-12-06,MIA @ DEN,LEAN,OVER,33.5,10-41,51,WIN\n"
+               "2026-12-13,ATL @ CLE,TOP PRIORITY,OVER,34.5,13-27,40,WIN\n"
+               "2026-12-13,HOU @ WAS,PASS,OVER,41.5,19-22,41,LOSS\n")
+        nhl = ("game_id,date,away,home,forecast_at_utc,side,line,american_odds,tier,quote_source,final_total,result\n"
+               "2026020510,2026-12-11,NYR,DET,2026-12-11T21:00Z,over,5.5,-135,PLAY,The Odds API / FanDuel,9,WIN\n"
+               "2026020510,2026-12-11,NYR,DET,2026-12-11T20:00Z,over,5.5,-140,PASS,The Odds API / FanDuel,9,WIN\n"
+               "2026020510,2026-12-11,NYR,DET,2026-12-11T21:00Z,under,6.0,+120,PASS,The Odds API / FanDuel,9,LOSS\n"
+               "2026020511,2026-12-11,CGY,PHI,2026-12-11T21:00Z,over,6.0,-110,TOP PLAY,The Odds API / FanDuel,7,WIN\n"
+               "2026020511,2026-12-11,CGY,PHI,2026-12-11T21:00Z,under,6.5,+100,PASS \u2014 NON_TARGET_TOTAL,The Odds API / FanDuel,7,LOSS\n")
+        def fake(url):
+            if url.endswith("/NFL-Scoring-Model/main/data/nfl_settled_log.csv"):
+                return nfl
+            if url.endswith("/NHL-Scoring-Model/main/tracking/paper_tracking.csv"):
+                return nhl
+            if url.endswith("/NHL-Scoring-Model/main/results/history_log.csv"):
+                return ("game_id,start_et,matchup,market,main_line,odds,bookmaker,decision\n"
+                        "2026020510,2026-12-11,NYR @ DET,Over,5.5,-135,fanduel,PLAY\n")
+            if url.endswith("/NFL-Scoring-Model/main/results/nfl_slate.json"):
+                return json.dumps({"games": [{"game_id": "401873001", "date": "2026-12-06",
+                                             "matchup": "CIN @ CLE", "buy_down_over": 36.5,
+                                             "decision": "STRONG LEAN"}]})
+            raise HTTPError(url, 404, "missing", {}, None)
+
+        picks = auditor.ingest(fake)
+        self.assertEqual(len(picks), 8)
+        data = auditor.analytics(picks)
+        groups = {(r["sport"], r["decision"]): r for r in data["game_totals"]}
+        self.assertEqual(set(groups), {("NFL", "PLAY"), ("NFL", "PASS"), ("NHL", "PLAY"), ("NHL", "PASS")})
+        self.assertEqual((groups["NFL", "PLAY"]["wins"], groups["NFL", "PASS"]["wins"],
+                          groups["NFL", "PASS"]["losses"]), (2, 1, 1))
+        self.assertEqual((groups["NHL", "PLAY"]["wins"], groups["NHL", "PASS"]["losses"]), (2, 2))
+        row = next(r for r in picks.values() if r["repo"] == "NFL-Scoring-Model")
+        self.assertEqual(row["actual"], 37)
+        self.assertIsNone(row["projection"])
+        self.assertIn("| NHL | PLAY | 2-0-0 |", auditor.render(data))
+
+    def test_embedded_totals_odds_include_winners_in_roi(self):
+        cases = [
+            ("NFL-Scoring-Model", "pick", "OVER 41.5 / -146", "WIN", 41.5, "over", -146),
+            ("NHL-Scoring-Model", "pick", "Over 5.5 (-135)", "WIN", 5.5, "over", -135),
+            ("NHL-Scoring-Model", "market", "Under 6.0 (+120)", "LOSS", 6, "under", 120),
+            ("NBA-Scoring-Model", "line", "Over 205.5 / -110", "PUSH", 205.5, "over", -110),
+            ("CFB-Scoring-Model", "selection", "OVER 41.5 / \u2212146", "WIN", 41.5, "over", -146),
+            ("CBB-Scoring-Model", "bet", "O150.5 (-110 FD)", "WIN", 150.5, "over", -110),
+        ]
+        rows = []
+        for repo, key, pick, result, line, side, odds in cases:
+            with self.subTest(repo=repo, pick=pick):
+                row = auditor.normalize({"date": "2026-12-29", key: pick, "odds": "unavailable",
+                                         "decision": "PLAY", "result": result}, repo)
+                self.assertEqual((row["line"], row["side"], row["odds"]), (line, side, odds))
+                rows.append(row)
+        metrics = auditor.metrics(rows[:3])
+        self.assertEqual(metrics["priced_bets"], 3)
+        self.assertEqual(metrics["roi_pct"], round(100 * (100 / 146 + 100 / 135 - 1) / 3, 2))
+        for value in ("Over 150.5", "Under 205.5", "Over 5.5 (unavailable)", "Over 6.0 / -99"):
+            with self.subTest(unpriced=value):
+                self.assertIsNone(auditor.american_odds(value))
+        self.assertEqual(auditor.american_odds("Over 5.5 (EVEN)"), 100)
+        row = auditor.normalize({"decision": "PLAY", "market": "Over", "line": 41.5,
+                                 "odds": "OVER 41.5 / -146"}, "NFL-Scoring-Model")
+        self.assertEqual(row["odds"], -146)
+
+    def test_nhl_feed_ids_match_espn_by_teams(self):
+        row = auditor.normalize({"date": "2026-12-29", "game_id": "2026020510",
+                                 "matchup": "AAA @ BBB", "market": "Under", "line": 6,
+                                 "decision": "PASS"}, "NHL-Scoring-Model")
+        nhl_event = event("401802001")
+        for competitor, score in zip(nhl_event["competitions"][0]["competitors"], ("2", "3")):
+            competitor["score"] = score
+        auditor.grade({1: row}, lambda _: json.dumps({"events": [nhl_event]}))
+        self.assertEqual((row["actual"], row["result"]), (5, "WIN"))
+
     def test_final_totals_pass_and_pending_games(self):
         def row(side, line, decision):
             return auditor.normalize({"game_id": "1", "date": "2026-12-30", "market": side,
