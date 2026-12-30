@@ -107,7 +107,7 @@ def category(row):
 
 
 def pick_line(row):
-    value = first(row, "line", "bet_line", "buy_down_line", "buydown_total", "main_line", "total_line", "target_line", "current_total", "closing_line")
+    value = first(row, "line", "bet_line", "buy_down_line", "buydown_total", "buy_down_over", "main_line", "fd_main", "total_line", "target_line", "current_total", "closing_line")
     parsed = number(value)
     if parsed is None and value is not None:
         match = re.fullmatch(r"\s*(?:over|under)\s+([0-9]+(?:\.[0-9]+)?)\s*", str(value), re.I)
@@ -131,6 +131,8 @@ def normalize(row, repo):
     side = str(first(row, "side", "selection", "pick", "bet", "target_line") or "").lower()
     if not side and market.lower() in ("over", "under"):
         side = market.lower()
+    if not side and repo == "NFL-Scoring-Model" and row.get("buy_down_over") not in (None, ""):
+        side = "over"
     if not side and player and category(row):
         side = "over"
     if side.startswith("over"):
@@ -155,7 +157,7 @@ def normalize(row, repo):
     away, home = number(row.get("away_score")), number(row.get("home_score"))
     if actual is None and not player and away is not None and home is not None:
         actual = away + home
-    projection = number(first(row, "projection", "projected", "projected_value", "total_proj", "projected_total", "total", "proj_xg"))
+    projection = number(first(row, "projection", "projected", "projected_value", "total_proj", "projected_total", "adjusted_projection", "ensemble_projection", "total", "proj_xg"))
     game_id = str(first(row, "game_id", "event_id", "game") or "")
     if not game_id.isdigit():
         game_id = ""
@@ -175,7 +177,8 @@ def normalize(row, repo):
         "matchup": matchup,
         "player": str(player or ""), "team": str(first(row, "team", "team_abbr") or ""),
         "market": market, "category": (category(row) or "Unknown") if player else "Total",
-        "market_type": "Alt" if any(x in market.lower() for x in ("alt", "alternate")) else "Main",
+        "market_type": "Alt" if (str(row.get("is_alternate", "")).lower() in ("true", "1", "yes") or
+                                 any(x in market.lower() for x in ("alt", "alternate"))) else "Main",
         "line": pick_line(row), "side": side, "book": str(first(row, "book", "sportsbook", "bookmaker", "retail_book", "market_provider") or ""),
         "decision": decision(row), "probability": probability,
         "projection": projection, "odds": number(first(row, "odds", "american_odds", "price", "selected_odds")),
@@ -199,7 +202,8 @@ def rows_from_json(data):
 def ingest(fetcher=fetch):
     picks = {}
     for repo in REPOS:
-        for filename in ("daily_slate.json", "history_log.csv"):
+        filenames = ["daily_slate.json", "history_log.csv"]
+        for filename in filenames:
             try:
                 body = fetcher(RAW.format(repo, filename))
                 rows = rows_from_json(json.loads(body)) if filename.endswith(".json") else csv.DictReader(io.StringIO(body))
@@ -215,6 +219,8 @@ def ingest(fetcher=fetch):
                         picks[key] = row
             except (HTTPError, URLError, TimeoutError, OSError, ValueError, csv.Error) as exc:
                 print(f"Skipping {repo}/{filename}: {exc}", file=sys.stderr)
+                if repo == "NFL-Scoring-Model" and filename == "daily_slate.json" and isinstance(exc, HTTPError) and exc.code == 404:
+                    filenames.append("nfl_slate.json")
     return picks
 
 

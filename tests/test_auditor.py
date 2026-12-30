@@ -53,9 +53,23 @@ class AuditorTests(unittest.TestCase):
         self.assertEqual((soccer["game_id"], soccer["league"], soccer["line"], soccer["side"]), ("", "eng.1", 2.5, "over"))
         prop = auditor.normalize({"date": "2026-12-30", "player": "Jane", "market": "player_assists",
                                   "side": "Under", "probability_under": .72, "probability_over": .28,
-                                  "decision": "PLAY"}, "NBA-Player-Props")
+                                  "is_alternate": True, "decision": "PLAY"}, "NBA-Player-Props")
         self.assertEqual(prop["probability"], .72)
+        self.assertEqual(prop["market_type"], "Alt")
         self.assertEqual(len(auditor.rows_from_json({"props": [1], "watchlist": [2]})), 2)
+
+    def test_nfl_slate_fallback(self):
+        slate = {"games": [{"game_id": "123", "kickoff": "2026-12-30T12:00Z",
+                            "buy_down_over": 42.5, "adjusted_projection": 46,
+                            "decision": "TOP PRIORITY"}]}
+        def fake(url):
+            if url.endswith("/NFL-Scoring-Model/main/results/nfl_slate.json"):
+                return json.dumps(slate)
+            raise HTTPError(url, 404, "missing", {}, None)
+        picks = auditor.ingest(fake)
+        row = next(iter(picks.values()))
+        self.assertEqual((row["decision"], row["side"], row["line"], row["projection"]),
+                         ("PLAY", "over", 42.5, 46))
 
     def test_final_totals_pass_and_pending_games(self):
         def row(side, line, decision):

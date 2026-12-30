@@ -2,7 +2,7 @@
 
 Run `python auditor.py` to ingest the nine model repositories, audit completed games against ESPN, and update the [dashboard](results/README.md), `results/analytics_insights.json`, and persistent `results/audit_log.json`. Python's standard library is sufficient; run offline tests with `python -m unittest discover -s tests` (or `pytest`).
 
-Missing sources, ambiguous games, absent players, unknown lines and unsupported leagues remain ungraded rather than being guessed. ESPN soccer coverage is limited to the leagues mapped in `auditor.py`. Historical results published upstream are retained. The audit log preserves previously ingested daily picks when upstream slates change.
+Missing sources, ambiguous games, absent players, unknown lines and unsupported leagues remain ungraded rather than being guessed. If the NFL daily slate is absent, its published `nfl_slate.json` is used instead. ESPN soccer coverage is limited to the leagues mapped in `auditor.py`. Historical results published upstream are retained. The audit log preserves previously ingested daily picks when upstream slates change.
 
 Win percentage excludes pushes. ROI uses a one-unit stake and published American odds, excludes unpriced bets and pushes, and treats PASS bets as hypothetical. Projection error is actual minus projected. Prop buckets use published model probabilities, not historical hit rates. Drift and single-stated-reason PASS alerts are descriptive, not proof of multi-factor consensus or statistical significance; sample sizes are included.
 
