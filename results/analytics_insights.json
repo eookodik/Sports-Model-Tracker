@@ -69,10 +69,10 @@
     {
       "sport": "NFL",
       "decision": "PASS",
-      "wins": 452,
-      "losses": 482,
+      "wins": 455,
+      "losses": 484,
       "pushes": 0,
-      "win_pct": 48.39,
+      "win_pct": 48.46,
       "roi_pct": -7.61,
       "priced_bets": 934,
       "projection_error": 0.26
@@ -80,10 +80,10 @@
     {
       "sport": "NFL",
       "decision": "PLAY",
-      "wins": 69,
-      "losses": 57,
+      "wins": 84,
+      "losses": 64,
       "pushes": 0,
-      "win_pct": 54.76,
+      "win_pct": 56.76,
       "roi_pct": -2.13,
       "priced_bets": 126,
       "projection_error": -9.15
@@ -91,23 +91,23 @@
     {
       "sport": "NHL",
       "decision": "PASS",
-      "wins": 1489,
-      "losses": 2702,
+      "wins": 1598,
+      "losses": 2817,
       "pushes": 0,
-      "win_pct": 35.53,
-      "roi_pct": -14.91,
-      "priced_bets": 4191,
+      "win_pct": 36.19,
+      "roi_pct": -14.54,
+      "priced_bets": 4415,
       "projection_error": 0.02
     },
     {
       "sport": "NHL",
       "decision": "PLAY",
-      "wins": 47,
-      "losses": 25,
+      "wins": 65,
+      "losses": 37,
       "pushes": 0,
-      "win_pct": 65.28,
-      "roi_pct": 11.31,
-      "priced_bets": 72,
+      "win_pct": 63.73,
+      "roi_pct": 9.71,
+      "priced_bets": 102,
       "projection_error": -0.09
     },
     {
@@ -199,6 +199,50 @@
       "roi_pct": -37.04,
       "priced_bets": 8,
       "projection_error": -9.44
+    },
+    {
+      "sport": "NFL",
+      "decision": "PASS",
+      "wins": 3,
+      "losses": 2,
+      "pushes": 0,
+      "win_pct": 60.0,
+      "roi_pct": null,
+      "priced_bets": 0,
+      "projection_error": null
+    },
+    {
+      "sport": "NFL",
+      "decision": "PLAY",
+      "wins": 15,
+      "losses": 7,
+      "pushes": 0,
+      "win_pct": 68.18,
+      "roi_pct": null,
+      "priced_bets": 0,
+      "projection_error": null
+    },
+    {
+      "sport": "NHL",
+      "decision": "PASS",
+      "wins": 109,
+      "losses": 115,
+      "pushes": 0,
+      "win_pct": 48.66,
+      "roi_pct": -7.6,
+      "priced_bets": 224,
+      "projection_error": 2.15
+    },
+    {
+      "sport": "NHL",
+      "decision": "PLAY",
+      "wins": 18,
+      "losses": 12,
+      "pushes": 0,
+      "win_pct": 60.0,
+      "roi_pct": 5.87,
+      "priced_bets": 30,
+      "projection_error": -0.02
     },
     {
       "sport": "Soccer",
@@ -1106,6 +1150,36 @@
       "type": "missed_gem",
       "sport": "NHL",
       "sample": 1,
+      "message": "NHL PASS segment 'Goalies: Adin Hill 0.902 Projected vs Spencer Knight 0.886 Expected | Rest: VGK: Road B2B | PASS: 6.45 proj (-1.5% edge).' won 100.00% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 1,
+      "message": "NHL PASS segment 'Goalies: Brandon Bussi 0.907 Confirmed vs Sergei Murashov 0.893 Confirmed | Rest: CAR: Road B2B | PASS: 7.34 proj (+0.2% edge).' won 100.00% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 1,
+      "message": "NHL PASS segment 'Goalies: Daniil Tarasov 0.894 Confirmed vs Dylan Garand 0.899 Confirmed | Rest: DET: Road B2B | PASS: 6.26 proj (-2.2% edge).' won 100.00% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 1,
+      "message": "NHL PASS segment 'Goalies: Jake Oettinger 0.908 Confirmed vs Linus Ullmark 0.928 Confirmed | Rest: 1d+ | PASS: 4.86 proj (-1.6% edge).' won 100.00% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 1,
+      "message": "NHL PASS segment 'Goalies: Juuse Saros 0.910 Confirmed vs Dennis Hildeby 0.887 Confirmed | Rest: NSH: Road B2B, TBL: Home B2B | PASS: 6.29 proj (-0.8% edge).' won 100.00% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
+      "sport": "NHL",
+      "sample": 1,
       "message": "NHL PASS segment 'SOG L10 1/10 below 6/10 or incomplete' won 100.00% (single stated reason; consensus not verified)."
     },
     {
@@ -1411,6 +1485,6 @@
       "driver": "FG 44% (58-133), 3PT 37% (26-70), 31 turnovers"
     }
   ],
-  "pending": 1234,
-  "total_picks": 18784
+  "pending": 1226,
+  "total_picks": 19057
 }

@@ -30,6 +30,15 @@ REPOS = {
 RAW = "https://raw.githubusercontent.com/eookodik/{}/main/{}"
 # These repos publish graded history outside results/.
 PROP_LOGS = {"NHL-Player-Props": "data/daily_props_log.csv", "NFL-Player-Props": "data/daily_props_log.csv"}
+TOTAL_LOGS = {
+    "NHL-Scoring-Model": "tracking/paper_tracking.csv",
+    "NFL-Scoring-Model": "data/nfl_settled_log.csv",
+}
+TOTAL_PICK = re.compile(
+    r"\s*(over|under|o|u)\s*(\d+(?:\.\d+)?)"
+    r"(?:\s*(?:/\s*|\(\s*)([+\-\u2212]?\d+(?:\.\d+)?|EVEN|EV)"
+    r"(?:\s+[a-z][a-z ]*)?\)?)?\s*", re.I
+)
 SPORTS = ("CBB", "CFB", "NBA", "NFL", "NHL", "Soccer")
 PROP_SPORTS = ("NBA", "NHL", "NFL")
 BUCKETS = ("<65%", "65.0%-69.9%", "70.0%-74.9%", "75.0%+")
@@ -64,6 +73,9 @@ def number(value):
 
 def american_odds(value):
     value = str(value if value is not None else "").strip().replace("\u2212", "-")
+    pick = TOTAL_PICK.fullmatch(value)
+    if pick:
+        value = pick.group(3) or ""
     parsed = 100.0 if value.upper() in ("EVEN", "EV") else number(value)
     return parsed if parsed is not None and abs(parsed) >= 100 else None
 
@@ -89,10 +101,10 @@ def day_of(row):
 
 
 def decision(row):
-    value = str(first(row, "decision", "recommendation", "tier", "rating") or "").upper().replace("_", " ")
-    if value in ("PLAY", "TOP PRIORITY", "STRONG LEAN"):
+    value = str(first(row, "decision", "recommendation", "tier", "rating") or "").strip().upper().replace("_", " ")
+    if value in ("PLAY", "TOP PLAY", "TOP PRIORITY", "STRONG LEAN"):
         return "PLAY"
-    if value in ("PASS", "LEAN", "NO PLAY", "GATED", "PARLAY ONLY"):
+    if value in ("PASS", "LEAN", "NO PLAY", "GATED", "PARLAY ONLY") or re.match(r"^PASS\s+[-\u2013\u2014]\s*", value):
         return "PASS"
     return None
 
@@ -121,12 +133,20 @@ def pick_line(row):
     value = first(row, "line", "bet_line", "buy_down_line", "buydown_total", "buy_down_over", "main_line", "fd_main", "total_line", "target_line", "current_total", "closing_line", "point")
     parsed = number(value)
     if parsed is None and value is not None:
-        match = re.fullmatch(r"\s*(?:over|under)\s+([0-9]+(?:\.[0-9]+)?)\s*", str(value), re.I)
-        parsed = number(match.group(1)) if match else None
+        match = TOTAL_PICK.fullmatch(str(value))
+        parsed = number(match.group(2)) if match else None
+    if parsed is None:
+        for key in ("selection", "pick", "bet", "market", "side"):
+            match = TOTAL_PICK.fullmatch(str(row.get(key) or ""))
+            if match:
+                return number(match.group(2))
     return parsed
 
 
 def identity(row):
+    # NFL's settled ledger identifies games by date and matchup, without event IDs.
+    if row.get("repo") == "NFL-Scoring-Model" and row.get("date") and row.get("matchup"):
+        row = {**row, "game_id": ""}
     return tuple(str(row.get(k, "")).lower().strip() for k in (
         "repo", "date", "game_id", "matchup", "player", "market", "line", "side", "book"
     ))
@@ -140,15 +160,22 @@ def normalize(row, repo):
     player = first(row, "player", "player_name", "athlete")
     market = str(first(row, "market", "prop_type", "stat_category", "stat") or "")
     side = str(first(row, "side", "selection", "pick", "bet", "target_line") or "").lower()
+    selection = next((match for key in ("selection", "pick", "bet", "target_line", "line", "market", "side")
+                      if (match := TOTAL_PICK.fullmatch(str(row.get(key) or "")))), None)
+    if not side and selection:
+        side = selection.group(1).lower()
+    side_pick = TOTAL_PICK.fullmatch(side)
+    if side_pick:
+        side = side_pick.group(1).lower()
     if not side and market.lower() in ("over", "under"):
         side = market.lower()
     if not side and repo == "NFL-Scoring-Model" and row.get("buy_down_over") not in (None, ""):
         side = "over"
     if not side and player and (category(row) or repo == "NFL-Player-Props"):
         side = "over"
-    if side.startswith("over"):
+    if side.startswith("over") or side == "o":
         side = "over"
-    elif side.startswith("under"):
+    elif side.startswith("under") or side == "u":
         side = "under"
     else:
         side = ""
@@ -168,18 +195,32 @@ def normalize(row, repo):
     away, home = number(row.get("away_score")), number(row.get("home_score"))
     if actual is None and not player and away is not None and home is not None:
         actual = away + home
-    projection = number(first(row, "projection", "projected", "projected_value", "model_projection", "total_proj", "projected_total", "adjusted_projection", "ensemble_projection", "total", "proj_xg"))
+    score = re.fullmatch(r"\s*(\d+)\s*[-\u2013]\s*(\d+)\s*", str(row.get("score") or ""))
+    if actual is None and not player and score:
+        actual = sum(int(value) for value in score.groups())
+    projection = number(first(row, "projection", "projected", "projected_value", "model_projection", "total_proj", "projected_total", "adjusted_projection", "ensemble_projection",
+                              *(() if score else ("total",)), "proj_xg"))
     game_id = str(first(row, "game_id", "event_id", "game") or "")
     if not game_id.isdigit():
         game_id = ""
     matchup = str(first(row, "matchup") or "")
     if not matchup:
-        away = first(row, "away_team", "team_a")
-        home = first(row, "home_team", "team_b")
+        away = first(row, "away_team", "team_a", "away")
+        home = first(row, "home_team", "team_b", "home")
         if away and home:
             matchup = f"{away} @ {home}"
-    if not player and not market:
+    if not player and (not market or TOTAL_PICK.fullmatch(market)):
         market = side.capitalize()
+    book = str(first(row, "book", "sportsbook", "bookmaker", "retail_book", "market_provider") or "")
+    if not book and row.get("quote_source"):
+        source = text(row["quote_source"])
+        book = next((name for name in ("fanduel", "draftkings") if name in source), str(row["quote_source"]))
+    odds = next((parsed for key in ("odds", "american_odds", "price", "selected_odds")
+                 if (parsed := american_odds(row.get(key))) is not None), None)
+    if odds is None and not player:
+        odds = next((parsed for key in ("selection", "pick", "bet", "target_line", "line", "market", "side")
+                     if TOTAL_PICK.fullmatch(str(row.get(key) or "")) and
+                     (parsed := american_odds(row[key])) is not None), None)
     league = str(first(row, "league", "sport") or "").lower()
     source_sport = str(row.get("sport") or "").lower()
     return {
@@ -190,9 +231,9 @@ def normalize(row, repo):
         "market": market, "category": (category(row) or "Unknown") if player else "Total",
         "market_type": "Alt" if (str(row.get("is_alternate", "")).lower() in ("true", "1", "yes") or
                                  any(x in market.lower() for x in ("alt", "alternate"))) else "Main",
-        "line": pick_line(row), "side": side, "book": str(first(row, "book", "sportsbook", "bookmaker", "retail_book", "market_provider") or ""),
+        "line": pick_line(row), "side": side, "book": book,
         "decision": decision(row), "probability": probability,
-        "projection": projection, "odds": american_odds(first(row, "odds", "american_odds", "price", "selected_odds")),
+        "projection": projection, "odds": odds,
         "result": result, "actual": actual,
         "reason": str(first(row, "reason", "gate_reason", "block_code", "veto") or ""),
     }
@@ -213,11 +254,15 @@ def rows_from_json(data):
 def ingest(fetcher=fetch):
     picks = {}
     for repo in REPOS:
-        filenames = [PROP_LOGS[repo]] if repo in PROP_LOGS else ["daily_slate.json", "history_log.csv"]
+        filenames = [PROP_LOGS[repo]] if repo in PROP_LOGS else ["results/daily_slate.json", "results/history_log.csv"]
+        if repo in TOTAL_LOGS:
+            filenames.append(TOTAL_LOGS[repo])
         for filename in filenames:
             try:
-                body = fetcher(RAW.format(repo, filename if repo in PROP_LOGS else f"results/{filename}"))
+                body = fetcher(RAW.format(repo, filename))
                 rows = rows_from_json(json.loads(body)) if filename.endswith(".json") else csv.DictReader(io.StringIO(body))
+                if repo == "NHL-Scoring-Model" and filename == TOTAL_LOGS[repo]:
+                    rows = sorted(rows, key=lambda row: row.get("forecast_at_utc") or "")
                 for raw in rows:
                     row = normalize(raw, repo)
                     if row:
@@ -230,8 +275,8 @@ def ingest(fetcher=fetch):
                         picks[key] = row
             except (HTTPError, URLError, TimeoutError, OSError, ValueError, csv.Error) as exc:
                 print(f"Skipping {repo}/{filename}: {exc}", file=sys.stderr)
-                if repo == "NFL-Scoring-Model" and filename == "daily_slate.json" and isinstance(exc, HTTPError) and exc.code == 404:
-                    filenames.append("nfl_slate.json")
+                if repo == "NFL-Scoring-Model" and filename == "results/daily_slate.json" and isinstance(exc, HTTPError) and exc.code == 404:
+                    filenames.append("results/nfl_slate.json")
     return picks
 
 
@@ -327,7 +372,8 @@ def find_event(row, fetcher, scoreboards):
                 scoreboards[key] = []
         events.extend(scoreboards[key])
     events = list({str(event.get("id")): event for event in events}.values())
-    return match_event(row, events)
+    # NHL's published game IDs belong to the NHL feed, not ESPN.
+    return match_event({**row, "game_id": ""} if row["repo"] == "NHL-Scoring-Model" else row, events)
 
 
 def box_note(summary, row):
