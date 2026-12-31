@@ -4,27 +4,27 @@
 
 | Sport | Decision | W-L-P | Win % | ROI % | Priced Bets |
 |---|---|---:|---:|---:|---:|
-| CBB | PLAY | 26-20-0 | 56.52% | -6.81% | 46 |
-| CBB | PASS | 27-8-0 | 77.14% | 18.27% | 29 |
-| CFB | PLAY | 10-7-0 | 58.82% | -100.00% | 6 |
-| CFB | PASS | 19-6-0 | 76.00% | 47.13% | 9 |
-| NBA | PLAY | 29-19-0 | 60.42% | -37.04% | 8 |
-| NBA | PASS | 20-13-0 | 60.61% | 1.80% | 10 |
+| CBB | PLAY | 47-29-0 | 61.84% | 2.25% | 76 |
+| CBB | PASS | 59-26-0 | 69.41% | 7.81% | 67 |
+| CFB | PLAY | 13-12-0 | 52.00% | -64.51% | 14 |
+| CFB | PASS | 21-10-0 | 67.74% | 32.41% | 10 |
+| NBA | PLAY | 33-24-0 | 57.89% | -30.61% | 17 |
+| NBA | PASS | 28-16-0 | 63.64% | 12.56% | 21 |
 | NFL | PLAY | 15-7-0 | 68.18% | — | 0 |
 | NFL | PASS | 3-2-0 | 60.00% | — | 0 |
-| NHL | PLAY | 18-12-0 | 60.00% | 5.87% | 30 |
-| NHL | PASS | 114-120-0 | 48.72% | -7.45% | 234 |
+| NHL | PLAY | 21-12-0 | 63.64% | 12.83% | 33 |
+| NHL | PASS | 115-124-0 | 48.12% | -8.57% | 239 |
 | Soccer | PLAY | 3-5-0 | 37.50% | -44.87% | 8 |
-| Soccer | PASS | 25-24-0 | 51.02% | -4.19% | 42 |
+| Soccer | PASS | 33-31-0 | 51.56% | 0.38% | 52 |
 
 ## Player Props — PLAY vs. PASS by Sport
 
 | Sport | Decision | W-L-P | Win % | ROI % | Priced Bets |
 |---|---|---:|---:|---:|---:|
-| NBA | PLAY | 514-456-0 | 52.99% | -9.94% | 970 |
-| NBA | PASS | 3896-7149-0 | 35.27% | -28.71% | 8690 |
-| NHL | PLAY | 47-25-0 | 65.28% | 11.31% | 72 |
-| NHL | PASS | 1489-2702-0 | 35.53% | -14.91% | 4191 |
+| NBA | PLAY | 665-636-0 | 51.11% | -13.47% | 1301 |
+| NBA | PASS | 5722-10542-0 | 35.18% | -24.55% | 13909 |
+| NHL | PLAY | 51-29-0 | 63.75% | 8.36% | 80 |
+| NHL | PASS | 1660-2979-0 | 35.78% | -16.08% | 4639 |
 | NFL | PLAY | 93-76-0 | 55.03% | -0.41% | 169 |
 | NFL | PASS | 514-561-0 | 47.81% | -8.71% | 1075 |
 
@@ -34,14 +34,14 @@ Buckets combine PLAY and hypothetical PASS picks; they do not establish an exact
 
 | Sport | Bucket | W-L-P | Win % | ROI % | Priced Bets |
 |---|---|---:|---:|---:|---:|
-| NBA | <65% | 2062-6839-0 | 23.17% | -33.56% | 7243 |
-| NBA | 65.0%-69.9% | 321-220-0 | 59.33% | -12.37% | 444 |
-| NBA | 70.0%-74.9% | 339-156-0 | 68.48% | -2.86% | 411 |
-| NBA | 75.0%+ | 1688-390-0 | 81.23% | -6.03% | 1562 |
-| NHL | <65% | 1207-2624-0 | 31.51% | -15.97% | 3831 |
-| NHL | 65.0%-69.9% | 84-46-0 | 64.62% | -1.62% | 130 |
-| NHL | 70.0%-74.9% | 60-24-0 | 71.43% | -0.30% | 84 |
-| NHL | 75.0%+ | 185-33-0 | 84.86% | -1.15% | 218 |
+| NBA | <65% | 3198-10213-0 | 23.85% | -28.92% | 11753 |
+| NBA | 65.0%-69.9% | 437-267-0 | 62.07% | -9.08% | 607 |
+| NBA | 70.0%-74.9% | 464-203-0 | 69.57% | -2.77% | 583 |
+| NBA | 75.0%+ | 2288-495-0 | 82.21% | -5.27% | 2267 |
+| NHL | <65% | 1309-2888-0 | 31.19% | -17.53% | 4197 |
+| NHL | 65.0%-69.9% | 95-51-0 | 65.07% | -0.62% | 146 |
+| NHL | 70.0%-74.9% | 72-28-0 | 72.00% | -0.06% | 100 |
+| NHL | 75.0%+ | 235-41-0 | 85.14% | -1.01% | 276 |
 | NFL | <65% | 343-389-0 | 46.86% | -8.51% | 732 |
 | NFL | 65.0%-69.9% | 23-36-0 | 38.98% | -27.44% | 59 |
 | NFL | 70.0%-74.9% | 11-27-0 | 28.95% | -45.00% | 38 |
@@ -70,7 +70,7 @@ Each distinct published price is a snapshot, not a confirmed wager. Unverified r
 ## Recent NFL Prop Box-Score Audit
 
 Dates are source kickoff dates in UTC. ESPN-verified rows include the final score and available player usage; other actuals and results are upstream and have not been independently verified.
-ESPN-verified: 1160 of 1326 NFL picks. Pending through the current UTC date: 28.
+ESPN-verified: 1160 of 1344 NFL picks. Pending through the current UTC date: 28.
 
 | Date (UTC) | Player | Market | Side / line | Projection | Actual | Result | Evidence / box-score context |
 |---|---|---|---|---:|---:|---|---|
@@ -102,27 +102,27 @@ ESPN-verified: 1160 of 1326 NFL picks. Pending through the current UTC date: 28.
 
 ## Top Automated Calibration Insights
 
-- NBA totals over-projected by 6.18 points over 7 days. (n=20)
-- CBB totals over-projected by 4.42 points over 7 days. (n=85)
 - CFB PASS segment '48F, 6 mph \| OUT: Louisville QB1' won 100.00% (single stated reason; consensus not verified). (n=2)
 - CFB PASS segment 'Pass: model or price unavailable.' won 100.00% (single stated reason; consensus not verified). (n=1)
 - CFB PASS segment 'Pass: prior Under evaluation is not valid for the Over-only model.' won 100.00% (single stated reason; consensus not verified). (n=1)
+- NBA PASS segment 'Historical published rating' won 100.00% (single stated reason; consensus not verified). (n=4)
+- NBA PASS segment 'Player is listed Out, IR, or Doubtful on the live ESPN injury feed.' won 85.71% (single stated reason; consensus not verified). (n=7)
 
 ## Recent Box-Score Audit
 
 | Date | Sport | Pick | Decision | Result | Actual | Error | Driver / Box-Score Note |
 |---|---|---|---|---|---:|---:|---|
-| 2026-12-30 | CBB | New Haven Chargers @ Nebraska Cornhuskers Over 137.5 | PASS | WIN | 146.0 | +8.19 | FG 44% (54-122), 3PT 35% (26-75), 20 turnovers |
-| 2026-12-30 | CBB | Seattle U Redhawks @ Illinois Fighting Illini Over 164.5 | PASS | WIN | 175.0 | +9.64 | FG 43% (62-145), 3PT 31% (20-65), 24 turnovers |
-| 2026-12-30 | CBB | Norfolk State Spartans @ Tennessee Volunteers Over 137.5 | PLAY | WIN | 142.0 | -5.51 | FG 46% (51-111), 3PT 38% (16-42), 23 turnovers |
-| 2026-12-30 | CBB | Fairleigh Dickinson Knights @ Villanova Wildcats Over 143.5 | PASS | LOSS | 137.0 | -5.69 | FG 41% (50-121), 3PT 29% (18-63), 29 turnovers |
-| 2026-12-30 | CBB | Quinnipiac Bobcats @ Rider Broncs Over 138.5 | PLAY | LOSS | 131.0 | -22.74 | FG 39% (47-121), 3PT 23% (9-39), 14 turnovers |
-| 2026-12-30 | CBB | Siena Saints @ Fairfield Stags Over 164.5 | PLAY | LOSS | 151.0 | -18.94 | FG 38% (50-131), 3PT 21% (10-48), 25 turnovers |
-| 2026-12-30 | CBB | Northern Iowa Panthers @ Belmont Bruins Over 141.5 | PLAY | LOSS | 127.0 | -24.79 | FG 44% (43-98), 3PT 39% (19-49), 35 turnovers |
-| 2026-12-30 | CBB | Drake Bulldogs @ Indiana State Sycamores Over 137.5 | PLAY | WIN | 140.0 | -9.77 | FG 42% (47-112), 3PT 33% (15-45), 19 turnovers |
-| 2026-12-30 | CBB | Iona Gaels @ Merrimack Warriors Over 123.5 | PLAY | WIN | 125.0 | -7.03 | FG 39% (40-103), 3PT 33% (16-49), 26 turnovers |
-| 2026-12-30 | CBB | Marist Red Foxes @ Mount St. Mary's Mountaineers Over 123.5 | PASS | WIN | 137.0 | +12.58 | FG 48% (50-105), 3PT 38% (12-32), 24 turnovers |
+| 2026-12-31 | CBB | Duke Blue Devils @ Georgia Tech Yellow Jackets Over 151.5 | PLAY | LOSS | 140.0 | -18.86 | FG 37% (47-128), 3PT 31% (20-65), 17 turnovers |
+| 2026-12-31 | CBB | Duke Blue Devils @ Georgia Tech Yellow Jackets Over 152.5 | PLAY | LOSS | 140.0 | -19.11 | FG 37% (47-128), 3PT 31% (20-65), 17 turnovers |
+| 2026-12-31 | CBB | Xavier Musketeers @ Georgetown Hoyas Over 159.5 | PASS | WIN | 168.0 | +2.38 | FG 54% (60-111), 3PT 48% (23-48), 26 turnovers |
+| 2026-12-31 | CBB | Louisville Cardinals @ Virginia Tech Hokies Over 144.5 | PASS | WIN | 164.0 | +16.09 | FG 46% (57-124), 3PT 33% (17-51), 25 turnovers |
+| 2026-12-31 | CBB | Saint Louis Billikens @ Fordham Rams Over 151.5 | PLAY | WIN | 173.0 | +10.64 | FG 50% (60-120), 3PT 34% (16-47), 27 turnovers |
+| 2026-12-31 | CBB | Richmond Spiders @ George Mason Patriots Over 141.5 | PLAY | WIN | 161.0 | +6.18 | FG 49% (49-101), 3PT 42% (16-38), 20 turnovers |
+| 2026-12-31 | CBB | Rhode Island Rams @ Saint Joseph's Hawks Over 141.5 | PASS | LOSS | 137.0 | -6.00 | FG 44% (50-113), 3PT 36% (20-55), 30 turnovers |
+| 2026-12-31 | CBB | La Salle Explorers @ Dayton Flyers Over 138.5 | PASS | WIN | 147.0 | -5.64 | FG 48% (51-106), 3PT 48% (21-44), 18 turnovers |
+| 2026-12-31 | CBB | Davidson Wildcats @ Duquesne Dukes Over 131.5 | PASS | WIN | 142.0 | -2.46 | FG 45% (53-117), 3PT 36% (16-45), 20 turnovers |
+| 2026-12-31 | CBB | Colgate Raiders @ Bucknell Bison Over 134.5 | PASS | LOSS | 113.0 | -23.55 | FG 37% (44-118), 3PT 26% (13-50), 24 turnovers |
 
-Pending: 7548 of 25622 picks.
+Pending: 2175 of 26392 picks.
 Win % excludes pushes. ROI uses one-unit stakes on graded picks with valid American odds; missing odds are excluded. PASS returns are hypothetical.
 Probability tiers use published model probabilities only; unknown values are not inferred. Full market/category breakdown and sample sizes are in `analytics_insights.json`.
