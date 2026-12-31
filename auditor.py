@@ -5,6 +5,7 @@ import io
 import json
 import math
 import re
+import subprocess
 import sys
 import unicodedata
 from collections import defaultdict
@@ -14,6 +15,8 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
+
+from readme_picks import final_plays, git_history
 
 
 ROOT = Path(__file__).resolve().parent
@@ -54,6 +57,7 @@ SOCCER_LEAGUES = {
     "soccer_uefa_champs_league": "uefa.champions", "champions league": "uefa.champions",
     "soccer_usa_mls": "usa.1", "mls": "usa.1",
     "soccer_portugal_primeira_liga": "por.1", "primeira liga": "por.1",
+    "efl championship": "eng.2",
 }
 ET = ZoneInfo("America/New_York")
 
@@ -187,7 +191,61 @@ def pick_line(row):
     return parsed
 
 
+def matchup_teams(value):
+    return [text(part) for part in re.split(r"\s*@\s*|\s+(?:at|vs?\.?)\s+", str(value or ""), flags=re.I)]
+
+
+def play_key(row, repo):
+    """Identify a displayed pick; soccer can show two lines for the same match."""
+    player = row.get("player")
+    return (row.get("date", ""), text(player) if player else " @ ".join(matchup_teams(row.get("matchup"))),
+            (category(row) or text(row.get("market"))) if player else "total", row.get("side", ""),
+            number(row.get("line")) if repo == "Soccer-Scoring-Model" else None)
+
+
+def same_bet(play, other):
+    """Match a README pick to a ledger row, tolerating short and full team names."""
+    repo = play["repo"]
+    mine, theirs = play_key(play, repo), play_key(other, repo)
+    if other["repo"] != repo or mine[0] != theirs[0] or mine[2:] != theirs[2:]:
+        return False
+    if play["player"]:
+        return mine[1] == theirs[1]
+    a, b = matchup_teams(play["matchup"]), matchup_teams(other["matchup"])
+    return len(a) == len(b) == 2 and all(x and y and (x in y or y in x) for x, y in zip(a, b))
+
+
+def index_by_day(rows):
+    index = defaultdict(list)
+    for row in rows:
+        index[row["repo"], row["date"]].append(row)
+    return index
+
+
+def enrich(play, candidates):
+    """Borrow game facts from ledgers without letting them decide what was a PLAY."""
+    for other in candidates:
+        if not same_bet(play, other):
+            continue
+        same_line = play["line"] == other["line"]
+        for field in ("game_id", "league", "team", "matchup", "source_event_id",
+                      *(("odds", "projection", "probability") if same_line else ())):
+            if play.get(field) in (None, "") and other.get(field) not in (None, ""):
+                play[field] = other[field]
+        if play["actual"] is None and other["actual"] is not None:
+            play["actual"] = other["actual"]
+        if same_line and not play["result"] and other["result"]:
+            play["result"] = other["result"]
+            if play["repo"] == "NFL-Player-Props":
+                play["source_result"], play["source_actual"] = other["result"], other["actual"]
+    if play["actual"] is not None and play["line"] is not None and not play["result"]:
+        diff = play["actual"] - play["line"]
+        play["result"] = "PUSH" if diff == 0 else ("WIN" if (diff > 0) == (play["side"] == "over") else "LOSS")
+
+
 def identity(row):
+    if row.get("source") == "readme":
+        return ("readme", row["repo"], *play_key(row, row["repo"]))
     subject = row.get("player") or row.get("matchup") or row.get("game_id") or row.get("source_event_id")
     if not row.get("player"):
         subject = re.sub(r"\s+(?:@|at|vs?\.?)\s+", " @ ", str(subject or ""), flags=re.I)
@@ -336,7 +394,8 @@ def rows_from_json(data):
     return []
 
 
-def ingest(fetcher=fetch, schedules=None):
+def ingest(fetcher=fetch, schedules=None, history=git_history, failed=None):
+    """PLAY picks come only from upstream READMEs; CSV/JSON ledgers supply PASS picks and game facts."""
     picks = {}
     for repo in REPOS:
         filenames = [PROP_LOGS[repo]] if repo in PROP_LOGS else ["results/daily_slate.json", "results/history_log.csv"]
@@ -359,7 +418,30 @@ def ingest(fetcher=fetch, schedules=None):
                 print(f"Skipping {repo}/{filename}: {exc}", file=sys.stderr)
                 if repo == "NFL-Scoring-Model" and filename == "results/daily_slate.json" and isinstance(exc, HTTPError) and exc.code == 404:
                     filenames.append("results/nfl_slate.json")
+
+    plays = []
+    for repo in REPOS:
+        try:
+            shown = final_plays(history(repo), repo, lambda row: play_key(row, repo))
+        except (subprocess.SubprocessError, OSError, ValueError) as exc:
+            print(f"Skipping {repo} README history: {exc}", file=sys.stderr)
+            if failed is not None:
+                failed.add(repo)
+            continue
+        plays.extend({**normalize(raw, repo), "source": "readme"} for raw in shown)
+    ledger = index_by_day(picks.values())
+    for play in plays:
+        enrich(play, ledger[play["repo"], play["date"]])
+    picks = pass_only(picks, plays)
+    for play in plays:
+        merge_snapshot(picks, play)
     return picks
+
+
+def pass_only(picks, plays):
+    shown = index_by_day(plays)
+    return {key: row for key, row in picks.items() if row["decision"] == "PASS" and
+            not any(same_bet(play, row) for play in shown[row["repo"], row["date"]])}
 
 
 def teams(event):
@@ -370,7 +452,8 @@ def teams(event):
 def team_names(competitor):
     team = competitor.get("team") or {}
     names = {text(team.get(k)) for k in ("abbreviation", "displayName", "shortDisplayName", "name", "location")} - {""}
-    aliases = {"LAR": "la", "WSH": "was"}
+    aliases = {"LAR": "la", "WSH": "was", "TB": "tbl", "NJ": "njd", "LA": "lak", "SJ": "sjs", "UTAH": "uta",
+               "GS": "gsw", "SA": "sas", "NY": "nyk", "NO": "nop"}
     if team.get("abbreviation") in aliases:
         names.add(aliases[team["abbreviation"]])
     return names
@@ -384,7 +467,12 @@ def match_event(row, events):
         return None
     parts = re.split(r"\s+(?:@|at|vs?\.?)\s+", row["matchup"], flags=re.I)
     if len(parts) != 2:
-        return None
+        if not (row["player"] and row["team"]):
+            return None
+        matches = [e for e in events if (start := timestamp(e.get("date")))
+                   and start.astimezone(ET).date().isoformat() == row["date"]
+                   and any(text(row["team"]) in team_names(c) for c in teams(e))]
+        return matches[0] if len(matches) == 1 else None
     matches = []
     for event in events:
         competitors = teams(event)
@@ -795,8 +883,12 @@ def main():
         saved = json.loads(cache_path.read_text())
     except FileNotFoundError:
         saved = []
-    schedules = {}
-    fresh = ingest(schedules=schedules)
+    schedules, failed = {}, set()
+    fresh = ingest(schedules=schedules, failed=failed)
+    plays = [row for row in fresh.values() if row.get("source") == "readme"]
+    ledger = index_by_day(saved)
+    for play in plays:
+        enrich(play, ledger[play["repo"], play["date"]])
     picks = {}
     for row in saved:
         event_id = row.get("source_event_id") or row.get("game_id")
@@ -805,9 +897,17 @@ def main():
             row["date"], row["scheduled_at"] = known["date"], known["scheduled_at"]
             if not row.get("player") and known.get("matchup"):
                 row["matchup"] = known["matchup"]
+        # Drop cached ledger PLAYs and README picks no longer in a final snapshot.
+        if row.get("source") == "readme":
+            if row["repo"] not in failed and identity(row) not in fresh:
+                continue
+        elif row["decision"] != "PASS":
+            continue
         merge_snapshot(picks, row)
     for row in fresh.values():
         merge_snapshot(picks, row)
+    shown = {key: row for key, row in picks.items() if row.get("source") == "readme"}
+    picks = {**pass_only(picks, list(shown.values())), **shown}
     grade(picks)
     # ESPN may correct a source date, so rebuild keys before aggregation.
     corrected = {}
