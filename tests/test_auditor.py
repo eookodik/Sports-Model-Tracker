@@ -3,12 +3,30 @@ import io
 import json
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from urllib.error import HTTPError
 from unittest.mock import patch
 
 import auditor
+
+
+def no_history(repo):
+    return []
+
+
+def snapshot(when, *rows, heading="Active plays"):
+    table = ("# Slate 2026-12-30\n\n## " + heading + "\n\n"
+             "| Matchup | Time (ET) | Pick / Odds | Decision |\n|---|---|---|---|\n")
+    return datetime.fromisoformat(when), table + "".join(f"| {row} |\n" for row in rows)
+
+
+def nba_history(*snapshots):
+    return lambda repo: list(snapshots) if repo == "NBA-Scoring-Model" else []
+
+
+def missing(url):
+    raise HTTPError(url, 404, "missing", {}, None)
 
 
 def event(game_id="1", completed=True):
@@ -84,11 +102,11 @@ class AuditorTests(unittest.TestCase):
     def test_main_migrates_cached_game_dates(self):
         base = {"game": "123", "team_a": "Duke", "team_b": "Georgia Tech",
                 "start": "2026-12-30T01:00Z", "issued": "2026-12-29T23:00Z",
-                "side": "OVER", "line": 152.5, "decision": "LEAN"}
+                "side": "OVER", "line": 152.5, "decision": "PASS"}
         fresh = auditor.normalize(base, "CBB-Scoring-Model")
         old = {**fresh, "date": "2026-12-31", "scheduled_at": "", "snapshot_at": "",
                "line": 151.5, "actual": 152, "result": "WIN"}
-        def fake_ingest(fetcher=auditor.fetch, schedules=None):
+        def fake_ingest(fetcher=auditor.fetch, schedules=None, failed=None):
             schedules[("CBB-Scoring-Model", "123")] = fresh
             return {auditor.identity(fresh): fresh}
         with tempfile.TemporaryDirectory() as directory:
@@ -115,10 +133,43 @@ class AuditorTests(unittest.TestCase):
                 return json.dumps(slate) if url.endswith(".json") else history.getvalue()
             raise HTTPError(url, 404, "missing", {}, None)
 
-        picks = auditor.ingest(fake)
+        shown = snapshot("2026-12-30T12:00:00-05:00", "Away @ Home | 7:00 PM | Over 205.5 (-110) | LEAN")
+        picks = auditor.ingest(fake, history=nba_history(shown))
         self.assertEqual(len(picks), 1)
         row = next(iter(picks.values()))
-        self.assertEqual((row["result"], row["actual"]), ("WIN", 210))
+        self.assertEqual((row["result"], row["actual"], row["game_id"]), ("WIN", 210, "1"))
+
+    def test_only_final_pregame_readme_rows_are_plays(self):
+        history = nba_history(
+            snapshot("2026-12-30T10:00:00-05:00", "A @ B | 7:00 PM | Over 200.5 (-110) | STRONG LEAN",
+                     "C @ D | 7:00 PM | Over 210.5 (-110) | LEAN"),
+            snapshot("2026-12-30T18:00:00-05:00", "A @ B | 7:00 PM | Over 200.5 (-110) | TOP PRIORITY (80.1)",
+                     "C @ D | 7:00 PM | Over 210.5 (-110) | PASS"),
+            snapshot("2026-12-30T23:00:00-05:00", "E @ F | 7:00 PM | Over 220.5 (-110) | LEAN"))
+        picks = auditor.ingest(missing, history=history)
+        self.assertEqual([(r["matchup"], r["decision"]) for r in picks.values()], [("A @ B", "PLAY")])
+
+    def test_ledger_under_is_not_a_play_and_paper_tables_are_ignored(self):
+        def fake(url):
+            if url.endswith("/NBA-Scoring-Model/main/results/history_log.csv"):
+                return ("date,matchup,market,line,decision\n"
+                        "2026-12-30,A @ B,Under,230.5,PLAY\n")
+            missing(url)
+
+        paper = snapshot("2026-12-30T12:00:00-05:00", "A @ B | 7:00 PM | Under 230.5 (-110) | LEAN",
+                         heading="Paper-track only")
+        self.assertEqual(auditor.ingest(fake, history=nba_history(paper)), {})
+
+    def test_main_purges_cached_plays_missing_from_readmes(self):
+        cached = auditor.normalize({"date": "2026-12-30", "matchup": "A @ B", "market": "Under",
+                                    "line": 230.5, "decision": "PLAY"}, "NBA-Scoring-Model")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            (path / "audit_log.json").write_text(json.dumps([cached, {**cached, "source": "readme"}]))
+            with patch.object(auditor, "RESULTS", path), patch.object(auditor, "ingest", return_value={}), \
+                 patch.object(auditor, "grade"), patch.object(auditor, "add_drivers"):
+                auditor.main()
+            self.assertEqual(json.loads((path / "audit_log.json").read_text()), [])
 
     def test_upstream_aliases_and_side_probability(self):
         cbb = auditor.normalize({"game": "123", "start": "2026-12-30T17:00Z",
@@ -141,17 +192,17 @@ class AuditorTests(unittest.TestCase):
     def test_nfl_slate_fallback(self):
         slate = {"games": [{"game_id": "123", "kickoff": "2026-12-30T12:00Z",
                             "buy_down_over": 42.5, "adjusted_projection": 46,
-                            "decision": "TOP PRIORITY"}]}
+                            "decision": "PASS"}]}
         def fake(url):
             if url.endswith("/NFL-Scoring-Model/main/results/nfl_slate.json"):
                 return json.dumps(slate)
             raise HTTPError(url, 404, "missing", {}, None)
-        picks = auditor.ingest(fake)
+        picks = auditor.ingest(fake, history=no_history)
         row = next(iter(picks.values()))
         self.assertEqual((row["decision"], row["side"], row["line"], row["projection"]),
-                         ("PLAY", "over", 42.5, 46))
+                         ("PASS", "over", 42.5, 46))
 
-    def test_historical_totals_ledgers_populate_play_and_pass(self):
+    def test_historical_totals_ledgers_populate_pass_only(self):
         nfl = ("date,matchup,tier,side,line,score,total,result\n"
                "2026-12-06,CIN @ CLE,STRONG LEAN,OVER,36.5,10-27,37,WIN\n"
                "2026-12-06,MIA @ DEN,LEAN,OVER,33.5,10-41,51,WIN\n"
@@ -177,17 +228,13 @@ class AuditorTests(unittest.TestCase):
                                              "decision": "STRONG LEAN"}]})
             raise HTTPError(url, 404, "missing", {}, None)
 
-        picks = auditor.ingest(fake)
-        self.assertEqual(len(picks), 6)
-        data = auditor.analytics(picks)
-        groups = {(r["sport"], r["decision"]): r for r in data["game_totals"]}
-        self.assertEqual(set(groups), {("NFL", "PLAY"), ("NFL", "PASS"), ("NHL", "PLAY")})
-        self.assertEqual((groups["NFL", "PLAY"]["wins"], groups["NFL", "PASS"]["losses"]), (3, 1))
-        self.assertEqual(groups["NHL", "PLAY"]["wins"], 2)
-        row = next(r for r in picks.values() if r["repo"] == "NFL-Scoring-Model")
-        self.assertEqual(row["actual"], 37)
+        picks = auditor.ingest(fake, history=no_history)
+        self.assertEqual({(r["repo"], r["decision"]) for r in picks.values()},
+                         {("NFL-Scoring-Model", "PASS")})
+        row = next(iter(picks.values()))
+        self.assertEqual(row["actual"], 41)
         self.assertIsNone(row["projection"])
-        self.assertIn("| NHL | PLAY | 2-0-0 |", auditor.render(data))
+        self.assertIn("| NFL | PASS | 0-1-0 |", auditor.render(auditor.analytics(picks)))
 
     def test_embedded_totals_odds_include_winners_in_roi(self):
         cases = [
@@ -294,10 +341,10 @@ class AuditorTests(unittest.TestCase):
                 return nhl
             raise HTTPError(url, 404, "missing", {}, None)
 
-        data = auditor.analytics(auditor.ingest(fake))
+        data = auditor.analytics(auditor.ingest(fake, history=no_history))
         self.assertEqual(data["game_totals"], [])
         self.assertEqual([(r["decision"], r["roi_pct"]) for r in data["player_props"]],
-                         [("PASS", 150.0), ("PLAY", -100.0)])
+                         [("PASS", 150.0)])
         report = auditor.render(data)
         self.assertIn("| CFB | PLAY | 0-0-0 |", report)
         positions = [report.index(f"| NHL | {bucket} |") for bucket in auditor.BUCKETS]
