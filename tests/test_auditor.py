@@ -1,9 +1,12 @@
 import csv
 import io
 import json
+import tempfile
 import unittest
 from datetime import date
+from pathlib import Path
 from urllib.error import HTTPError
+from unittest.mock import patch
 
 import auditor
 
@@ -22,6 +25,83 @@ def event(game_id="1", completed=True):
 
 
 class AuditorTests(unittest.TestCase):
+    def test_scheduled_et_date_and_composite_decisions(self):
+        for value in ("TOP PRIORITY (84.3)", "STRONG LEAN (72.5)", "LEAN (61.5)", "PLAY · STRONG LEAN"):
+            self.assertEqual(auditor.decision({"decision": value}), "PLAY")
+        for value in ("PASS (84.3)", "PASS — STRONG LEAN", "NO PLAY"):
+            self.assertEqual(auditor.decision({"decision": value}), "PASS")
+        row = auditor.normalize({"date": "2026-12-31", "start": "2026-12-30T01:00Z",
+                                 "decision": "LEAN"}, "CBB-Scoring-Model")
+        self.assertEqual(row["date"], "2026-12-29")
+        self.assertEqual(auditor.day_of({"kickoff": "2026-07-01T03:30:00Z"}), date(2026, 6, 30))
+        self.assertEqual(auditor.day_of({"date": "2026-12-30T01:00Z"}), date(2026, 12, 29))
+        self.assertEqual(auditor.decision({"decision": "PASS", "tier": "LEAN (61.5)"}), "PASS")
+
+    def test_snapshot_selection_regrades_changed_line_and_ignores_postgame(self):
+        base = {"start": "2026-12-30T23:00Z", "team_a": "Away", "team_b": "Home",
+                "side": "OVER", "decision": "LEAN", "final_total": 152}
+        picks = {}
+        for issued, line, result in (("2026-12-30T21:00Z", 151.5, "WIN"),
+                                     ("2026-12-30T22:00Z", 152.5, ""),
+                                     ("2026-12-30T23:01Z", 150.5, "WIN"),
+                                     ("2026-12-30T20:00Z", 149.5, "WIN")):
+            auditor.merge_snapshot(picks, auditor.normalize({**base, "issued": issued, "line": line,
+                                                              "result": result}, "CBB-Scoring-Model"))
+        row = next(iter(picks.values()))
+        self.assertEqual(len(picks), 1)
+        self.assertEqual((row["line"], row["result"]), (152.5, "LOSS"))
+
+    def test_nfl_probability_labels(self):
+        for label, value, bucket in (("Hit Estimate", "64.9%", "<65%"),
+                                     ("Win %", "65.0%", "65.0%-69.9%"),
+                                     ("hit_estimate", "72%", "70.0%-74.9%"),
+                                     ("hit_probability", ".75", "75.0%+")):
+            row = auditor.normalize({"kickoff": "2026-12-30T01:00Z", "player": "Jane",
+                                     "market": "rushing_yards", "tier": "LEAN", label: value},
+                                    "NFL-Player-Props")
+            self.assertEqual(auditor.bucket(row["probability"]), bucket)
+        row = auditor.normalize({"tier": "LEAN", "probability": "unavailable",
+                                 "Hit Estimate": "68%"}, "NFL-Player-Props")
+        self.assertEqual(row["probability"], .68)
+
+    def test_yesterday_plays_and_balanced_recent_audit(self):
+        rows = []
+        for repo in auditor.REPOS:
+            for i in range(12 if repo == "CBB-Scoring-Model" else 1):
+                rows.append(auditor.normalize({"date": "2026-12-30", "matchup": f"A{i} @ B{i}",
+                                               "market": "Over", "line": 10, "actual": 11,
+                                               "decision": "PASS" if i else "LEAN",
+                                               "result": "WIN"}, repo))
+        data = auditor.analytics(dict(enumerate(rows)), date(2026, 12, 31))
+        self.assertEqual(len(data["yesterday_plays"]), len(auditor.REPOS))
+        self.assertTrue(all(r["decision"] == "PLAY" for r in data["yesterday_plays"]))
+        self.assertEqual({r["repo"] for r in data["recent_audit"]}, set(auditor.REPOS))
+        report = auditor.render(data)
+        recap = report.split("## Yesterday's Graded PLAY Picks")[1].split("## Recent Box-Score Audit")[0]
+        self.assertNotIn("PASS", recap)
+        self.assertIn("NBA-Player-Props", recap)
+
+    def test_main_migrates_cached_game_dates(self):
+        base = {"game": "123", "team_a": "Duke", "team_b": "Georgia Tech",
+                "start": "2026-12-30T01:00Z", "issued": "2026-12-29T23:00Z",
+                "side": "OVER", "line": 152.5, "decision": "LEAN"}
+        fresh = auditor.normalize(base, "CBB-Scoring-Model")
+        old = {**fresh, "date": "2026-12-31", "scheduled_at": "", "snapshot_at": "",
+               "line": 151.5, "actual": 152, "result": "WIN"}
+        def fake_ingest(fetcher=auditor.fetch, schedules=None):
+            schedules[("CBB-Scoring-Model", "123")] = fresh
+            return {auditor.identity(fresh): fresh}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            (path / "audit_log.json").write_text(json.dumps([old]))
+            with patch.object(auditor, "RESULTS", path), patch.object(auditor, "ingest", fake_ingest), \
+                 patch.object(auditor, "grade"), patch.object(auditor, "add_drivers"):
+                auditor.main()
+            rows = json.loads((path / "audit_log.json").read_text())
+        self.assertEqual(len(rows), 1)
+        self.assertEqual((rows[0]["date"], rows[0]["line"], rows[0]["result"]),
+                         ("2026-12-29", 152.5, "LOSS"))
+
     def test_ingestion_handles_missing_files_and_merges_graded_history(self):
         slate = [{"game_id": "1", "date": "2026-12-30", "matchup": "Away @ Home",
                   "market": "Over", "buy_down_line": 205.5, "decision": "PLAY", "odds": -110}]
@@ -80,9 +160,9 @@ class AuditorTests(unittest.TestCase):
         nhl = ("game_id,date,away,home,forecast_at_utc,side,line,american_odds,tier,quote_source,final_total,result\n"
                "2026020510,2026-12-11,NYR,DET,2026-12-11T21:00Z,over,5.5,-135,PLAY,The Odds API / FanDuel,9,WIN\n"
                "2026020510,2026-12-11,NYR,DET,2026-12-11T20:00Z,over,5.5,-140,PASS,The Odds API / FanDuel,9,WIN\n"
-               "2026020510,2026-12-11,NYR,DET,2026-12-11T21:00Z,under,6.0,+120,PASS,The Odds API / FanDuel,9,LOSS\n"
+               "2026020510,2026-12-11,NYR,DET,2026-12-11T20:30Z,under,6.0,+120,PASS,The Odds API / FanDuel,9,LOSS\n"
                "2026020511,2026-12-11,CGY,PHI,2026-12-11T21:00Z,over,6.0,-110,TOP PLAY,The Odds API / FanDuel,7,WIN\n"
-               "2026020511,2026-12-11,CGY,PHI,2026-12-11T21:00Z,under,6.5,+100,PASS \u2014 NON_TARGET_TOTAL,The Odds API / FanDuel,7,LOSS\n")
+               "2026020511,2026-12-11,CGY,PHI,2026-12-11T20:30Z,under,6.5,+100,PASS \u2014 NON_TARGET_TOTAL,The Odds API / FanDuel,7,LOSS\n")
         def fake(url):
             if url.endswith("/NFL-Scoring-Model/main/data/nfl_settled_log.csv"):
                 return nfl
@@ -98,13 +178,12 @@ class AuditorTests(unittest.TestCase):
             raise HTTPError(url, 404, "missing", {}, None)
 
         picks = auditor.ingest(fake)
-        self.assertEqual(len(picks), 8)
+        self.assertEqual(len(picks), 6)
         data = auditor.analytics(picks)
         groups = {(r["sport"], r["decision"]): r for r in data["game_totals"]}
-        self.assertEqual(set(groups), {("NFL", "PLAY"), ("NFL", "PASS"), ("NHL", "PLAY"), ("NHL", "PASS")})
-        self.assertEqual((groups["NFL", "PLAY"]["wins"], groups["NFL", "PASS"]["wins"],
-                          groups["NFL", "PASS"]["losses"]), (2, 1, 1))
-        self.assertEqual((groups["NHL", "PLAY"]["wins"], groups["NHL", "PASS"]["losses"]), (2, 2))
+        self.assertEqual(set(groups), {("NFL", "PLAY"), ("NFL", "PASS"), ("NHL", "PLAY")})
+        self.assertEqual((groups["NFL", "PLAY"]["wins"], groups["NFL", "PASS"]["losses"]), (3, 1))
+        self.assertEqual(groups["NHL", "PLAY"]["wins"], 2)
         row = next(r for r in picks.values() if r["repo"] == "NFL-Scoring-Model")
         self.assertEqual(row["actual"], 37)
         self.assertIsNone(row["projection"])
@@ -146,6 +225,13 @@ class AuditorTests(unittest.TestCase):
             competitor["score"] = score
         auditor.grade({1: row}, lambda _: json.dumps({"events": [nhl_event]}))
         self.assertEqual((row["actual"], row["result"]), (5, "WIN"))
+
+    def test_espn_start_corrects_date_when_grading(self):
+        row = auditor.normalize({"date": "2026-12-30", "game_id": "1", "market": "Over",
+                                 "line": 205.5, "decision": "PLAY"}, "NBA-Scoring-Model")
+        game = {**event(), "date": "2026-12-30T01:00:00Z"}
+        auditor.grade({1: row}, lambda _: json.dumps({"events": [game]}))
+        self.assertEqual((row["date"], row["result"]), ("2026-12-29", "WIN"))
 
     def test_final_totals_pass_and_pending_games(self):
         def row(side, line, decision):
@@ -242,12 +328,12 @@ class AuditorTests(unittest.TestCase):
                   "tier": "TOP PRIORITY", "hit_probability": ".70", "result": "WIN", "actual": "50"}
         first = auditor.normalize(source, "NFL-Player-Props")
         second = auditor.normalize({**source, "odds": "+100"}, "NFL-Player-Props")
-        self.assertNotEqual(auditor.identity(first), auditor.identity(second))
+        self.assertEqual(auditor.identity(first), auditor.identity(second))
         self.assertEqual((first["matchup"], first["category"]), ("AAA vs BBB", "Receiving Yards"))
         data = auditor.analytics({auditor.identity(r): r for r in (first, second)}, date(2026, 12, 30))
-        self.assertEqual(data["nfl_prop_markets"][0]["wins"], 2)
+        self.assertEqual(data["nfl_prop_markets"][0]["wins"], 1)
         self.assertEqual(data["prop_buckets"][0]["bucket"], "70.0%-74.9%")
-        self.assertIn("| NFL | 70.0%-74.9% | 2-0-0 |", auditor.render(data))
+        self.assertIn("| NFL | 70.0%-74.9% | 1-0-0 |", auditor.render(data))
         self.assertIn("Source ledger; ESPN not verified", auditor.render(data))
 
     def test_nfl_boxscore_groups_and_conservative_grading(self):
