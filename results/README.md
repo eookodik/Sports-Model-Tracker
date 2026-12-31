@@ -4,12 +4,12 @@
 
 | Sport | Decision | W-L-P | Win % | ROI % | Priced Bets |
 |---|---|---:|---:|---:|---:|
-| CBB | PLAY | 37-21-0 | 63.79% | -0.02% | 48 |
+| CBB | PLAY | 38-21-0 | 64.41% | 1.26% | 49 |
 | CBB | PASS | 27-11-0 | 71.05% | 9.53% | 33 |
 | CFB | PLAY | 12-4-0 | 75.00% | -44.14% | 3 |
-| CFB | PASS | 9-6-0 | 60.00% | 27.99% | 4 |
-| NBA | PLAY | 22-18-0 | 55.00% | -58.03% | 12 |
-| NBA | PASS | 16-10-0 | 61.54% | 17.51% | 13 |
+| CFB | PASS | 9-7-0 | 56.25% | 2.39% | 5 |
+| NBA | PLAY | 23-18-0 | 56.10% | -48.22% | 13 |
+| NBA | PASS | 17-10-0 | 62.96% | 21.02% | 14 |
 | NFL | PLAY | 11-4-0 | 73.33% | — | 0 |
 | NFL | PASS | 0-0-0 | — | — | 0 |
 | NHL | PLAY | 3-0-0 | 100.00% | 75.89% | 3 |
@@ -21,8 +21,8 @@
 
 | Sport | Decision | W-L-P | Win % | ROI % | Priced Bets |
 |---|---|---:|---:|---:|---:|
-| NBA | PLAY | 132-106-0 | 55.46% | -3.06% | 236 |
-| NBA | PASS | 268-751-0 | 26.30% | -48.19% | 825 |
+| NBA | PLAY | 133-107-0 | 55.42% | -3.14% | 238 |
+| NBA | PASS | 271-815-0 | 24.95% | -48.39% | 892 |
 | NHL | PLAY | 48-22-0 | 68.57% | 10.84% | 70 |
 | NHL | PASS | 620-1216-0 | 33.77% | -19.45% | 1836 |
 | NFL | PLAY | 43-47-0 | 47.78% | -11.32% | 90 |
@@ -34,10 +34,10 @@ Buckets combine PLAY and hypothetical PASS picks; they do not establish an exact
 
 | Sport | Bucket | W-L-P | Win % | ROI % | Priced Bets |
 |---|---|---:|---:|---:|---:|
-| NBA | <65% | 102-732-0 | 12.23% | -60.35% | 659 |
+| NBA | <65% | 105-796-0 | 11.65% | -59.47% | 726 |
 | NBA | 65.0%-69.9% | 45-29-0 | 60.81% | -4.74% | 74 |
 | NBA | 70.0%-74.9% | 65-22-0 | 74.71% | 19.18% | 80 |
-| NBA | 75.0%+ | 188-74-0 | 71.76% | -7.64% | 248 |
+| NBA | 75.0%+ | 189-75-0 | 71.59% | -7.67% | 250 |
 | NHL | <65% | 549-1202-0 | 31.35% | -20.78% | 1751 |
 | NHL | 65.0%-69.9% | 39-18-0 | 68.42% | 7.79% | 57 |
 | NHL | 70.0%-74.9% | 27-11-0 | 71.05% | 0.49% | 38 |
@@ -71,15 +71,15 @@ The final pre-game snapshot is not a confirmed wager. Unverified results use sou
 ## Recent NFL Prop Box-Score Audit
 
 Dates are scheduled game dates in ET. ESPN-verified rows include the final score and available player usage; other actuals and results are upstream and have not been independently verified.
-ESPN-verified: 723 of 888 NFL picks. Pending through the current ET date: 103.
+ESPN-verified: 723 of 883 NFL picks. Pending through the current ET date: 98.
 
 | Date (ET) | Player | Market | Side / line | Projection | Actual | Result | Evidence / box-score context |
 |---|---|---|---|---:|---:|---|---|
 | 2026-12-31 | Tee Higgins (CIN) | Anytime TD | over 0.5 | 0.966 | — | PENDING | Source ledger; ESPN not verified |
-| 2026-12-31 | Jacoby Brissett (BAL) | Passing Yards | over 224.5 | — | — | PENDING | Source ledger; ESPN not verified |
-| 2026-12-31 | Derrick Henry (BAL) | Rushing Yards | over 44.5 | 57.06 | — | PENDING | Source ledger; ESPN not verified |
+| 2026-12-31 | Jacoby Brissett (BAL) | Passing Yards | over 274.5 | — | — | PENDING | Source ledger; ESPN not verified |
+| 2026-12-31 | Derrick Henry (BAL) | Rushing Yards | over 49.5 | — | — | PENDING | Source ledger; ESPN not verified |
 | 2026-12-31 | Mark Andrews (BAL) | Receiving Yards | over 24.5 | — | — | PENDING | Source ledger; ESPN not verified |
-| 2026-12-31 | Chase Brown (CIN) | Receptions | over 2.5 | — | — | PENDING | Source ledger; ESPN not verified |
+| 2026-12-31 | Chase Brown (CIN) | Receptions | over 7.5 | — | — | PENDING | Source ledger; ESPN not verified |
 | 2026-12-28 | Jameson Williams (DET) | Anytime TD | over 0.5 | 0.8 | 0.0 | LOSS | ESPN: DET 17, NYG 10; 1 carries, 0 rushing TD, 6 receptions, 6 targets, 0 receiving TD |
 | 2026-12-28 | Jared Goff (DET) | Passing Yards | over 257.5 | 260.79 | 275.0 | WIN | ESPN: DET 17, NYG 10; 24/32 passing C/ATT, 0 receptions |
 | 2026-12-28 | Jahmyr Gibbs (DET) | Rushing Yards | over 99.5 | 125.79 | 94.0 | LOSS | ESPN: DET 17, NYG 10; 25 carries, 1 rushing TD, 4 receptions, 6 targets, 1 receiving TD, 0 receptions |
@@ -103,7 +103,7 @@ ESPN-verified: 723 of 888 NFL picks. Pending through the current ET date: 103.
 
 ## Top Automated Calibration Insights
 
-- NBA totals over-projected by 16527.86 points over 7 days. (n=29)
+- NBA totals over-projected by 15461.64 points over 7 days. (n=31)
 - NFL totals over-projected by 12.50 points over 7 days. (n=2)
 - CFB PASS segment '48F, 6 mph \| OUT: Louisville QB1' won 100.00% (single stated reason; consensus not verified). (n=1)
 - NBA PASS segment 'Road B2B: Probability or edge is below the PLAY thresholds.' won 68.09% (single stated reason; consensus not verified). (n=47)
@@ -154,17 +154,17 @@ ESPN-verified: 723 of 888 NFL picks. Pending through the current ET date: 103.
 
 | Date (ET) | Sport | Pick | Decision | Result | Actual | Error | Driver / Box-Score Note |
 |---|---|---|---|---|---:|---:|---|
-| 2026-12-30 | NBA | Pelicans @ Pistons Under 221.5 | PASS | WIN | 212.0 | -9.00 | FG 45% (71-157), 3PT 37% (19-51), 34 turnovers |
+| 2026-12-31 | NBA | Spurs @ Hornets Under 209.5 | PASS | WIN | 208.0 | -1.35 | FG 46% (73-159), 3PT 36% (26-72), 21 turnovers |
+| 2026-12-31 | CFB | Florida @ Nebraska Over 44.5 | PASS | LOSS | 40.0 | -6.86 | 680 yards, 2 turnovers |
+| 2026-12-31 | NBA | Stephon Castle player_assists 12.5 | PASS | WIN | 14.0 | +7.20 | 35 MIN, 7-16 FG |
+| 2026-12-31 | CBB | Southern Miss @ Georgia State Over 143.5 | PLAY | WIN | 146.0 | -4.90 | FG 37% (49-134), 3PT 31% (15-49), 17 turnovers |
 | 2026-12-30 | NHL | WSH @ NYI Under 5.5 | PASS | LOSS | 6.0 | — | 59 shots |
-| 2026-12-30 | CBB | Toledo Rockets @ Michigan Wolverines Over 162.5 | PASS | LOSS | 147.0 | -15.70 | FG 43% (56-129), 3PT 23% (11-48), 22 turnovers |
-| 2026-12-30 | CFB | Louisville @ Auburn Over 49.5 | PASS | WIN | 78.0 | +34.01 | 945 yards, 4 turnovers |
 | 2026-12-30 | Soccer | Bournemouth @ Crystal Palace Over 3.5 | PASS | LOSS | 2.0 | -1.28 | 28 shots |
 | 2026-12-30 | NHL | Matthew Schaefer player_points_alternate 2.5 | PASS | LOSS | 1.0 | -0.20 | 29:38 TOI, 0 SOG |
-| 2026-12-30 | NBA | Jeremiah Fears player_assists 2.5 | PASS | WIN | 3.0 | -2.00 | 30 MIN, 4-10 FG |
 | 2026-12-28 | NFL | Jared Goff player_pass_yds 257.5 | PASS | WIN | 275.0 | +14.21 | DET 17, NYG 10; 24/32 passing C/ATT, 0 receptions |
 | 2026-12-27 | NFL | SF @ KC Over 44.5 | PLAY | LOSS | 29 | -20.50 | 119 plays, 520 yards, 4 turnovers |
-| 2026-12-30 | NBA | Wizards @ Raptors Under 220.5 | PASS | WIN | 213.0 | -6.10 | FG 48% (75-155), 3PT 31% (18-59), 24 turnovers |
+| 2026-12-31 | NBA | Spurs @ Hornets Over 203.5 | PLAY | WIN | 208.0 | -1.40 | FG 46% (73-159), 3PT 36% (26-72), 21 turnovers |
 
-Pending: 1561 of 5872 picks.
+Pending: 1502 of 5886 picks.
 Win % excludes pushes. ROI uses one-unit stakes on graded picks with valid American odds; missing odds are excluded. PASS returns are hypothetical.
 Probability tiers use published model probabilities only; unknown values are not inferred. Full market/category breakdown and sample sizes are in `analytics_insights.json`.
