@@ -16,6 +16,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+import forensics
 from readme_picks import final_plays, git_history
 
 
@@ -273,6 +274,8 @@ def merge_snapshot(picks, row):
                 chosen[field] = other[field]
     elif chosen.get("actual") is None and other.get("actual") is not None:
         chosen["actual"] = other["actual"]
+    if other.get("forensics") and not chosen.get("forensics"):
+        chosen["forensics"] = other["forensics"]
     if chosen.get("actual") is not None and chosen.get("line") is not None and chosen.get("side"):
         diff = chosen["actual"] - chosen["line"]
         chosen["result"] = "PUSH" if diff == 0 else ("WIN" if (diff > 0) == (chosen["side"] == "over") else "LOSS")
@@ -349,6 +352,7 @@ def normalize(row, repo):
             matchup = f"{row['team']} vs {row['opponent']}"
     if not player and (not market or TOTAL_PICK.fullmatch(market)):
         market = side.capitalize()
+    projection = forensics.sane_projection({"projection": projection, "sport": sport, "player": player})
     book = str(first(row, "book", "sportsbook", "bookmaker", "retail_book", "market_provider") or "")
     if not book and row.get("quote_source"):
         source = text(row["quote_source"])
@@ -376,6 +380,7 @@ def normalize(row, repo):
         "projection": projection, "odds": odds,
         "result": result, "actual": actual,
         "reason": str(first(row, "reason", "gate_reason", "block_code", "veto") or ""),
+        "tier": str(row.get("play_tier") or ""),
         **({"source_event_id": str(row.get("event_id") or ""),
             "source_result": result, "source_actual": actual} if repo == "NFL-Player-Props" else {}),
     }
@@ -512,7 +517,8 @@ def player_stat(summary, row):
     aliases = {
         "Points": ("PTS", "POINTS"), "Rebounds": ("REB", "REBOUNDS", "TOT"),
         "Assists": ("AST", "ASSISTS"), "3PM": ("3PT", "3PM", "3PTM"),
-        "Goals": ("G", "GOALS"), "SOG": ("SOG", "SHOTS"),
+        # ESPN labels NHL shots on goal "S"; its "SOG" column is shootout goals.
+        "Goals": ("G", "GOALS"), "SOG": ("S", "SOG", "SHOTS"),
     }
     def get(cat):
         for label in aliases[cat]:
@@ -619,7 +625,9 @@ def box_note(summary, row):
                     if athlete.get("didNotPlay"):
                         return "Did not play"
                     stats = dict(zip(labels, athlete.get("stats") or []))
-                    parts = [f"{stats[k]} {k}" for k in ("MIN", "TOI", "FG", "SOG") if stats.get(k)]
+                    shots = "S" if row["sport"] == "NHL" and "S" in stats else "SOG"
+                    parts = [f"{stats[k]} {'SOG' if k == shots else k}"
+                             for k in ("MIN", "TOI", "FG", shots) if stats.get(k)]
                     if athlete.get("starter") is False and row["sport"] == "NBA":
                         parts.insert(0, "Bench")
                     return ", ".join(parts)
@@ -668,6 +676,34 @@ def add_drivers(rows, fetcher=fetch):
             continue
         if note:
             row["driver"] = note
+
+
+def add_forensics(rows, fetcher=fetch):
+    """Attach box-score evidence to every graded PLAY and PASS row, fetching each game once."""
+    scoreboards, summaries = {}, {}
+    for row in rows:
+        path = sport_path(row)
+        if row.get("forensics") or not row["result"] or not path:
+            continue
+        event_id = row.get("espn_event_id") or (row["game_id"] if row["sport"] != "NHL" else "")
+        if not event_id:
+            event = find_event({**row, "game_id": ""}, fetcher, scoreboards)
+            event_id = event and str(event.get("id"))
+        if not event_id:
+            continue
+        key = path, event_id
+        if key not in summaries:
+            try:
+                summaries[key] = json.loads(fetcher(ESPN.format(path, f"summary?event={event_id}")))
+            except (HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
+                print(f"Boxscore unavailable {key}: {exc}", file=sys.stderr)
+                summaries[key] = {}
+        if row["player"]:
+            found = forensics.player_forensics(summaries[key], row)
+        else:
+            found = forensics.game_forensics(summaries[key], row["sport"])
+        if found:
+            row["forensics"] = {"event_id": event_id, **found}
 
 
 def driver_note(row):
@@ -753,7 +789,9 @@ def grouped(rows, fields):
 
 def analytics(picks, today=None):
     today = today or datetime.now(ET).date()
-    rows = list(picks.values())
+    # Copy only rows that need correcting so driver notes still reach the originals.
+    rows = [r if forensics.sane_projection(r) == r.get("projection") else {**r, "projection": None}
+            for r in picks.values()]
     graded = [r for r in rows if r["result"]]
     props = [{**r, "bucket": bucket(r["probability"])} for r in graded if r["repo"] in ("NBA-Player-Props", "NHL-Player-Props", "NFL-Player-Props")]
     alerts = []
@@ -763,10 +801,15 @@ def analytics(picks, today=None):
             continue
         recent = [r for r in rows if r["sport"] == name and r["category"] == "Total" and r["date"] and
                   (today - timedelta(days=6)).isoformat() <= r["date"] <= today.isoformat()]
-        errors = [r["actual"] - r["projection"] for r in recent if r["actual"] is not None and r["projection"] is not None]
+        # Average per game: Over and Under rows for one game must not count twice.
+        games = defaultdict(list)
+        for r in recent:
+            if r["actual"] is not None and r["projection"] is not None:
+                games[r["date"], text(r["matchup"])].append(r["actual"] - r["projection"])
+        errors = [sum(values) / len(values) for values in games.values()]
         if errors and sum(errors) / len(errors) < -4:
             alerts.append({"type": "projection_drift", "sport": name, "sample": len(errors),
-                           "message": f"{name} totals over-projected by {-sum(errors)/len(errors):.2f} points over 7 days."})
+                           "message": f"{name} totals over-projected by {-sum(errors)/len(errors):.2f} points per game over 7 days."})
     vetoes = defaultdict(list)
     for row in graded:
         reason = row["reason"].strip()
@@ -804,7 +847,10 @@ def analytics(picks, today=None):
                                       "espn_verified": sum(bool(r.get("espn_verified")) for r in nfl_props),
                                       "pending_through_today": sum(not r["result"] and bool(r["date"]) and
                                                                    r["date"] <= today.isoformat() for r in nfl_props)},
+            "forensics": forensics.analyze(rows, metrics),
             "yesterday_plays": sorted((r for r in graded if r["decision"] == "PLAY" and
+                                        r.get("tier") in forensics.PLAY_TIERS and
+                                        (r["player"] or r["side"] == "over") and
                                         r["date"] == (today - timedelta(days=1)).isoformat()),
                                        key=lambda r: (r["sport"], r["repo"], r["player"] or r["matchup"])),
             "recent_audit": recent,
@@ -860,11 +906,13 @@ def render(data):
         lines.append(f"| {safe(r['date'])} | {safe(r['player'])} ({safe(r['team'])}) | {safe(r['category'])} | {safe(r['side'])} {safe(r['line'])} | {safe(r['projection'])} | {safe(r['actual'])} | {safe(r['result'] or 'PENDING')} | {safe(note)} |")
     lines += ["", "## Top Automated Calibration Insights", ""]
     lines += [f"- {safe(a['message'])} (n={a['sample']})" for a in data["alerts"][:5]] or ["- No alerts yet."]
+    lines += forensics.render(data["forensics"])
     lines += ["", "## Yesterday's Graded PLAY Picks", "",
-              "| Date (ET) | Sport | Pick | Side / line | Result | Actual |",
-              "|---|---|---|---|---|---:|"]
+              "TOP PRIORITY and STRONG LEAN Overs and player props only.", "",
+              "| Date (ET) | Sport | Pick | Tier | Side / line | Result | Actual |",
+              "|---|---|---|---|---|---|---:|"]
     for r in data["yesterday_plays"]:
-        lines.append(f"| {safe(r['date'])} | {safe(r['repo'])} | {safe(r['player'] or r['matchup'])} {safe(r['market'])} | {safe(r['side'])} {safe(r['line'])} | {r['result']} | {safe(r['actual'])} |")
+        lines.append(f"| {safe(r['date'])} | {safe(r['repo'])} | {safe(r['player'] or r['matchup'])} {safe(r['market'])} | {safe(r['tier'])} | {safe(r['side'])} {safe(r['line'])} | {r['result']} | {safe(r['actual'])} |")
     lines += ["", "## Recent Box-Score Audit", "", "| Date (ET) | Sport | Pick | Decision | Result | Actual | Error | Driver / Box-Score Note |",
               "|---|---|---|---|---|---:|---:|---|"]
     for r in data["recent_audit"]:
@@ -914,6 +962,9 @@ def main():
     for row in picks.values():
         merge_snapshot(corrected, row)
     picks = corrected
+    for row in picks.values():
+        row["projection"] = forensics.sane_projection(row)
+    add_forensics(picks.values())
     preview = analytics(picks)
     add_drivers(preview["recent_audit"] + preview["yesterday_plays"])
     insights = analytics(picks)

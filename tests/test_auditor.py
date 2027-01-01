@@ -9,6 +9,8 @@ from urllib.error import HTTPError
 from unittest.mock import patch
 
 import auditor
+import forensics
+from readme_picks import tier_of
 
 
 def no_history(repo):
@@ -89,6 +91,7 @@ class AuditorTests(unittest.TestCase):
                 rows.append(auditor.normalize({"date": "2026-12-30", "matchup": f"A{i} @ B{i}",
                                                "market": "Over", "line": 10, "actual": 11,
                                                "decision": "PASS" if i else "LEAN",
+                                               "play_tier": "" if i else "STRONG LEAN",
                                                "result": "WIN"}, repo))
         data = auditor.analytics(dict(enumerate(rows)), date(2026, 12, 31))
         self.assertEqual(len(data["yesterday_plays"]), len(auditor.REPOS))
@@ -113,7 +116,8 @@ class AuditorTests(unittest.TestCase):
             path = Path(directory)
             (path / "audit_log.json").write_text(json.dumps([old]))
             with patch.object(auditor, "RESULTS", path), patch.object(auditor, "ingest", fake_ingest), \
-                 patch.object(auditor, "grade"), patch.object(auditor, "add_drivers"):
+                 patch.object(auditor, "grade"), patch.object(auditor, "add_drivers"), \
+                 patch.object(auditor, "add_forensics"):
                 auditor.main()
             rows = json.loads((path / "audit_log.json").read_text())
         self.assertEqual(len(rows), 1)
@@ -167,7 +171,8 @@ class AuditorTests(unittest.TestCase):
             path = Path(directory)
             (path / "audit_log.json").write_text(json.dumps([cached, {**cached, "source": "readme"}]))
             with patch.object(auditor, "RESULTS", path), patch.object(auditor, "ingest", return_value={}), \
-                 patch.object(auditor, "grade"), patch.object(auditor, "add_drivers"):
+                 patch.object(auditor, "grade"), patch.object(auditor, "add_drivers"), \
+                 patch.object(auditor, "add_forensics"):
                 auditor.main()
             self.assertEqual(json.loads((path / "audit_log.json").read_text()), [])
 
@@ -412,6 +417,106 @@ class AuditorTests(unittest.TestCase):
         summary["boxscore"]["players"][0]["statistics"][0]["athletes"][0]["didNotPlay"] = True
         row["player"] = "Jane Doe"
         self.assertIsNone(auditor.player_stat(summary, row))
+
+    def test_recap_keeps_only_top_and_strong_overs(self):
+        def history(repo):
+            if repo != "CFB-Scoring-Model":
+                return []
+            markdown = ("# Slate 2026-12-30\n\n## Over Totals\n\n"
+                        "| Matchup | Time (ET) | Pick / Odds | Tier | Decision |\n|---|---|---|---|---|\n"
+                        "| A @ B | 7:00 PM | Over 50.5 | STRONG LEAN | PLAY |\n"
+                        "| C @ D | 7:00 PM | Over 50.5 | LEAN | PLAY |\n"
+                        "| E @ F | 7:00 PM | Under 50.5 | TOP PRIORITY | PLAY |\n"
+                        "| G @ H | 7:00 PM | Over 50.5 | | PLAY |\n")
+            return [(datetime.fromisoformat("2026-12-30T12:00:00-05:00"), markdown)]
+
+        picks = auditor.ingest(missing, history=history)
+        for row in picks.values():
+            row.update(result="WIN", actual=60)
+        data = auditor.analytics(picks, date(2026, 12, 31))
+        self.assertEqual([r["matchup"] for r in data["yesterday_plays"]], ["A @ B"])
+        game = data["forensics"]["comparison"][0]
+        self.assertEqual((game["PLAY"]["wins"], game["PASS"]["wins"]), (3, 1))
+
+    def test_tier_from_section_heading(self):
+        self.assertEqual(tier_of("PLAY: meets thresholds", "", "STRONG LEAN Props (70%)"), "STRONG LEAN")
+        self.assertEqual(tier_of("PLAY · LEAN", "", "TOP PRIORITY Props"), "LEAN")
+        self.assertEqual(tier_of("PLAY", "", "TOP PRIORITY and STRONG LEAN"), "")
+
+    def test_implausible_projection_does_not_distort_drift(self):
+        def row(matchup, projection):
+            return {**auditor.normalize({"date": "2026-12-30", "matchup": matchup, "market": "Over", "line": 220,
+                                         "decision": "PLAY", "actual": 210, "result": "LOSS"},
+                                        "NBA-Scoring-Model"), "projection": projection}
+        data = auditor.analytics({1: row("A @ B", 383499.8), 2: row("C @ D", 220)}, date(2026, 12, 30))
+        self.assertIn("by 10.00 points per game", data["alerts"][0]["message"])
+        self.assertEqual(data["overall"][0]["projection_error"], -10)
+
+    def test_game_forensics_once_per_event_for_play_and_pass(self):
+        def team(abbr, made):
+            return {"team": {"abbreviation": abbr}, "statistics": [
+                {"name": "fieldGoalsMade-fieldGoalsAttempted", "displayValue": made},
+                {"name": "freeThrowsMade-freeThrowsAttempted", "displayValue": "15-20"}]}
+        summary = {"header": {"competitions": [{"competitors": [
+                       {"score": "110", "linescores": [{"displayValue": v} for v in ("35", "30", "25", "20")]},
+                       {"score": "90", "linescores": [{"displayValue": v} for v in ("30", "25", "20", "15")]}]}]},
+                   "boxscore": {"teams": [team("AAA", "40-80"), team("BBB", "30-80")]},
+                   "pickcenter": [{"spread": -9.5}]}
+        rows = [auditor.normalize({"date": "2026-12-30", "game_id": "1", "matchup": "AAA @ BBB", "market": side,
+                                   "line": 205, "decision": decision, "result": "LOSS", "actual": 200},
+                                  "NBA-Scoring-Model") for side, decision in (("Over", "PLAY"), ("Under", "PASS"))]
+        calls = []
+        auditor.add_forensics(rows, lambda url: calls.append(url) or json.dumps(summary))
+        self.assertEqual(len(calls), 1)
+        game = auditor.analytics(dict(enumerate(rows)), date(2026, 12, 31))["forensics"]["games"][0]
+        self.assertEqual((game["games"], game["first_half"], game["second_half"], game["stalled"]), (1, 120, 80, 1))
+        self.assertEqual((game["fg_pct"], game["ft_rate"]), (43.8, 25.0))
+
+    def test_sport_specific_game_forensics(self):
+        def stats(**values):
+            return {"statistics": [{"name": k, "displayValue": v} for k, v in values.items()]}
+        goalie = {"team": {"abbreviation": "AAA"}, "statistics": [{"name": "goalies", "labels": ["SA", "SV", "TOI"],
+                  "athletes": [{"starter": True, "athlete": {}, "stats": ["30", "28", "60:00"]}]}]}
+        nhl = forensics.game_forensics({"boxscore": {"players": [goalie], "teams": [
+            stats(shotsTotal="30", powerPlayGoals="1"), stats(shotsTotal="25", powerPlayGoals="0")]}}, "NHL")
+        self.assertEqual((nhl["sog"], nhl["pp_goals"], nhl["goalie_sv"]), (55, 1, [.933]))
+        nfl = forensics.game_forensics({"boxscore": {"teams": [
+            stats(totalYards="300", turnovers="1", redZoneAttempts="2-4"),
+            stats(totalYards="250", turnovers="2", redZoneAttempts="1-2")]}}, "NFL")
+        self.assertEqual((nfl["yards"], nfl["turnovers"], nfl["rz_td_pct"]), (550, 3, 50.0))
+        soccer = forensics.game_forensics({
+            "boxscore": {"teams": [stats(shotsOnTarget="5", possessionPct="60"),
+                                   stats(shotsOnTarget="2", possessionPct="40")]},
+            "keyEvents": [{"scoringPlay": True, "period": {"number": 1}, "clock": {"value": 300}},
+                          {"type": {"text": "Red Card"}, "period": {"number": 2}}]}, "Soccer")
+        self.assertEqual((soccer["shots_on_target"], soccer["first_half"], soccer["early_goal"],
+                          soccer["red_cards"]), (7, 1, True, 1))
+
+    def test_player_volume_and_root_causes(self):
+        def summary(labels, values, **athlete):
+            return {"boxscore": {"players": [{"team": {}, "statistics": [{"labels": labels, "athletes": [
+                {"athlete": {"displayName": "Jane Doe"}, "stats": values, **athlete}]}]}]}}
+
+        def cause(row, box, usual=None):
+            return forensics.root_cause({**row, "forensics": box}, usual)
+
+        nba = {"sport": "NBA", "player": "Jane Doe", "category": "3PM", "line": 2.5, "side": "over",
+               "result": "LOSS"}
+        box = forensics.player_forensics(summary(["MIN", "3PT"], ["34", "1-8"], starter=True), nba)
+        self.assertEqual(cause(nba, box), forensics.COLD)
+        self.assertEqual(cause(nba, {**box, "three_pa": 3}), forensics.LOW)
+        self.assertEqual(cause(nba, {**box, "minutes": 18, "margin": 25}), forensics.CUT)
+        self.assertEqual(cause(nba, {**box, "minutes": 20}, (34, 8)), forensics.ROLE)
+        nhl = {**nba, "sport": "NHL", "category": "SOG"}
+        box = forensics.player_forensics(summary(["TOI", "PPTOI", "S", "SM", "SOG"],
+                                                 ["19:30", "3:00", "2", "3", "0"]), nhl)
+        self.assertEqual((box["toi"], box["pp_toi"], box["sog"], box["attempts"]), (19.5, 3, 2, 5))
+        game = {**summary(["TGTS"], ["6"]), "drives": {"previous": [{"plays": [
+            {"type": {"text": "Pass Reception"}, "start": {"yardsToEndzone": 8},
+             "text": "(Shotgun) Q.Back pass short to J.Doe for 5 yards"}]}]}}
+        game["boxscore"]["players"][0]["statistics"][0]["name"] = "receiving"
+        box = forensics.player_forensics(game, {**nba, "sport": "NFL"})
+        self.assertEqual((box["targets"], box["rz_touches"]), (6, 1))
 
     def test_nfl_espn_team_aliases(self):
         game = event()

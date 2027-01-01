@@ -10,6 +10,12 @@ Dates use the scheduled start in Eastern Time, including daylight saving time, r
 
 The NFL market and probability tables include both PLAY and hypothetical PASS picks (split by decision in the market table). The recent NFL audit samples up to one pick per market for each of the five latest scheduled kickoff dates in ET. Source-ledger actuals and results are labeled separately from ESPN-verified box scores; a verified ESPN result supersedes a conflicting source result, which remains in the audit log. Missing players, missing stat groups and did-not-play records remain unverified. Touchdown grading uses rushing, receiving, return, fumble and defensive touchdown entries in the player's ESPN box-score groups, not passing touchdowns.
 
+## Box-score forensics
+
+Every graded PLAY and PASS row gets ESPN box-score evidence (`forensics.py`), cached in `audit_log.json`. The dashboard's **Deep Box-Score & Calibration Insights** section compares PLAY with PASS/LEAN by market, summarizes period scoring and efficiency, and labels prop outcomes by volume. Usual volume is the player's median over at least three audited games; otherwise fixed floors apply. The labels and the red-zone touch count (matched from play text) are heuristics. ESPN does not supply snap counts or rebound chances. Recommendations appear only once their sample thresholds are met.
+
+Total projections outside plausible sport ranges (upstream arithmetic errors) are ignored, and drift is averaged per game. Yesterday's recap lists only explicit TOP PRIORITY and STRONG LEAN Overs and player props.
+
 ## PLAY picks come from upstream READMEs
 
 `readme_picks.py` reads each repository's `results/README.md` history, so `git` and access to GitHub are required. A pick is PLAY only if it was shown as PLAY in the last snapshot committed before its game started. This includes parlay legs listed with an explicit PLAY tier; "Paper-track only" sections are ignored. CSV/JSON logs supply only PASS picks and game facts for grading (IDs, actuals, results); their PLAY rows are discarded, including from the cached audit log. If a repository's history cannot be read, its previously cached README picks are kept.
