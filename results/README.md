@@ -4,29 +4,29 @@
 
 | Sport | Decision | W-L-P | Win % | ROI % | Priced Bets |
 |---|---|---:|---:|---:|---:|
-| CBB | PLAY | 38-21-0 | 64.41% | 1.26% | 49 |
-| CBB | PASS | 27-11-0 | 71.05% | 9.53% | 33 |
-| CFB | PLAY | 12-4-0 | 75.00% | -44.14% | 3 |
-| CFB | PASS | 9-7-0 | 56.25% | 2.39% | 5 |
-| NBA | PLAY | 23-18-0 | 56.10% | -48.22% | 13 |
-| NBA | PASS | 17-10-0 | 62.96% | 21.02% | 14 |
+| CBB | PLAY | 39-25-0 | 60.94% | -5.06% | 54 |
+| CBB | PASS | 41-21-0 | 66.13% | 3.97% | 57 |
+| CFB | PLAY | 12-5-0 | 70.59% | -58.11% | 4 |
+| CFB | PASS | 10-8-0 | 55.56% | -3.54% | 7 |
+| NBA | PLAY | 30-19-0 | 61.22% | -11.50% | 21 |
+| NBA | PASS | 19-16-0 | 54.29% | -7.75% | 22 |
 | NFL | PLAY | 11-4-0 | 73.33% | — | 0 |
-| NFL | PASS | 0-0-0 | — | — | 0 |
-| NHL | PLAY | 3-0-0 | 100.00% | 75.89% | 3 |
-| NHL | PASS | 56-61-0 | 47.86% | -9.52% | 117 |
+| NFL | PASS | 1-0-0 | 100.00% | — | 0 |
+| NHL | PLAY | 3-1-0 | 75.00% | 31.92% | 4 |
+| NHL | PASS | 59-65-0 | 47.58% | -10.01% | 124 |
 | Soccer | PLAY | 5-4-0 | 55.56% | -26.54% | 8 |
-| Soccer | PASS | 12-14-0 | 46.15% | 1.62% | 25 |
+| Soccer | PASS | 12-15-0 | 44.44% | 1.62% | 25 |
 
 ## Player Props — PLAY vs. PASS by Sport
 
 | Sport | Decision | W-L-P | Win % | ROI % | Priced Bets |
 |---|---|---:|---:|---:|---:|
-| NBA | PLAY | 133-107-0 | 55.42% | -3.14% | 238 |
-| NBA | PASS | 271-815-0 | 24.95% | -48.39% | 892 |
-| NHL | PLAY | 48-22-0 | 68.57% | 10.84% | 70 |
-| NHL | PASS | 620-1216-0 | 33.77% | -19.45% | 1836 |
+| NBA | PLAY | 141-111-0 | 55.95% | -2.26% | 250 |
+| NBA | PASS | 312-1153-0 | 21.30% | -43.93% | 1271 |
+| NHL | PLAY | 55-24-0 | 69.62% | 11.86% | 79 |
+| NHL | PASS | 696-1386-0 | 33.43% | -18.15% | 2082 |
 | NFL | PLAY | 43-47-0 | 47.78% | -11.32% | 90 |
-| NFL | PASS | 328-367-0 | 47.19% | -9.32% | 695 |
+| NFL | PASS | 354-403-0 | 46.76% | -9.14% | 757 |
 
 ## Prop Win % by Probability Bucket
 
@@ -34,16 +34,16 @@ Buckets combine PLAY and hypothetical PASS picks; they do not establish an exact
 
 | Sport | Bucket | W-L-P | Win % | ROI % | Priced Bets |
 |---|---|---:|---:|---:|---:|
-| NBA | <65% | 105-796-0 | 11.65% | -59.47% | 726 |
-| NBA | 65.0%-69.9% | 45-29-0 | 60.81% | -4.74% | 74 |
-| NBA | 70.0%-74.9% | 65-22-0 | 74.71% | 19.18% | 80 |
-| NBA | 75.0%+ | 189-75-0 | 71.59% | -7.67% | 250 |
-| NHL | <65% | 549-1202-0 | 31.35% | -20.78% | 1751 |
-| NHL | 65.0%-69.9% | 39-18-0 | 68.42% | 7.79% | 57 |
-| NHL | 70.0%-74.9% | 27-11-0 | 71.05% | 0.49% | 38 |
-| NHL | 75.0%+ | 45-6-0 | 88.24% | 8.06% | 51 |
-| NHL | Unknown | 8-1-0 | 88.89% | 62.38% | 9 |
-| NFL | <65% | 264-306-0 | 46.32% | -9.57% | 570 |
+| NBA | <65% | 143-1134-0 | 11.20% | -50.81% | 1102 |
+| NBA | 65.0%-69.9% | 48-29-0 | 62.34% | -2.75% | 77 |
+| NBA | 70.0%-74.9% | 67-26-0 | 72.04% | 15.27% | 86 |
+| NBA | 75.0%+ | 195-75-0 | 72.22% | -5.92% | 256 |
+| NHL | <65% | 619-1368-0 | 31.15% | -19.36% | 1987 |
+| NHL | 65.0%-69.9% | 45-21-0 | 68.18% | 8.16% | 66 |
+| NHL | 70.0%-74.9% | 32-11-0 | 74.42% | 6.79% | 43 |
+| NHL | 75.0%+ | 47-8-0 | 85.45% | 5.75% | 55 |
+| NHL | Unknown | 8-2-0 | 80.00% | 46.14% | 10 |
+| NFL | <65% | 290-342-0 | 45.89% | -9.34% | 632 |
 | NFL | 65.0%-69.9% | 14-20-0 | 41.18% | -24.86% | 34 |
 | NFL | 70.0%-74.9% | 7-19-0 | 26.92% | -47.46% | 26 |
 | NFL | 75.0%+ | 10-8-0 | 55.56% | -4.14% | 18 |
@@ -56,30 +56,30 @@ The final pre-game snapshot is not a confirmed wager. Unverified results use sou
 | Market | Decision | W-L-P | Hit % | ROI % | Priced Bets |
 |---|---|---:|---:|---:|---:|
 | Anytime TD | PLAY | 7-13-0 | 35.00% | -26.77% | 20 |
-| Anytime TD | PASS | 0-0-0 | — | — | 0 |
+| Anytime TD | PASS | 2-12-0 | 14.29% | -53.25% | 14 |
 | Passing Yards | PLAY | 3-5-0 | 37.50% | -29.31% | 8 |
-| Passing Yards | PASS | 20-27-0 | 42.55% | -19.79% | 47 |
+| Passing Yards | PASS | 23-27-0 | 46.00% | -12.30% | 50 |
 | Rushing Yards | PLAY | 6-9-0 | 40.00% | -31.04% | 15 |
-| Rushing Yards | PASS | 61-54-0 | 53.04% | -0.32% | 115 |
+| Rushing Yards | PASS | 62-64-0 | 49.21% | -7.66% | 126 |
 | Receiving Yards | PLAY | 19-18-0 | 51.35% | -7.94% | 37 |
-| Receiving Yards | PASS | 139-153-0 | 47.60% | -11.47% | 292 |
+| Receiving Yards | PASS | 150-159-0 | 48.54% | -8.55% | 309 |
 | Receptions | PLAY | 8-2-0 | 80.00% | 51.06% | 10 |
-| Receptions | PASS | 108-133-0 | 44.81% | -8.95% | 241 |
+| Receptions | PASS | 117-141-0 | 45.35% | -7.57% | 258 |
 | Passing Attempts | PLAY | 0-0-0 | — | — | 0 |
 | Passing Attempts | PASS | 0-0-0 | — | — | 0 |
 
 ## Recent NFL Prop Box-Score Audit
 
 Dates are scheduled game dates in ET. ESPN-verified rows include the final score and available player usage; other actuals and results are upstream and have not been independently verified.
-ESPN-verified: 723 of 883 NFL picks. Pending through the current ET date: 98.
+ESPN-verified: 785 of 881 NFL picks. Pending through the current ET date: 34.
 
 | Date (ET) | Player | Market | Side / line | Projection | Actual | Result | Evidence / box-score context |
 |---|---|---|---|---:|---:|---|---|
-| 2026-12-31 | Tee Higgins (CIN) | Anytime TD | over 0.5 | 0.966 | — | PENDING | Source ledger; ESPN not verified |
-| 2026-12-31 | Jacoby Brissett (BAL) | Passing Yards | over 274.5 | — | — | PENDING | Source ledger; ESPN not verified |
-| 2026-12-31 | Derrick Henry (BAL) | Rushing Yards | over 49.5 | — | — | PENDING | Source ledger; ESPN not verified |
-| 2026-12-31 | Mark Andrews (BAL) | Receiving Yards | over 24.5 | — | — | PENDING | Source ledger; ESPN not verified |
-| 2026-12-31 | Chase Brown (CIN) | Receptions | over 7.5 | — | — | PENDING | Source ledger; ESPN not verified |
+| 2026-12-31 | Ja'Marr Chase (CIN) | Anytime TD | over 0.5 | 0.883 | 3.0 | WIN | ESPN: CIN 37, BAL 30; 12 receptions, 20 targets, 3 receiving TD |
+| 2026-12-31 | Jacoby Brissett (BAL) | Passing Yards | over 237.5 | 248.86 | 328.0 | WIN | ESPN: CIN 37, BAL 30; 23/31 passing C/ATT, 1 carries, 0 rushing TD, 0 receptions |
+| 2026-12-31 | Samaje Perine (CIN) | Rushing Yards | over 29.5 | 33.36 | 22.0 | LOSS | ESPN: CIN 37, BAL 30; 8 carries, 0 rushing TD, 3 receptions, 4 targets, 0 receiving TD |
+| 2026-12-31 | Ja'Kobi Lane (BAL) | Receiving Yards | over 49.5 | 55.23 | 26.0 | LOSS | ESPN: CIN 37, BAL 30; 2 receptions, 3 targets, 0 receiving TD |
+| 2026-12-31 | Mike Gesicki (CIN) | Receptions | over 1.5 | 1.99 | 3.0 | WIN | ESPN: CIN 37, BAL 30; 3 receptions, 4 targets, 0 receiving TD |
 | 2026-12-28 | Jameson Williams (DET) | Anytime TD | over 0.5 | 0.8 | 0.0 | LOSS | ESPN: DET 17, NYG 10; 1 carries, 0 rushing TD, 6 receptions, 6 targets, 0 receiving TD |
 | 2026-12-28 | Jared Goff (DET) | Passing Yards | over 257.5 | 260.79 | 275.0 | WIN | ESPN: DET 17, NYG 10; 24/32 passing C/ATT, 0 receptions |
 | 2026-12-28 | Jahmyr Gibbs (DET) | Rushing Yards | over 99.5 | 125.79 | 94.0 | LOSS | ESPN: DET 17, NYG 10; 25 carries, 1 rushing TD, 4 receptions, 6 targets, 1 receiving TD, 0 receptions |
@@ -103,68 +103,152 @@ ESPN-verified: 723 of 883 NFL picks. Pending through the current ET date: 98.
 
 ## Top Automated Calibration Insights
 
-- NBA totals over-projected by 15461.64 points over 7 days. (n=31)
-- NFL totals over-projected by 12.50 points over 7 days. (n=2)
 - CFB PASS segment '48F, 6 mph \| OUT: Louisville QB1' won 100.00% (single stated reason; consensus not verified). (n=1)
-- NBA PASS segment 'Road B2B: Probability or edge is below the PLAY thresholds.' won 68.09% (single stated reason; consensus not verified). (n=47)
 - NBA PASS segment 'Variance unavailable' won 100.00% (single stated reason; consensus not verified). (n=1)
+- NBA PASS segment 'vs Opp Road B2B: Probability or edge is below the PLAY thresholds.' won 59.15% (single stated reason; consensus not verified). (n=71)
+- NFL PASS segment 'def #26' won 100.00% (single stated reason; consensus not verified). (n=2)
+- NFL PASS segment 'def #3' won 75.00% (single stated reason; consensus not verified). (n=4)
+
+## Deep Box-Score & Calibration Insights
+
+Box-score coverage: 5038 of 5150 graded picks. PLAY excludes LEAN, which is grouped with PASS here. Error is actual minus projected.
+
+### Model adjustment recommendations
+
+- Low-attempt 3PA trap: 3PM overs hit 12% on <=4 attempts vs 45% above (n=140/183); gate players projected under 5 3PA.
+- NFL target-share/depth shifts: 59% of classified prop misses lacked opportunity (n=437); require recent targets/carries before promoting a prop.
+- CBB Game Total: PASS/LEAN won 66.7% vs PLAY 57.1% (n=84/42); review its gating.
+- NBA Game Total: PASS/LEAN won 59.2% vs PLAY 57.1% (n=49/35); review its gating.
+- NBA Points: PLAY won only 48.4% (n=62); tighten the threshold.
+
+### PLAY vs. PASS by market
+
+| Sport | Market | PLAY W-L-P | PLAY Win % | PLAY ROI % | PLAY Error | PASS W-L-P | PASS Win % | PASS ROI % | PASS Error |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| CBB | Game Total | 24-18-0 | 57.14 | -8.96 | -7.61 | 56-28-0 | 66.67 | 4.39 | 3.17 |
+| CFB | Game Total | 12-4-0 | 75.0 | -44.14 | 3.32 | 10-9-0 | 52.63 | -15.6 | 2.26 |
+| NBA | 3PM | 34-24-0 | 58.62 | 5.97 | -0.5 | 66-199-0 | 24.91 | -36.68 | 0.14 |
+| NBA | Assists | 27-13-0 | 67.5 | 14.87 | -0.86 | 52-237-0 | 17.99 | -23.11 | 0.19 |
+| NBA | Game Total | 20-15-0 | 57.14 | -22.15 | 3.78 | 29-20-0 | 59.18 | -4.14 | 1.41 |
+| NBA | PRA | 23-17-0 | 57.5 | 1.1 | -6.51 | 76-202-0 | 27.34 | -42.7 | 0.74 |
+| NBA | Points | 30-32-0 | 48.39 | -18.71 | -4.17 | 64-256-0 | 20.0 | -46.31 | 0.74 |
+| NBA | Rebounds | 27-25-0 | 51.92 | -8.04 | -1.67 | 54-259-0 | 17.25 | -68.57 | -0.0 |
+| NFL | Anytime TD | 6-7-0 | 46.15 | -10.41 | -0.7 | 3-18-0 | 14.29 | -54.55 | -0.24 |
+| NFL | Game Total | 10-3-0 | 76.92 | — | 2.85 | 2-1-0 | 66.67 | — | 5.54 |
+| NFL | Passing Yards | 3-4-0 | 42.86 | -19.22 | -45.74 | 23-28-0 | 45.1 | -14.02 | 9.81 |
+| NFL | Receiving Yards | 16-14-0 | 53.33 | -4.81 | -14.76 | 153-163-0 | 48.42 | -8.84 | -1.61 |
+| NFL | Receptions | 3-1-0 | 75.0 | 33.95 | -0.85 | 122-142-0 | 46.21 | -5.98 | 0.28 |
+| NFL | Rushing Yards | 5-4-0 | 55.56 | -2.57 | -13.86 | 63-69-0 | 47.73 | -10.66 | 3.65 |
+| NHL | Game Total | 3-0-0 | 100.0 | 75.89 | 0.42 | 59-66-0 | 47.2 | -10.73 | 2.72 |
+| NHL | Points | 34-17-0 | 66.67 | 9.43 | -0.14 | 121-681-0 | 15.09 | -44.9 | -0.02 |
+| NHL | SOG | 21-7-0 | 75.0 | 16.28 | -0.43 | 575-705-0 | 44.92 | -1.4 | 0.04 |
+| Soccer | Game Total | 5-4-0 | 55.56 | -26.54 | 0.17 | 12-15-0 | 44.44 | 1.62 | -0.18 |
+
+### Game box-score diagnosis
+
+Stalled = spread >= 8.5 or B2B with 2H at least 8 points below 1H.
+
+| Sport | Games | Avg by period | 1H | 2H | Proj. error | Stalled | Box-score averages |
+|---|---:|---|---:|---:|---:|---:|---|
+| CBB | 126 | 72.33/77.91 | 72.33 | 77.91 | -0.7 | 11 | FG% 44.4, 3P% 33.81, FT rate 35.76 |
+| CFB | 32 | 10.56/18.09/11.34/13.78 | 28.66 | 25.12 | 2.43 | 4 | yards 745.78, turnovers 3.03 |
+| NBA | 59 | 56.41/56.25/57.92/54.39 | 112.66 | 112.31 | 4.21 | 9 | FG% 46.78, 3P% 36.91, FT rate 28.32 |
+| NFL | 16 | 9.12/16.06/10.12/13.31 | 25.19 | 23.44 | 3.35 | 1 | yards 679.81, turnovers 2.0, RZ TD% 62.06 |
+| NHL | 122 | 1.98/1.94/2.11 | — | — | 0.93 | 0 | SOG 55.57, PP goals 1.12, starter SV% 0.893 |
+| Soccer | 35 | 1.34/1.49 | 1.34 | 1.49 | -0.06 | 0 | on target 9.26, shots 26.57, possession gap 16.61, red cards 0.23, early-goal games 14 |
+
+### Player-prop root causes
+
+Heuristic labels from box-score volume; ESPN does not publish snap counts or rebound chances.
+
+| Sport | Decision | Root cause | Picks |
+|---|---|---|---:|
+| NBA | PASS | Cold Shooting Variance (Got Volume) | 437 |
+| NBA | PASS | Hit: Beat Low Volume | 35 |
+| NBA | PASS | Hit: Volume Confirmed | 277 |
+| NBA | PASS | Low Opportunity Volume | 513 |
+| NBA | PASS | Volume/Minutes Cut (Blowout/Bench) | 203 |
+| NBA | PLAY | Cold Shooting Variance (Got Volume) | 68 |
+| NBA | PLAY | Hit: Beat Low Volume | 10 |
+| NBA | PLAY | Hit: Volume Confirmed | 131 |
+| NBA | PLAY | Low Opportunity Volume | 20 |
+| NBA | PLAY | Role/Depth Shift | 1 |
+| NBA | PLAY | Volume/Minutes Cut (Blowout/Bench) | 22 |
+| NFL | PASS | Cold Shooting Variance (Got Volume) | 160 |
+| NFL | PASS | Hit: Beat Low Volume | 48 |
+| NFL | PASS | Hit: Volume Confirmed | 306 |
+| NFL | PASS | Low Opportunity Volume | 248 |
+| NFL | PASS | Role/Depth Shift | 1 |
+| NFL | PASS | Volume/Minutes Cut (Blowout/Bench) | 1 |
+| NFL | PLAY | Cold Shooting Variance (Got Volume) | 20 |
+| NFL | PLAY | Hit: Beat Low Volume | 2 |
+| NFL | PLAY | Hit: Volume Confirmed | 31 |
+| NFL | PLAY | Low Opportunity Volume | 7 |
+| NHL | PASS | Cold Shooting Variance (Got Volume) | 561 |
+| NHL | PASS | Hit: Beat Low Volume | 71 |
+| NHL | PASS | Hit: Volume Confirmed | 602 |
+| NHL | PASS | Low Opportunity Volume | 721 |
+| NHL | PASS | Role/Depth Shift | 7 |
+| NHL | PASS | Volume/Minutes Cut (Blowout/Bench) | 39 |
+| NHL | PLAY | Cold Shooting Variance (Got Volume) | 17 |
+| NHL | PLAY | Hit: Beat Low Volume | 8 |
+| NHL | PLAY | Hit: Volume Confirmed | 43 |
+| NHL | PLAY | Low Opportunity Volume | 7 |
 
 ## Yesterday's Graded PLAY Picks
 
-| Date (ET) | Sport | Pick | Side / line | Result | Actual |
-|---|---|---|---|---|---:|
-| 2026-12-30 | CBB-Scoring-Model | Chattanooga @ Western Carolina Over | over 146.5 | LOSS | 145.0 |
-| 2026-12-30 | CBB-Scoring-Model | Davidson @ Duquesne Over | over 133.5 | WIN | 142.0 |
-| 2026-12-30 | CBB-Scoring-Model | Green Bay @ Oakland Over | over 147.5 | LOSS | 129.0 |
-| 2026-12-30 | CBB-Scoring-Model | La Salle @ Dayton Over | over 141.5 | WIN | 147.0 |
-| 2026-12-30 | CBB-Scoring-Model | Morehead State @ UT Martin Over | over 138.5 | WIN | 151.0 |
-| 2026-12-30 | CBB-Scoring-Model | Oregon @ Ohio State Over | over 157.5 | WIN | 170.0 |
-| 2026-12-30 | CBB-Scoring-Model | Saint Louis @ Fordham Over | over 150.5 | WIN | 173.0 |
-| 2026-12-30 | CBB-Scoring-Model | Temple @ Rice Over | over 149.5 | LOSS | 119.0 |
-| 2026-12-30 | CBB-Scoring-Model | Tennessee Tech @ Wofford Over | over 170.5 | LOSS | 160.0 |
-| 2026-12-30 | CBB-Scoring-Model | Tulane @ UAB Over | over 146.5 | WIN | 161.0 |
-| 2026-12-30 | CBB-Scoring-Model | VCU @ St. Bonaventure Over | over 143.5 | LOSS | 142.0 |
-| 2026-12-30 | CBB-Scoring-Model | Wright State @ Cleveland State Over | over 147.5 | WIN | 166.0 |
-| 2026-12-30 | CFB-Scoring-Model | Miami at Utah Over | over 58.5 | LOSS | 53.0 |
-| 2026-12-30 | CFB-Scoring-Model | Penn State at Kentucky Over | over 41.5 | WIN | 47.0 |
-| 2026-12-30 | NBA-Player-Props | Ace Bailey Made Threes | over 1.5 | LOSS | 0.0 |
-| 2026-12-30 | NBA-Player-Props | Alperen Sengun Points | over 19.5 | LOSS | 17.0 |
-| 2026-12-30 | NBA-Player-Props | Baylor Scheierman Rebounds | over 3.5 | WIN | 8.0 |
-| 2026-12-30 | NBA-Player-Props | Brandin Podziemski Made Threes | over 2.5 | WIN | 6.0 |
-| 2026-12-30 | NBA-Player-Props | Brice Sensabaugh Points | over 6.5 | WIN | 14.0 |
-| 2026-12-30 | NBA-Player-Props | Cam Thomas Rebounds | over 1.5 | LOSS | 0.0 |
-| 2026-12-30 | NBA-Player-Props | Derrick White Points | over 11.5 | LOSS | 5.0 |
-| 2026-12-30 | NBA-Player-Props | Josh Hart Rebounds | over 6.5 | WIN | 7.0 |
-| 2026-12-30 | NBA-Player-Props | Karl-Anthony Towns Rebounds | over 11.5 | WIN | 13.0 |
-| 2026-12-30 | NBA-Player-Props | Landry Shamet Points + Rebounds + Assists | over 13.5 | LOSS | 7.0 |
-| 2026-12-30 | NBA-Player-Props | Lauri Markkanen Made Threes | over 2.5 | WIN | 5.0 |
-| 2026-12-30 | NBA-Player-Props | Mikal Bridges Assists | over 2.5 | LOSS | 0.0 |
-| 2026-12-30 | NBA-Player-Props | Trae Young Assists | over 7.5 | WIN | 9.0 |
-| 2026-12-30 | NBA-Player-Props | Tre Jones Points | over 9.5 | WIN | 13.0 |
-| 2026-12-30 | NBA-Scoring-Model | Celtics @ Bulls Over | over 223.5 | LOSS | 215.0 |
-| 2026-12-30 | NBA-Scoring-Model | Pelicans @ Pistons Over | over 215.5 | LOSS | 212.0 |
-| 2026-12-30 | NBA-Scoring-Model | Rockets @ Warriors Over | over 215.5 | LOSS | 211.0 |
-| 2026-12-30 | NBA-Scoring-Model | Wizards @ Raptors Over | over 214.5 | LOSS | 213.0 |
-| 2026-12-30 | NHL-Player-Props | David Pastrnak SOG | over 2.5 | WIN | 5.0 |
-| 2026-12-30 | NHL-Player-Props | Leon Draisaitl SOG | over 2.5 | WIN | 4.0 |
-| 2026-12-30 | NHL-Scoring-Model | EDM@BOS Under | under 6.5 | WIN | 5.0 |
-| 2026-12-30 | Soccer-Scoring-Model | Bournemouth @ Crystal Palace Over | over 2.5 | LOSS | 2.0 |
+TOP PRIORITY and STRONG LEAN Overs and player props only.
+
+| Date (ET) | Sport | Pick | Tier | Side / line | Result | Actual |
+|---|---|---|---|---|---|---:|
+| 2026-12-31 | CBB-Scoring-Model | Campbell @ UNC Wilmington Over | TOP PRIORITY | over 149.5 | WIN | 163.0 |
+| 2026-12-31 | CBB-Scoring-Model | Jacksonville @ UT Arlington Over | TOP PRIORITY | over 148.5 | LOSS | 141.0 |
+| 2026-12-31 | CBB-Scoring-Model | North Alabama @ Bellarmine Over | STRONG LEAN | over 141.5 | LOSS | 136.0 |
+| 2026-12-31 | CBB-Scoring-Model | North Carolina A&T @ Elon Over | STRONG LEAN | over 143.5 | LOSS | 139.0 |
+| 2026-12-31 | CBB-Scoring-Model | Southern Miss @ Georgia State Over | TOP PRIORITY | over 143.5 | WIN | 146.0 |
+| 2026-12-31 | CFB-Scoring-Model | USC at Ole Miss Over | TOP PRIORITY | over 68.5 | LOSS | 59.0 |
+| 2026-12-31 | NBA-Player-Props | Bennett Stirtz Assists | TOP PRIORITY | over 1.5 | WIN | 2.0 |
+| 2026-12-31 | NBA-Player-Props | CJ McCollum Points + Rebounds + Assists | TOP PRIORITY | over 15.5 | WIN | 18.0 |
+| 2026-12-31 | NBA-Player-Props | Carter Bryant Points | TOP PRIORITY | over 5.5 | LOSS | 0.0 |
+| 2026-12-31 | NBA-Player-Props | Devin Booker Made Threes | STRONG LEAN | over 2.5 | LOSS | 2.0 |
+| 2026-12-31 | NBA-Player-Props | Donte DiVincenzo Assists | TOP PRIORITY | over 2.5 | WIN | 4.0 |
+| 2026-12-31 | NBA-Player-Props | Egor Demin Points | TOP PRIORITY | over 7.5 | WIN | 13.0 |
+| 2026-12-31 | NBA-Player-Props | Giannis Antetokounmpo Made Threes | STRONG LEAN | over 0.5 | WIN | 1.0 |
+| 2026-12-31 | NBA-Player-Props | Jake LaRavia Made Threes | TOP PRIORITY | over 0.5 | WIN | 2.0 |
+| 2026-12-31 | NBA-Player-Props | Jared McCain Points | STRONG LEAN | over 17.5 | WIN | 24.0 |
+| 2026-12-31 | NBA-Player-Props | Julius Randle Rebounds | STRONG LEAN | over 6.5 | LOSS | 5.0 |
+| 2026-12-31 | NBA-Player-Props | Miles Bridges Made Threes | TOP PRIORITY | over 1.5 | WIN | 2.0 |
+| 2026-12-31 | NBA-Player-Props | Obi Toppin Made Threes | STRONG LEAN | over 1.5 | LOSS | 0.0 |
+| 2026-12-31 | NBA-Player-Props | Onyeka Okongwu Points | STRONG LEAN | over 14.5 | LOSS | 13.0 |
+| 2026-12-31 | NBA-Player-Props | Tobias Harris Points + Rebounds + Assists | TOP PRIORITY | over 15.5 | WIN | 17.0 |
+| 2026-12-31 | NBA-Scoring-Model | Knicks @ Suns Over | TOP PRIORITY | over 209.5 | WIN | 223.0 |
+| 2026-12-31 | NBA-Scoring-Model | Nets @ Kings Over | STRONG LEAN | over 221.5 | WIN | 234.0 |
+| 2026-12-31 | NBA-Scoring-Model | Spurs @ Hornets Over | TOP PRIORITY | over 203.5 | WIN | 208.0 |
+| 2026-12-31 | NHL-Player-Props | Adam Fantilli SOG | TOP PRIORITY | over 1.5 | WIN | 2.0 |
+| 2026-12-31 | NHL-Player-Props | Artturi Lehkonen SOG | TOP PRIORITY | over 1.5 | WIN | 2.0 |
+| 2026-12-31 | NHL-Player-Props | Cole Hutson SOG | STRONG LEAN | over 1.5 | WIN | 2.0 |
+| 2026-12-31 | NHL-Player-Props | Jackson Blake Pts | TOP PRIORITY | over 0.5 | LOSS | 0.0 |
+| 2026-12-31 | NHL-Player-Props | Logan Cooley Pts | STRONG LEAN | over 0.5 | WIN | 1.0 |
+| 2026-12-31 | NHL-Player-Props | Mikhail Sergachev SOG | STRONG LEAN | over 1.5 | WIN | 2.0 |
+| 2026-12-31 | NHL-Player-Props | Nazem Kadri SOG | TOP PRIORITY | over 1.5 | LOSS | 1.0 |
+| 2026-12-31 | NHL-Player-Props | Nick Suzuki SOG | STRONG LEAN | over 1.5 | WIN | 2.0 |
+| 2026-12-31 | NHL-Player-Props | Seth Jarvis SOG | STRONG LEAN | over 1.5 | WIN | 2.0 |
 
 ## Recent Box-Score Audit
 
 | Date (ET) | Sport | Pick | Decision | Result | Actual | Error | Driver / Box-Score Note |
 |---|---|---|---|---|---:|---:|---|
+| 2027-01-01 | Soccer | Wolverhampton Wanderers @ Millwall Over 3.5 | PASS | LOSS | 2.0 | -0.68 | 23 shots |
 | 2026-12-31 | NBA | Spurs @ Hornets Under 209.5 | PASS | WIN | 208.0 | -1.35 | FG 46% (73-159), 3PT 36% (26-72), 21 turnovers |
+| 2026-12-31 | NHL | CAR @ DET Under 6.5 | PASS | LOSS | 8.0 | — | 64 shots |
+| 2026-12-31 | CBB | Austin Peay Governors @ Queens University Royals Over 161.5 | PASS | LOSS | 156.0 | -8.42 | FG 51% (61-119), 3PT 40% (12-30), 31 turnovers |
 | 2026-12-31 | CFB | Florida @ Nebraska Over 44.5 | PASS | LOSS | 40.0 | -6.86 | 680 yards, 2 turnovers |
+| 2026-12-31 | NFL | BAL @ CIN Over 48.5 | PASS | WIN | 67.0 | +17.53 | 138 plays, 914 yards, 1 turnovers |
+| 2026-12-31 | NFL | Ja'Kobi Lane player_reception_yds 49.5 | PASS | LOSS | 26.0 | -29.23 | CIN 37, BAL 30; 2 receptions, 3 targets, 0 receiving TD |
+| 2026-12-31 | NHL | Dylan Cozens player_points_alternate 2.5 | PASS | LOSS | 0.0 | -0.49 | 13:38 TOI, 2 SOG |
 | 2026-12-31 | NBA | Stephon Castle player_assists 12.5 | PASS | WIN | 14.0 | +7.20 | 35 MIN, 7-16 FG |
-| 2026-12-31 | CBB | Southern Miss @ Georgia State Over 143.5 | PLAY | WIN | 146.0 | -4.90 | FG 37% (49-134), 3PT 31% (15-49), 17 turnovers |
-| 2026-12-30 | NHL | WSH @ NYI Under 5.5 | PASS | LOSS | 6.0 | — | 59 shots |
 | 2026-12-30 | Soccer | Bournemouth @ Crystal Palace Over 3.5 | PASS | LOSS | 2.0 | -1.28 | 28 shots |
-| 2026-12-30 | NHL | Matthew Schaefer player_points_alternate 2.5 | PASS | LOSS | 1.0 | -0.20 | 29:38 TOI, 0 SOG |
-| 2026-12-28 | NFL | Jared Goff player_pass_yds 257.5 | PASS | WIN | 275.0 | +14.21 | DET 17, NYG 10; 24/32 passing C/ATT, 0 receptions |
-| 2026-12-27 | NFL | SF @ KC Over 44.5 | PLAY | LOSS | 29 | -20.50 | 119 plays, 520 yards, 4 turnovers |
-| 2026-12-31 | NBA | Spurs @ Hornets Over 203.5 | PLAY | WIN | 208.0 | -1.40 | FG 46% (73-159), 3PT 36% (26-72), 21 turnovers |
 
-Pending: 1502 of 5886 picks.
+Pending: 888 of 6038 picks.
 Win % excludes pushes. ROI uses one-unit stakes on graded picks with valid American odds; missing odds are excluded. PASS returns are hypothetical.
 Probability tiers use published model probabilities only; unknown values are not inferred. Full market/category breakdown and sample sizes are in `analytics_insights.json`.
