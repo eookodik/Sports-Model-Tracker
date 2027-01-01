@@ -7,7 +7,7 @@
 | CBB | PLAY | 39-25-0 | 60.94% | -5.06% | 54 |
 | CBB | PASS | 41-21-0 | 66.13% | 3.97% | 57 |
 | CFB | PLAY | 12-5-0 | 70.59% | -58.11% | 4 |
-| CFB | PASS | 10-8-0 | 55.56% | -3.54% | 7 |
+| CFB | PASS | 11-8-0 | 57.89% | 4.57% | 8 |
 | NBA | PLAY | 30-19-0 | 61.22% | -11.50% | 21 |
 | NBA | PASS | 19-16-0 | 54.29% | -7.75% | 22 |
 | NFL | PLAY | 11-4-0 | 73.33% | — | 0 |
@@ -15,7 +15,7 @@
 | NHL | PLAY | 3-1-0 | 75.00% | 31.92% | 4 |
 | NHL | PASS | 59-65-0 | 47.58% | -10.01% | 124 |
 | Soccer | PLAY | 5-4-0 | 55.56% | -26.54% | 8 |
-| Soccer | PASS | 12-15-0 | 44.44% | 1.62% | 25 |
+| Soccer | PASS | 15-22-0 | 40.54% | 1.62% | 25 |
 
 ## Player Props — PLAY vs. PASS by Sport
 
@@ -104,14 +104,14 @@ ESPN-verified: 785 of 881 NFL picks. Pending through the current ET date: 34.
 ## Top Automated Calibration Insights
 
 - CFB PASS segment '48F, 6 mph \| OUT: Louisville QB1' won 100.00% (single stated reason; consensus not verified). (n=1)
+- CFB PASS segment 'Indoor \| No official report' won 100.00% (single stated reason; consensus not verified). (n=1)
 - NBA PASS segment 'Variance unavailable' won 100.00% (single stated reason; consensus not verified). (n=1)
 - NBA PASS segment 'vs Opp Road B2B: Probability or edge is below the PLAY thresholds.' won 59.15% (single stated reason; consensus not verified). (n=71)
 - NFL PASS segment 'def #26' won 100.00% (single stated reason; consensus not verified). (n=2)
-- NFL PASS segment 'def #3' won 75.00% (single stated reason; consensus not verified). (n=4)
 
 ## Deep Box-Score & Calibration Insights
 
-Box-score coverage: 5038 of 5150 graded picks. PLAY excludes LEAN, which is grouped with PASS here. Error is actual minus projected.
+Box-score coverage: 5049 of 5161 graded picks. PLAY excludes LEAN, which is grouped with PASS here. Error is actual minus projected.
 
 ### Model adjustment recommendations
 
@@ -126,7 +126,7 @@ Box-score coverage: 5038 of 5150 graded picks. PLAY excludes LEAN, which is grou
 | Sport | Market | PLAY W-L-P | PLAY Win % | PLAY ROI % | PLAY Error | PASS W-L-P | PASS Win % | PASS ROI % | PASS Error |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | CBB | Game Total | 24-18-0 | 57.14 | -8.96 | -7.61 | 56-28-0 | 66.67 | 4.39 | 3.17 |
-| CFB | Game Total | 12-4-0 | 75.0 | -44.14 | 3.32 | 10-9-0 | 52.63 | -15.6 | 2.26 |
+| CFB | Game Total | 12-4-0 | 75.0 | -44.14 | 3.32 | 11-9-0 | 55.0 | -7.05 | 3.0 |
 | NBA | 3PM | 34-24-0 | 58.62 | 5.97 | -0.5 | 66-199-0 | 24.91 | -36.68 | 0.14 |
 | NBA | Assists | 27-13-0 | 67.5 | 14.87 | -0.86 | 52-237-0 | 17.99 | -23.11 | 0.19 |
 | NBA | Game Total | 20-15-0 | 57.14 | -22.15 | 3.78 | 29-20-0 | 59.18 | -4.14 | 1.41 |
@@ -142,7 +142,7 @@ Box-score coverage: 5038 of 5150 graded picks. PLAY excludes LEAN, which is grou
 | NHL | Game Total | 3-0-0 | 100.0 | 75.89 | 0.42 | 59-66-0 | 47.2 | -10.73 | 2.72 |
 | NHL | Points | 34-17-0 | 66.67 | 9.43 | -0.14 | 121-681-0 | 15.09 | -44.9 | -0.02 |
 | NHL | SOG | 21-7-0 | 75.0 | 16.28 | -0.43 | 575-705-0 | 44.92 | -1.4 | 0.04 |
-| Soccer | Game Total | 5-4-0 | 55.56 | -26.54 | 0.17 | 12-15-0 | 44.44 | 1.62 | -0.18 |
+| Soccer | Game Total | 5-4-0 | 55.56 | -26.54 | 0.17 | 15-22-0 | 40.54 | 1.62 | 0.0 |
 
 ### Game box-score diagnosis
 
@@ -151,11 +151,11 @@ Stalled = spread >= 8.5 or B2B with 2H at least 8 points below 1H.
 | Sport | Games | Avg by period | 1H | 2H | Proj. error | Stalled | Box-score averages |
 |---|---:|---|---:|---:|---:|---:|---|
 | CBB | 126 | 72.33/77.91 | 72.33 | 77.91 | -0.7 | 11 | FG% 44.4, 3P% 33.81, FT rate 35.76 |
-| CFB | 32 | 10.56/18.09/11.34/13.78 | 28.66 | 25.12 | 2.43 | 4 | yards 745.78, turnovers 3.03 |
+| CFB | 33 | 10.67/18.18/11.42/13.55 | 28.85 | 24.97 | 2.88 | 5 | yards 746.91, turnovers 3.06 |
 | NBA | 59 | 56.41/56.25/57.92/54.39 | 112.66 | 112.31 | 4.21 | 9 | FG% 46.78, 3P% 36.91, FT rate 28.32 |
 | NFL | 16 | 9.12/16.06/10.12/13.31 | 25.19 | 23.44 | 3.35 | 1 | yards 679.81, turnovers 2.0, RZ TD% 62.06 |
 | NHL | 122 | 1.98/1.94/2.11 | — | — | 0.93 | 0 | SOG 55.57, PP goals 1.12, starter SV% 0.893 |
-| Soccer | 35 | 1.34/1.49 | 1.34 | 1.49 | -0.06 | 0 | on target 9.26, shots 26.57, possession gap 16.61, red cards 0.23, early-goal games 14 |
+| Soccer | 45 | 1.4/1.56 | 1.4 | 1.56 | 0.07 | 0 | on target 9.44, shots 26.89, possession gap 15.72, red cards 0.18, early-goal games 18 |
 
 ### Player-prop root causes
 
@@ -238,17 +238,17 @@ TOP PRIORITY and STRONG LEAN Overs and player props only.
 
 | Date (ET) | Sport | Pick | Decision | Result | Actual | Error | Driver / Box-Score Note |
 |---|---|---|---|---|---:|---:|---|
+| 2027-01-01 | CFB | Iowa @ Notre Dame Over 41.5 | PASS | WIN | 55.0 | +17.13 | 783 yards, 4 turnovers |
 | 2027-01-01 | Soccer | Wolverhampton Wanderers @ Millwall Over 3.5 | PASS | LOSS | 2.0 | -0.68 | 23 shots |
 | 2026-12-31 | NBA | Spurs @ Hornets Under 209.5 | PASS | WIN | 208.0 | -1.35 | FG 46% (73-159), 3PT 36% (26-72), 21 turnovers |
 | 2026-12-31 | NHL | CAR @ DET Under 6.5 | PASS | LOSS | 8.0 | — | 64 shots |
 | 2026-12-31 | CBB | Austin Peay Governors @ Queens University Royals Over 161.5 | PASS | LOSS | 156.0 | -8.42 | FG 51% (61-119), 3PT 40% (12-30), 31 turnovers |
-| 2026-12-31 | CFB | Florida @ Nebraska Over 44.5 | PASS | LOSS | 40.0 | -6.86 | 680 yards, 2 turnovers |
 | 2026-12-31 | NFL | BAL @ CIN Over 48.5 | PASS | WIN | 67.0 | +17.53 | 138 plays, 914 yards, 1 turnovers |
 | 2026-12-31 | NFL | Ja'Kobi Lane player_reception_yds 49.5 | PASS | LOSS | 26.0 | -29.23 | CIN 37, BAL 30; 2 receptions, 3 targets, 0 receiving TD |
 | 2026-12-31 | NHL | Dylan Cozens player_points_alternate 2.5 | PASS | LOSS | 0.0 | -0.49 | 13:38 TOI, 2 SOG |
 | 2026-12-31 | NBA | Stephon Castle player_assists 12.5 | PASS | WIN | 14.0 | +7.20 | 35 MIN, 7-16 FG |
-| 2026-12-30 | Soccer | Bournemouth @ Crystal Palace Over 3.5 | PASS | LOSS | 2.0 | -1.28 | 28 shots |
+| 2026-12-31 | CFB | Florida @ Nebraska Over 44.5 | PASS | LOSS | 40.0 | -6.86 | 680 yards, 2 turnovers |
 
-Pending: 888 of 6038 picks.
+Pending: 1174 of 6335 picks.
 Win % excludes pushes. ROI uses one-unit stakes on graded picks with valid American odds; missing odds are excluded. PASS returns are hypothetical.
 Probability tiers use published model probabilities only; unknown values are not inferred. Full market/category breakdown and sample sizes are in `analytics_insights.json`.

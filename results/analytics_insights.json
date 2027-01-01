@@ -25,13 +25,13 @@
     {
       "sport": "CFB",
       "decision": "PASS",
-      "wins": 10,
+      "wins": 11,
       "losses": 8,
       "pushes": 0,
-      "win_pct": 55.56,
-      "roi_pct": -3.54,
-      "priced_bets": 7,
-      "projection_error": 2.94
+      "win_pct": 57.89,
+      "roi_pct": 4.57,
+      "priced_bets": 8,
+      "projection_error": 3.69
     },
     {
       "sport": "CFB",
@@ -113,13 +113,13 @@
     {
       "sport": "Soccer",
       "decision": "PASS",
-      "wins": 12,
-      "losses": 15,
+      "wins": 15,
+      "losses": 22,
       "pushes": 0,
-      "win_pct": 44.44,
+      "win_pct": 40.54,
       "roi_pct": 1.62,
       "priced_bets": 25,
-      "projection_error": -0.18
+      "projection_error": 0.0
     },
     {
       "sport": "Soccer",
@@ -159,13 +159,13 @@
     {
       "sport": "CFB",
       "decision": "PASS",
-      "wins": 10,
+      "wins": 11,
       "losses": 8,
       "pushes": 0,
-      "win_pct": 55.56,
-      "roi_pct": -3.54,
-      "priced_bets": 7,
-      "projection_error": 2.94
+      "win_pct": 57.89,
+      "roi_pct": 4.57,
+      "priced_bets": 8,
+      "projection_error": 3.69
     },
     {
       "sport": "CFB",
@@ -247,13 +247,13 @@
     {
       "sport": "Soccer",
       "decision": "PASS",
-      "wins": 12,
-      "losses": 15,
+      "wins": 15,
+      "losses": 22,
       "pushes": 0,
-      "win_pct": 44.44,
+      "win_pct": 40.54,
       "roi_pct": 1.62,
       "priced_bets": 25,
-      "projection_error": -0.18
+      "projection_error": 0.0
     },
     {
       "sport": "Soccer",
@@ -1659,6 +1659,12 @@
     },
     {
       "type": "missed_gem",
+      "sport": "CFB",
+      "sample": 1,
+      "message": "CFB PASS segment 'Indoor | No official report' won 100.00% (single stated reason; consensus not verified)."
+    },
+    {
+      "type": "missed_gem",
       "sport": "NBA",
       "sample": 1,
       "message": "NBA PASS segment 'Variance unavailable' won 100.00% (single stated reason; consensus not verified)."
@@ -2861,13 +2867,13 @@
           "projection_error": 3.32
         },
         "PASS": {
-          "wins": 10,
+          "wins": 11,
           "losses": 9,
           "pushes": 0,
-          "win_pct": 52.63,
-          "roi_pct": -15.6,
-          "priced_bets": 8,
-          "projection_error": 2.26
+          "win_pct": 55.0,
+          "roi_pct": -7.05,
+          "priced_bets": 9,
+          "projection_error": 3.0
         }
       },
       {
@@ -3213,13 +3219,13 @@
           "projection_error": 0.17
         },
         "PASS": {
-          "wins": 12,
-          "losses": 15,
+          "wins": 15,
+          "losses": 22,
           "pushes": 0,
-          "win_pct": 44.44,
+          "win_pct": 40.54,
           "roi_pct": 1.62,
           "priced_bets": 25,
-          "projection_error": -0.18
+          "projection_error": 0.0
         }
       }
     ],
@@ -3241,19 +3247,19 @@
       },
       {
         "sport": "CFB",
-        "games": 32,
+        "games": 33,
         "periods": [
-          10.56,
-          18.09,
-          11.34,
-          13.78
+          10.67,
+          18.18,
+          11.42,
+          13.55
         ],
-        "first_half": 28.66,
-        "second_half": 25.12,
-        "projection_error": 2.43,
-        "stalled": 4,
-        "yards": 745.78,
-        "turnovers": 3.03,
+        "first_half": 28.85,
+        "second_half": 24.97,
+        "projection_error": 2.88,
+        "stalled": 5,
+        "yards": 746.91,
+        "turnovers": 3.06,
         "rz_td_pct": null
       },
       {
@@ -3308,20 +3314,20 @@
       },
       {
         "sport": "Soccer",
-        "games": 35,
+        "games": 45,
         "periods": [
-          1.34,
-          1.49
+          1.4,
+          1.56
         ],
-        "first_half": 1.34,
-        "second_half": 1.49,
-        "projection_error": -0.06,
+        "first_half": 1.4,
+        "second_half": 1.56,
+        "projection_error": 0.07,
         "stalled": 0,
-        "shots_on_target": 9.26,
-        "shots": 26.57,
-        "possession_gap": 16.61,
-        "red_cards": 0.23,
-        "early_goal_games": 14
+        "shots_on_target": 9.44,
+        "shots": 26.89,
+        "possession_gap": 15.72,
+        "red_cards": 0.18,
+        "early_goal_games": 18
       }
     ],
     "root_causes": [
@@ -4076,8 +4082,8 @@
       "NBA Points: PLAY won only 48.4% (n=62); tighten the threshold."
     ],
     "coverage": {
-      "with_box_score": 5038,
-      "graded": 5150
+      "with_box_score": 5049,
+      "graded": 5161
     }
   },
   "yesterday_plays": [
@@ -5302,6 +5308,47 @@
   ],
   "recent_audit": [
     {
+      "repo": "CFB-Scoring-Model",
+      "sport": "CFB",
+      "date": "2027-01-01",
+      "scheduled_at": "2027-01-01T17:00:00+00:00",
+      "snapshot_at": "2027-01-01T16:33:09.220004+00:00",
+      "game_id": "401874320",
+      "league": "",
+      "matchup": "Iowa @ Notre Dame",
+      "player": "",
+      "team": "",
+      "market": "Over",
+      "category": "Total",
+      "market_type": "Main",
+      "line": 41.5,
+      "side": "over",
+      "book": "draftkings",
+      "decision": "PASS",
+      "probability": 0.394004,
+      "projection": 37.87,
+      "odds": -163.0,
+      "result": "WIN",
+      "actual": 55.0,
+      "reason": "Indoor | No official report",
+      "tier": "",
+      "forensics": {
+        "event_id": "401874320",
+        "periods": [
+          14.0,
+          21.0,
+          14.0,
+          6.0
+        ],
+        "first_half": 35.0,
+        "second_half": 20.0,
+        "spread": 10.5,
+        "yards": 783.0,
+        "turnovers": 4.0
+      },
+      "driver": "783 yards, 4 turnovers"
+    },
+    {
       "repo": "Soccer-Scoring-Model",
       "sport": "Soccer",
       "date": "2027-01-01",
@@ -5468,47 +5515,6 @@
       "driver": "FG 51% (61-119), 3PT 40% (12-30), 31 turnovers"
     },
     {
-      "repo": "CFB-Scoring-Model",
-      "sport": "CFB",
-      "date": "2026-12-31",
-      "scheduled_at": "2026-12-31T17:00:00+00:00",
-      "snapshot_at": "2026-12-31T14:16:56.530450+00:00",
-      "game_id": "401874429",
-      "league": "",
-      "matchup": "Florida @ Nebraska",
-      "player": "",
-      "team": "",
-      "market": "Over",
-      "category": "Total",
-      "market_type": "Main",
-      "line": 44.5,
-      "side": "over",
-      "book": "fanduel",
-      "decision": "PASS",
-      "probability": 0.569518,
-      "projection": 46.86,
-      "odds": -158.0,
-      "result": "LOSS",
-      "actual": 40.0,
-      "reason": "59F, 10 mph | No official report",
-      "tier": "",
-      "forensics": {
-        "event_id": "401874429",
-        "periods": [
-          10.0,
-          5.0,
-          8.0,
-          17.0
-        ],
-        "first_half": 15.0,
-        "second_half": 25.0,
-        "spread": 1.5,
-        "yards": 680.0,
-        "turnovers": 2.0
-      },
-      "driver": "680 yards, 2 turnovers"
-    },
-    {
       "repo": "NFL-Scoring-Model",
       "sport": "NFL",
       "date": "2026-12-31",
@@ -5660,48 +5666,47 @@
       "driver": "35 MIN, 7-16 FG"
     },
     {
-      "repo": "Soccer-Scoring-Model",
-      "sport": "Soccer",
-      "date": "2026-12-30",
-      "scheduled_at": "2026-12-30T19:30:00+00:00",
-      "snapshot_at": "2026-12-30T18:29:39.375584+00:00",
-      "game_id": "",
-      "league": "eng.1",
-      "matchup": "Bournemouth @ Crystal Palace",
+      "repo": "CFB-Scoring-Model",
+      "sport": "CFB",
+      "date": "2026-12-31",
+      "scheduled_at": "2026-12-31T17:00:00+00:00",
+      "snapshot_at": "2026-12-31T14:16:56.530450+00:00",
+      "game_id": "401874429",
+      "league": "",
+      "matchup": "Florida @ Nebraska",
       "player": "",
       "team": "",
       "market": "Over",
       "category": "Total",
       "market_type": "Main",
-      "line": 3.5,
+      "line": 44.5,
       "side": "over",
-      "book": "FanDuel",
+      "book": "fanduel",
       "decision": "PASS",
-      "probability": 0.4153887454458126,
-      "projection": 3.280673828874254,
-      "odds": 205.0,
+      "probability": 0.569518,
+      "projection": 46.86,
+      "odds": -158.0,
       "result": "LOSS",
-      "actual": 2.0,
-      "reason": "Win probability below minimum; goals-based estimate",
+      "actual": 40.0,
+      "reason": "59F, 10 mph | No official report",
       "tier": "",
       "forensics": {
-        "event_id": "401879193",
+        "event_id": "401874429",
         "periods": [
-          0.0,
-          2.0
+          10.0,
+          5.0,
+          8.0,
+          17.0
         ],
-        "spread": 0.5,
-        "shots": 28.0,
-        "shots_on_target": 7.0,
-        "possession_gap": 12.6,
-        "first_half": 0,
-        "second_half": 2,
-        "early_goal": false,
-        "red_cards": 0.0
+        "first_half": 15.0,
+        "second_half": 25.0,
+        "spread": 1.5,
+        "yards": 680.0,
+        "turnovers": 2.0
       },
-      "driver": "28 shots"
+      "driver": "680 yards, 2 turnovers"
     }
   ],
-  "pending": 888,
-  "total_picks": 6038
+  "pending": 1174,
+  "total_picks": 6335
 }
