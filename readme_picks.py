@@ -48,6 +48,16 @@ def label(value):
     return "PLAY" if match and (match.group(1) or match.group(2)) else None
 
 
+def tier_of(shown, column, heading):
+    """Find the explicit tier in the decision cell, then a Tier column, then the section heading."""
+    for value in (shown.split(":")[0], column):
+        match = re.search(r"TOP PRIORITY|STRONG LEAN|TOP PLAY|\bLEAN\b", value.upper())
+        if match:
+            return match.group()
+    found = set(re.findall(r"TOP PRIORITY|STRONG LEAN|\bLEAN\b", heading.upper()))
+    return found.pop() if len(found) == 1 else ""
+
+
 def cells(line):
     line = line.strip().removeprefix("|")
     if line.endswith("|") and not line.endswith("\\|"):
@@ -272,13 +282,16 @@ def parse_readme(markdown, repo, committed):
                   "probability": get(row, "win %", "win%", "hit estimate", "model probability").split(" (")[0],
                   "reason": get(row, "reason")}
         if is_prop:
-            shown = label(get(row, "decision", "tier", "decision / reason", "label"))
+            shown = get(row, "decision", "tier", "decision / reason", "label")
             found = [{**pick, "label": shown} for pick in prop_picks(row, repo)]
         else:
-            found = [{**pick, "label": label(pick["label"])} for pick in total_picks(row, matchup)]
+            found = list(total_picks(row, matchup))
         for pick in found:
-            if pick["label"]:
-                picks.append({**common, **pick, "decision": pick.pop("label")})
+            shown = pick.pop("label")
+            verdict = label(shown)
+            if verdict:
+                picks.append({**common, **pick, "decision": verdict,
+                              "play_tier": tier_of(shown, get(row, "tier"), section) if verdict == "PLAY" else ""})
     return picks
 
 
@@ -304,7 +317,9 @@ def final_plays(history, repo, key):
                     if pregame(committed, last) and slate.isoformat() <= last["date"]]
         if not covering:
             continue
-        play = next((r for r in covering[-1] if r["decision"] == "PLAY" and key(r) == pick_key), None)
+        shown = [r for r in covering[-1] if r["decision"] == "PLAY" and key(r) == pick_key]
+        # A pick can repeat in parlay or watchlist tables that omit its tier.
+        play = next((r for r in shown if r["play_tier"]), shown[0] if shown else None)
         if play:
             plays.append({k: v for k, v in play.items() if k != "slate"})
     return plays
